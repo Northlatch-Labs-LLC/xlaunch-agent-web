@@ -1,0 +1,94 @@
+import { useMemo, useState } from 'react';
+import { ALL_INSTALLS, detectPlatform } from '@/lib/platform';
+
+/**
+ * The download section: the visitor's own platform first, as one button, with
+ * the other two beside it and the terminal install underneath for people who
+ * prefer it.
+ */
+export default function Download() {
+  const mine = useMemo(() => detectPlatform(), []);
+  const [copied, setCopied] = useState(false);
+
+  const copy = async (): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(mine.command);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* clipboard unavailable; the command is printed in full below */
+    }
+  };
+
+  return (
+    <section id="download" className="py-24 md:py-28">
+      <div className="max-w-5xl mx-auto px-5 md:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="font-mono text-neon-500 text-sm mb-3">$ xlaunch download</p>
+          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+            Get Xlaunch for your machine
+          </h2>
+          <p className="mt-4 text-fog-400 font-mono text-sm md:text-base">
+            Free to start. No account needed to install.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-4">
+          {ALL_INSTALLS.map((p) => {
+            const isMine = p.id === mine.id;
+            return (
+              <div
+                key={p.id}
+                className={`rounded-lg p-7 border transition ${
+                  isMine
+                    ? 'bg-void-850 border-neon-600 glow-green'
+                    : 'bg-void-850 border-void-600 hover:border-void-500'
+                }`}
+              >
+                {isMine ? (
+                  <span className="inline-block text-[10px] bg-neon-500 text-void-950 px-2 py-0.5 rounded font-mono font-semibold mb-3">
+                    your machine
+                  </span>
+                ) : null}
+                <div className="w-12 h-12 flex items-center justify-center rounded-md bg-void-700 text-neon-500 border border-void-500 mb-5">
+                  <i className={`${p.icon} text-2xl`}></i>
+                </div>
+                <h3 className="font-display text-xl font-bold text-fog-100">
+                  {p.label.replace('Download for ', '')}
+                </h3>
+                <p className="text-sm text-fog-500 font-mono mt-1">{p.app}</p>
+                <p className="text-xs text-fog-600 font-mono mt-1">{p.note}</p>
+                <button
+                  className={`mt-5 w-full py-2.5 rounded-md font-mono text-sm font-semibold cursor-pointer transition ${
+                    isMine
+                      ? 'bg-neon-500 text-void-950 hover:bg-neon-400'
+                      : 'bg-void-700 text-fog-100 border border-void-500 hover:bg-void-600'
+                  }`}
+                >
+                  Download
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 rounded-lg border border-void-600 bg-void-950 px-5 py-4">
+          <p className="font-mono text-xs text-fog-500 mb-2">or install the CLI</p>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-neon-500">$</span>
+            <code className="font-mono text-sm text-fog-200 overflow-x-auto whitespace-nowrap flex-1">
+              {mine.command}
+            </code>
+            <button
+              onClick={() => { void copy(); }}
+              className="shrink-0 flex items-center gap-1 font-mono text-xs text-fog-500 hover:text-neon-400 transition cursor-pointer"
+            >
+              <i className={copied ? 'ri-check-line' : 'ri-file-copy-line'}></i>
+              <span>{copied ? 'copied' : 'copy'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
