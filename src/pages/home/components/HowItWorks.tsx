@@ -8,9 +8,9 @@ export default function HowItWorks() {
   return (
     <section id="how" className="py-24 md:py-28 bg-void-850 border-y border-void-600">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-14">
           <p className="font-mono text-neon-500 text-sm mb-3">$ man xlaunch</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             From install to working agent in three commands
           </h2>
         </div>

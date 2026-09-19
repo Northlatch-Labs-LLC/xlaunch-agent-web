@@ -9,7 +9,7 @@ const columns = [
 export default function Footer() {
   return (
     <>
-      <section className="py-24 md:py-28">
+      <section className="ambient relative py-24 md:py-32 overflow-hidden">
         <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
           <div className="bg-void-850 border border-void-600 rounded-2xl py-14 md:py-16 px-6 term-grid relative overflow-hidden">
             <div className="absolute inset-0 pointer-events-none">

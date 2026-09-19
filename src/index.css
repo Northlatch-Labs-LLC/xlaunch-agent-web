@@ -135,12 +135,34 @@ html, body {
 
 /* Motion is opt-out: everything below hides or moves only for visitors who
    have not asked for less of it, so content is never held back from them. */
+/* ambient light behind the plain sections, alternating sides down the page */
+.ambient::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: -14%;
+  width: 560px;
+  height: 560px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(38, 229, 133, 0.09), transparent 65%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.ambient:nth-of-type(even)::before {
+  left: auto;
+  right: -14%;
+  background: radial-gradient(circle, rgba(255, 174, 77, 0.06), transparent 65%);
+}
+.ambient > * { position: relative; }
+
 @media (prefers-reduced-motion: no-preference) {
+  [data-reveal],
   .reveal {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
   }
+  [data-reveal].is-visible,
   .reveal.is-visible {
     opacity: 1;
     transform: none;

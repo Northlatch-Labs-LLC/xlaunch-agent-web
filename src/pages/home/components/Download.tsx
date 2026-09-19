@@ -21,11 +21,11 @@ export default function Download() {
   };
 
   return (
-    <section id="download" className="py-24 md:py-28">
+    <section id="download" className="ambient relative py-24 md:py-32 overflow-hidden">
       <div className="max-w-5xl mx-auto px-5 md:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="font-mono text-neon-500 text-sm mb-3">$ xlaunch download</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             Get Xlaunch for your machine
           </h2>
           <p className="mt-4 text-fog-400 font-mono text-sm md:text-base">

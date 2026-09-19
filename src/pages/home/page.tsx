@@ -12,8 +12,10 @@ import Download from './components/Download';
 import Pricing from './components/Pricing';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
+import { useRevealAll } from '@/lib/reveal';
 
 export default function Home() {
+  useRevealAll();
   return (
     <div className="min-h-screen bg-void-900 text-fog-100">
       <Navbar />

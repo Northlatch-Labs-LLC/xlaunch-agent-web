@@ -51,11 +51,11 @@ const personas = [
 
 export default function Personas() {
   return (
-    <section id="personas" className="py-24 md:py-28">
+    <section id="personas" className="ambient relative py-24 md:py-32 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div data-reveal="" className="text-center max-w-2xl mx-auto mb-14">
           <p className="font-mono text-neon-500 text-sm mb-3">$ grep -r "who" personas/</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             Built for everyone who does the work
           </h2>
           <p className="mt-4 text-fog-400 font-mono text-sm md:text-base">
@@ -67,7 +67,7 @@ export default function Personas() {
           {personas.map((p) => (
             <div
               key={p.title}
-              className="group bg-void-850 border border-void-600 rounded-lg p-7 hover:border-neon-600 transition-all duration-300"
+              data-reveal="" className="group bento-tile rounded-xl p-7 hover:border-neon-600 transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-5">
                 <div className="w-11 h-11 flex items-center justify-center rounded-md bg-void-700 text-neon-500 border border-void-500">

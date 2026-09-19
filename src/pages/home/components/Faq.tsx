@@ -19,7 +19,7 @@ export default function Faq() {
       <div className="max-w-3xl mx-auto px-5 md:px-8">
         <div className="text-center mb-12">
           <p className="font-mono text-neon-500 text-sm mb-3">$ grep -r "?" faq/</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             Questions, answered
           </h2>
         </div>

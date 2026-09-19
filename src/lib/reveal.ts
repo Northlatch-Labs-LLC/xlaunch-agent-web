@@ -30,3 +30,30 @@ export function useReveal<T extends HTMLElement>(): RefObject<T | null> {
   }, []);
   return ref;
 }
+
+/**
+ * Reveal every `[data-reveal]` element under the document as it scrolls into
+ * view. One observer for the whole page, for markup that marks itself with an
+ * attribute instead of taking a ref. Siblings revealed together are staggered
+ * slightly so a grid reads as a sequence rather than a flash.
+ */
+export function useRevealAll(): void {
+  useEffect(() => {
+    const elements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+    if (typeof IntersectionObserver === 'undefined') {
+      for (const element of elements) element.classList.add('is-visible');
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      const arriving = entries.filter(entry => entry.isIntersecting);
+      arriving.forEach((entry, index) => {
+        const element = entry.target as HTMLElement;
+        element.style.transitionDelay = `${Math.min(index, 5) * 70}ms`;
+        element.classList.add('is-visible');
+        observer.unobserve(element);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    for (const element of elements) observer.observe(element);
+    return () => { observer.disconnect(); };
+  }, []);
+}
