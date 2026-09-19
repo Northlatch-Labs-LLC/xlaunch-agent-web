@@ -99,6 +99,41 @@ export interface Account {
   readonly balanceMicros: number;
   readonly billingEnabled: boolean;
   readonly usdPerMillionTokens: number;
+  /**
+   * Where the Gateway receives crypto. The Gateway sends `null` for a route it
+   * has no address for; the page offers only what has one.
+   */
+  readonly treasury: {
+    /** Receives SUI. */
+    readonly sui: string | null;
+    /** Which EVM chain the Gateway watches for USDC. */
+    readonly evmChain: 'ethereum' | 'base';
+    /** Receives USDC on `evmChain`. */
+    readonly evm: string | null;
+  };
+}
+
+/** A chain a customer can pay from. */
+export type WalletChain = 'sui' | 'ethereum' | 'base';
+
+/** A wallet the customer has registered as theirs. */
+export interface Wallet {
+  readonly id: number;
+  readonly chain: WalletChain;
+  readonly address: string;
+  readonly createdAt: string;
+}
+
+/** One payment the Gateway has seen for this account, by card or on chain. */
+export interface Payment {
+  readonly id: number;
+  /** `sui`, `ethereum`, `base`, or `stripe` for a card payment. */
+  readonly chain: string;
+  readonly txHash: string;
+  readonly asset: string;
+  readonly usdMicros: number;
+  readonly status: string;
+  readonly seenAt: string;
 }
 
 /** One line of the account's ledger. */
@@ -148,6 +183,12 @@ export const api = {
     request<MintedKey>(GATEWAY_URL, '/customer-api/keys', { method: 'POST', token, body: { name } }),
   revokeKey: (token: string, id: number) =>
     request<{ success: boolean }>(GATEWAY_URL, `/customer-api/keys/${id}`, { method: 'DELETE', token }),
+  wallets: (token: string) => request<Wallet[]>(GATEWAY_URL, '/customer-api/wallets', { token }),
+  addWallet: (token: string, chain: WalletChain, address: string) =>
+    request<Wallet>(GATEWAY_URL, '/customer-api/wallets', { method: 'POST', token, body: { chain, address } }),
+  removeWallet: (token: string, id: number) =>
+    request<{ success: boolean }>(GATEWAY_URL, `/customer-api/wallets/${id}`, { method: 'DELETE', token }),
+  payments: (token: string) => request<Payment[]>(GATEWAY_URL, '/customer-api/payments', { token }),
   /** Start a card checkout; the value is the Stripe-hosted page to send the customer to. */
   checkout: (token: string, purchase: Purchase) =>
     request<{ url: string }>(BILLING_URL, '/billing/checkout', { method: 'POST', token, body: purchase }),
@@ -171,6 +212,19 @@ export function formatUsd(micros: number): string {
   const dollars = Math.floor(cents / 100);
   const rest = String(cents % 100).padStart(2, '0');
   return `${negative ? '-' : ''}$${dollars.toLocaleString('en-US')}.${rest}`;
+}
+
+/**
+ * A treasury address worth showing, or undefined. Anything that is not a
+ * non-empty string is no address: an absent route must never render as text a
+ * customer could copy and send money to.
+ * @param value - the field as the Gateway sent it.
+ * @returns the trimmed address, or undefined.
+ */
+export function treasuryAddress(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  return trimmed === '' || trimmed === 'null' || trimmed === 'undefined' ? undefined : trimmed;
 }
 
 /** The gateway's base URL for API clients, shown to the customer beside their key. */

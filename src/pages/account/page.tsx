@@ -19,6 +19,7 @@ import {
   type Account, type ApiKey, type Failure, type LedgerEntry, type MintedKey, type Purchase, type Reading,
 } from '@/lib/api';
 import { useSession } from '@/lib/session';
+import CryptoPanel from './CryptoPanel';
 
 /** A read in flight, landed, or failed. */
 type Loadable<T> = { state: 'loading' } | { state: 'ready'; value: T } | { state: 'failed'; failure: Failure };
@@ -268,7 +269,7 @@ export default function AccountPage() {
           </div>
 
           <div className="lg:col-span-3">
-            <Panel title="Add credit" command="xlaunch credit add">
+            <Panel title="Add credit by card" command="xlaunch credit add --card">
               {!cardCheckoutConfigured
                 ? <p className="text-sm text-amber-300">Card checkout is not connected on this build yet, so credit cannot be bought here.</p>
                 : (
@@ -316,6 +317,14 @@ export default function AccountPage() {
             </Panel>
           </div>
         </div>
+
+        <Panel title="Pay with crypto" command="xlaunch credit add --crypto">
+          {account.state === 'loading' && <p className="text-sm text-fog-500">Reading payment routes…</p>}
+          {account.state === 'failed' && <Unread failure={account.failure} retry={() => { void loadAccount(); }} />}
+          {account.state === 'ready' && token !== undefined && (
+            <CryptoPanel token={token} account={account.value} guard={guard} onNotice={setNotice} />
+          )}
+        </Panel>
 
         <Panel title="Plans" command="xlaunch plan">
           <div className="grid gap-4 md:grid-cols-2">
