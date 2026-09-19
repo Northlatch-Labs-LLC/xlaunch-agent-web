@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import ProductWindow from './ProductWindow';
 import TerminalDemo from './TerminalDemo';
 import { detectPlatform } from '@/lib/platform';
 
@@ -56,7 +57,7 @@ export default function Hero() {
           <br />
           ships. You just press
           <br className="hidden md:block" />
-          <span className="text-neon-500"> launch.</span>
+          <span className="text-gradient"> launch.</span>
         </h1>
 
         <p className="mt-7 text-sm md:text-lg text-fog-300 max-w-2xl mx-auto font-mono leading-relaxed">
@@ -96,6 +97,10 @@ export default function Hero() {
         <p className="mt-5 font-mono text-xs text-fog-500">
           free to start · no account needed · macOS · Windows · Linux
         </p>
+
+        <div className="mt-14 md:mt-16">
+          <ProductWindow />
+        </div>
 
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
           {stats.map((s) => (

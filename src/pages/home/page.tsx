@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Workbench from './components/Workbench';
 import Personas from './components/Personas';
 import Agents from './components/Agents';
 import Features from './components/Features';
@@ -18,6 +19,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Workbench />
         <Personas />
         <Agents />
         <Features />

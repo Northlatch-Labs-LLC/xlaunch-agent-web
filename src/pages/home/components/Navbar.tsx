@@ -5,6 +5,7 @@ import { useSession } from '@/lib/session';
 
 const nav = [
   { label: 'who-it\'s-for', href: '#personas' },
+  { label: 'workbench', href: '#workbench' },
   { label: 'capabilities', href: '#capabilities' },
   { label: 'gateway', href: '#gateway' },
   { label: 'pricing', href: '#pricing' },
