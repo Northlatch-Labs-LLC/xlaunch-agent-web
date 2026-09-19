@@ -37,11 +37,11 @@ const work = [
 
 export default function Agents() {
   return (
-    <section id="work" className="py-24 md:py-28">
+    <section id="work" className="ambient relative py-24 md:py-32 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="max-w-2xl">
           <p className="font-mono text-neon-500 text-sm mb-3">$ xlaunch run</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             An engineer that works while you do not
           </h2>
           <p className="mt-4 text-fog-400 font-mono text-sm md:text-base leading-relaxed">
@@ -54,7 +54,7 @@ export default function Agents() {
           {work.map((k) => (
             <div
               key={k.title}
-              className="group bg-void-850 border border-void-600 rounded-lg p-7 hover:border-neon-600 transition-all duration-300"
+              data-reveal="" className="group bento-tile rounded-xl p-7 hover:border-neon-600 transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="w-10 h-10 flex items-center justify-center rounded-md bg-void-700 text-neon-500 border border-void-500">

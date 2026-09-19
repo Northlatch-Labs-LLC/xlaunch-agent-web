@@ -13,7 +13,7 @@ export default function Testimonials() {
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="font-mono text-neon-500 text-sm mb-3">$ xlaunch --version --verbose</p>
-          <h2 className="font-display text-2xl md:text-4xl font-bold leading-tight text-fog-100">
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] text-fog-100">
             Numbers you can check
           </h2>
           <p className="mt-4 text-fog-400 font-mono text-sm">

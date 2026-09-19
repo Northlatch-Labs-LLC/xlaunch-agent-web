@@ -6,3 +6,7 @@ dist/
 *.tsbuildinfo
 auto-imports.d.ts
 .DS_Store
+
+# Secrets for the billing service and any local env file. Never committed.
+.env
+server/.env
