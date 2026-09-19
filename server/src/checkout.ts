@@ -54,6 +54,12 @@ export function parseCheckoutRequest(body: unknown): CheckoutRequest {
   throw new CheckoutRefused('Unknown checkout kind')
 }
 
+/** Cents as a dollar amount for a message, without a float: `500` is `$5`, `1250` is `$12.50`. */
+function dollars(cents: number): string {
+  const rest = cents % 100
+  return `$${Math.floor(cents / 100)}${rest === 0 ? '' : `.${String(rest).padStart(2, '0')}`}`
+}
+
 /** The subset of Stripe's session parameters this service sets. */
 export interface SessionParams {
   mode: 'payment' | 'subscription'
@@ -103,7 +109,7 @@ export function sessionParams(request: CheckoutRequest, email: string, config: B
 
   if (request.amountCents < config.topupMinCents || request.amountCents > config.topupMaxCents) {
     throw new CheckoutRefused(
-      `A top-up is between ${config.topupMinCents} and ${config.topupMaxCents} cents`,
+      `A top-up is between ${dollars(config.topupMinCents)} and ${dollars(config.topupMaxCents)}.`,
     )
   }
   const metadata = { [META.kind]: 'topup', [META.email]: email }

@@ -31,8 +31,17 @@ describe('configuration', () => {
     assert.equal(config.plans.get('team')?.includedCreditCents, 10000)
   })
 
+  it('runs a test key without a webhook secret, and never a live key', () => {
+    const { STRIPE_WEBHOOK_SECRET: _omitted, ...withoutWebhook } = ENV
+    assert.equal(loadConfig(withoutWebhook).stripeWebhookSecret, undefined)
+    assert.throws(
+      () => loadConfig({ ...withoutWebhook, STRIPE_SECRET_KEY: `sk_live_${'0'.repeat(24)}` }),
+      (error: unknown) => error instanceof ConfigError && error.message.includes('STRIPE_WEBHOOK_SECRET'),
+    )
+  })
+
   it('refuses to load while any single value is missing, and names it', () => {
-    for (const name of Object.keys(ENV)) {
+    for (const name of Object.keys(ENV).filter(key => key !== 'STRIPE_WEBHOOK_SECRET')) {
       const partial: Record<string, string> = { ...ENV }
       delete partial[name]
       assert.throws(() => loadConfig(partial), (error: unknown) => (
@@ -46,6 +55,11 @@ describe('configuration', () => {
     assert.throws(() => loadConfig({ ...ENV, XLAUNCH_BILLING_SERVICE_TOKEN: 'short' }), ConfigError)
     assert.throws(() => loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: 'http://gateway.example' }), ConfigError)
     assert.doesNotThrow(() => loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: 'http://localhost:3001' }))
+  })
+
+  it('accepts a plan given as a Stripe product id, and refuses anything else', () => {
+    assert.equal(loadConfig({ ...ENV, STRIPE_PRICE_PRO: 'prod_abc123' }).plans.get('pro')?.stripePriceId, 'prod_abc123')
+    assert.throws(() => loadConfig({ ...ENV, STRIPE_PRICE_PRO: 'plan_abc123' }), ConfigError)
   })
 
   it('refuses inverted top-up bounds and non-integer amounts', () => {
@@ -81,6 +95,10 @@ describe('checkout', () => {
     assert.throws(() => sessionParams({ kind: 'topup', amountCents: 499 }, EMAIL, config), CheckoutRefused)
     assert.throws(() => sessionParams({ kind: 'topup', amountCents: 50001 }, EMAIL, config), CheckoutRefused)
     assert.throws(() => sessionParams({ kind: 'topup', amountCents: -2500 }, EMAIL, config), CheckoutRefused)
+    assert.throws(
+      () => sessionParams({ kind: 'topup', amountCents: 200 }, EMAIL, config),
+      (error: unknown) => error instanceof CheckoutRefused && error.message === 'A top-up is between $5 and $500.',
+    )
   })
 
   it('sells a plan by its configured Stripe price and writes the account onto the subscription', () => {

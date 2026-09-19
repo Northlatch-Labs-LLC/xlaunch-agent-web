@@ -18,7 +18,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import Stripe from 'stripe'
 import { CheckoutRefused, parseCheckoutRequest, sessionParams } from './checkout.ts'
-import { ConfigError, loadConfig, type BillingConfig } from './config.ts'
+import { ConfigError, loadConfig, type BillingConfig, type PlanConfig } from './config.ts'
 import { applyCredit, GatewayUnavailable, whoIs } from './gateway.ts'
 import { outcomeOf } from './webhook.ts'
 
@@ -104,6 +104,12 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
     }
 
     if (path === '/billing/webhook' && request.method === 'POST') {
+      if (config.stripeWebhookSecret === undefined) {
+        // Failing the delivery keeps Stripe retrying until the secret is set.
+        log('webhook.unconfigured')
+        send(response, 503, { error: 'Webhook signing secret is not configured' })
+        return
+      }
       let event: Stripe.Event
       try {
         const signature = request.headers['stripe-signature']
@@ -151,18 +157,62 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
   }
 }
 
+/**
+ * Turn every plan's Stripe reference into a verified recurring USD Price id.
+ *
+ * A plan may be configured with a Product id; its default price is what gets
+ * sold. Either way the price is read back from Stripe before the service
+ * accepts traffic, so a plan that cannot be charged as a subscription stops the
+ * service at start instead of failing a customer at checkout.
+ *
+ * @param config - the loaded configuration.
+ * @param stripe - the Stripe client.
+ * @returns the configuration with every plan pointing at a Price id.
+ * @throws ConfigError naming the plan and what is wrong with it.
+ */
+export async function resolvePlans(config: BillingConfig, stripe: Stripe): Promise<BillingConfig> {
+  const plans = new Map<string, PlanConfig>()
+  for (const plan of config.plans.values()) {
+    let priceId = plan.stripePriceId
+    if (priceId.startsWith('prod_')) {
+      const product = await stripe.products.retrieve(priceId)
+      const fallback = product.default_price
+      if (fallback === null || fallback === undefined) {
+        throw new ConfigError(`plan "${plan.id}": Stripe product ${priceId} has no default price. Add a recurring price to it, or configure the price id directly.`)
+      }
+      priceId = typeof fallback === 'string' ? fallback : fallback.id
+    }
+    const price = await stripe.prices.retrieve(priceId)
+    if (!price.active) throw new ConfigError(`plan "${plan.id}": Stripe price ${priceId} is archived`)
+    if (price.recurring === null) throw new ConfigError(`plan "${plan.id}": Stripe price ${priceId} is one-time, and a plan needs a recurring price`)
+    if (price.currency !== 'usd') throw new ConfigError(`plan "${plan.id}": Stripe price ${priceId} is in ${price.currency}, and only usd is sold`)
+    plans.set(plan.id, { ...plan, stripePriceId: priceId })
+  }
+  return { ...config, plans }
+}
+
 // Started only when run directly, so tests can import the handler.
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
-    const config = loadConfig()
-    const stripe = new Stripe(config.stripeSecretKey)
+    const loaded = loadConfig()
+    const stripe = new Stripe(loaded.stripeSecretKey)
+    const config = await resolvePlans(loaded, stripe)
     const handler = createHandler(config, stripe)
     createServer((request, response) => {
       handler(request, response).catch((cause: unknown) => {
         log('request.crashed', { detail: cause instanceof Error ? cause.message : String(cause) })
         if (!response.headersSent) send(response, 500, { error: 'Internal error' })
       })
-    }).listen(config.port, () => { log('listening', { port: config.port, plans: [...config.plans.keys()] }) })
+    }).listen(config.port, () => {
+      if (config.stripeWebhookSecret === undefined) {
+        log('WARNING', { detail: 'STRIPE_WEBHOOK_SECRET is not set: test checkouts will complete but no credit will be applied' })
+      }
+      log('listening', {
+        port: config.port,
+        mode: config.stripeSecretKey.includes('_live_') ? 'LIVE' : 'test',
+        plans: [...config.plans.values()].map(plan => `${plan.id}:${plan.stripePriceId}`),
+      })
+    })
   } catch (cause: unknown) {
     if (cause instanceof ConfigError) {
       process.stderr.write(`billing service not started: ${cause.message}\n`)
