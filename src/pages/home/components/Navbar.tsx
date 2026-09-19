@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Logo from '@/components/feature/Logo';
+import { useSession } from '@/lib/session';
 
 const nav = [
   { label: 'who-it\'s-for', href: '#personas' },
@@ -12,6 +14,7 @@ const nav = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { session } = useSession();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -42,15 +45,28 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden md:flex items-center gap-4">
-          <a href="#docs" className="text-[13px] text-fog-400 hover:text-fog-100 cursor-pointer whitespace-nowrap">
-            sign in
-          </a>
-          <a
-            href="#pricing"
-            className="text-[13px] font-semibold bg-neon-500 text-void-950 px-4 py-2 rounded-md hover:bg-neon-400 transition cursor-pointer whitespace-nowrap"
-          >
-            start free
-          </a>
+          {session === undefined
+            ? (
+              <>
+                <Link to="/signin" className="text-[13px] text-fog-400 hover:text-fog-100 cursor-pointer whitespace-nowrap">
+                  sign in
+                </Link>
+                <Link
+                  to="/signup"
+                  className="text-[13px] font-semibold bg-neon-500 text-void-950 px-4 py-2 rounded-md hover:bg-neon-400 transition cursor-pointer whitespace-nowrap"
+                >
+                  start free
+                </Link>
+              </>
+            )
+            : (
+              <Link
+                to="/account"
+                className="text-[13px] font-semibold bg-neon-500 text-void-950 px-4 py-2 rounded-md hover:bg-neon-400 transition cursor-pointer whitespace-nowrap"
+              >
+                account
+              </Link>
+            )}
         </div>
         <button
           className="md:hidden w-10 h-10 flex items-center justify-center cursor-pointer text-fog-200"
@@ -71,12 +87,12 @@ export default function Navbar() {
               {n.label}
             </a>
           ))}
-          <a
-            href="#pricing"
+          <Link
+            to={session === undefined ? '/signup' : '/account'}
             className="mt-2 bg-neon-500 text-void-950 px-4 py-2.5 rounded-md text-center cursor-pointer font-semibold"
           >
-            start free
-          </a>
+            {session === undefined ? 'start free' : 'account'}
+          </Link>
         </div>
       )}
     </header>

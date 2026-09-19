@@ -1,0 +1,17 @@
+{
+  "name": "xlaunch-billing",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Xlaunch billing service: Stripe Checkout and webhooks, turning settled payments into Xlaunch Gateway credit",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "stripe": "22.6.2"
+  }
+}
