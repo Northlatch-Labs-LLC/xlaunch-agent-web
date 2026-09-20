@@ -6,6 +6,7 @@
 #   XLAUNCH_GATEWAY_URL             the Gateway's public origin
 #   XLAUNCH_BILLING_URL             the billing service's public origin
 #   XLAUNCH_STRIPE_PUBLISHABLE_KEY  the Stripe publishable key (pk_...)
+#   XLAUNCH_HARNESS_INSTALL         the command that installs the harness, once it is published
 #
 # Every variable is optional: an unset one leaves that part of the site saying
 # it is not connected. A SET value that is malformed stops the container,
@@ -33,16 +34,19 @@ check() {
 gateway=${XLAUNCH_GATEWAY_URL:-}
 billing=${XLAUNCH_BILLING_URL:-}
 stripe=${XLAUNCH_STRIPE_PUBLISHABLE_KEY:-}
+install=${XLAUNCH_HARNESS_INSTALL:-}
 
 check XLAUNCH_GATEWAY_URL "$gateway" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_BILLING_URL "$billing" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_STRIPE_PUBLISHABLE_KEY "$stripe" '^pk_(test|live)_[A-Za-z0-9]+$'
+check XLAUNCH_HARNESS_INSTALL "$install" '^[A-Za-z0-9 @/._:=-]+$'
 
 cat > "$out" <<EOF
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "$gateway",
   billingUrl: "$billing",
-  stripePublishableKey: "$stripe"
+  stripePublishableKey: "$stripe",
+  harnessInstallCommand: "$install"
 };
 EOF
 

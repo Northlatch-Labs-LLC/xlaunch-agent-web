@@ -19,6 +19,7 @@ import {
   type Account, type ApiKey, type Failure, type LedgerEntry, type MintedKey, type Purchase, type Reading,
 } from '@/lib/api';
 import { useSession } from '@/lib/session';
+import HarnessPanel from './HarnessPanel';
 import CryptoPanel from './CryptoPanel';
 
 /** A read in flight, landed, or failed. */
@@ -351,6 +352,19 @@ export default function AccountPage() {
           )}
         </Panel>
 
+        <Panel title="Your harness" command="xlaunch web">
+          <HarnessPanel
+            gatewayApiBase={gatewayApiBase}
+            mintedKey={minted?.key}
+            keyCount={keys.state === 'ready' ? keys.value.length : undefined}
+            onCreateKey={() => {
+              const field = document.getElementById('new-key-name');
+              field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              field?.focus({ preventScroll: true });
+            }}
+          />
+        </Panel>
+
         <Panel
           title="API keys"
           command="xlaunch keys"
@@ -408,6 +422,7 @@ export default function AccountPage() {
               onKeyDown={(event) => { if (event.key === 'Enter') void mint(); }}
               maxLength={100}
               placeholder="key name, e.g. laptop"
+              id="new-key-name"
               aria-label="New key name"
               className="flex-1 rounded-md bg-void-850 border border-void-500 px-4 py-2.5 text-sm text-fog-100 placeholder-fog-600 outline-none focus:border-neon-500 transition"
             />

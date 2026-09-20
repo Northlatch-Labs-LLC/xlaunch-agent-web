@@ -20,6 +20,7 @@ interface RuntimeConfig {
   readonly gatewayUrl?: unknown;
   readonly billingUrl?: unknown;
   readonly stripePublishableKey?: unknown;
+  readonly harnessInstallCommand?: unknown;
 }
 
 declare global {
@@ -55,6 +56,13 @@ export const GATEWAY_URL =
 /** The Xlaunch billing service, which creates Stripe checkouts. Empty when card payment is not set up. */
 export const BILLING_URL =
   origin(runtime.billingUrl) || origin(import.meta.env['VITE_BILLING_URL']);
+
+/**
+ * The command that installs the harness, once it is published. Empty until
+ * then: a command that fails is worse than no command.
+ */
+export const HARNESS_INSTALL_COMMAND =
+  text(runtime.harnessInstallCommand) || text(import.meta.env['VITE_HARNESS_INSTALL_COMMAND']);
 
 /** The Stripe publishable key. Safe for the browser; it cannot create a charge. Never the secret key. */
 export const STRIPE_PUBLISHABLE_KEY =
