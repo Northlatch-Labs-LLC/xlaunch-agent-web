@@ -224,7 +224,13 @@ export function formatUsd(micros: number): string {
 export function treasuryAddress(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
   const trimmed = value.trim();
-  return trimmed === '' || trimmed === 'null' || trimmed === 'undefined' ? undefined : trimmed;
+  if (trimmed === '' || trimmed === 'null' || trimmed === 'undefined') return undefined;
+  // A burn address is a configured string and still no treasury: money sent
+  // to it is gone. The zero address and the conventional "dead" address are
+  // what a placeholder or a test leaves behind, so neither is ever offered.
+  const digits = trimmed.replace(/^0x/i, '').toLowerCase();
+  if (/^0+$/.test(digits) || /^0+dead$/.test(digits)) return undefined;
+  return trimmed;
 }
 
 /** The gateway's base URL for API clients, shown to the customer beside their key. */
