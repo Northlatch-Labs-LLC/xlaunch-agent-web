@@ -18,6 +18,7 @@ import {
   api, cardCheckoutConfigured, formatUsd, gatewayApiBase,
   type Account, type ApiKey, type Failure, type LedgerEntry, type MintedKey, type Purchase, type Reading,
 } from '@/lib/api';
+import { PLAN_PARAM, isPaidPlan, planCheckoutPath } from '@/lib/checkout';
 import { useSession } from '@/lib/session';
 import HarnessPanel from './HarnessPanel';
 import CryptoPanel from './CryptoPanel';
@@ -152,7 +153,41 @@ export default function AccountPage() {
     return () => { clearInterval(timer); settling.current = false; };
   }, [params, setParams, loadAccount, loadLedger]);
 
-  if (session === undefined) return <Navigate to="/signin?next=/account" replace />;
+  // Arrived from a plan button. The visitor already chose, so the checkout
+  // starts without a second click; Stripe's page is where they confirm and pay.
+  // The plan leaves the address first, so a reload or the way back from Stripe
+  // never starts it again.
+  const pickedPlan = params.get(PLAN_PARAM);
+  const startedPlan = useRef(false);
+  useEffect(() => {
+    if (token === undefined || !isPaidPlan(pickedPlan) || startedPlan.current) return;
+    startedPlan.current = true;
+    setParams({}, { replace: true });
+    if (!cardCheckoutConfigured) {
+      setNotice({ tone: 'info', text: 'Card checkout is not connected on this build yet. You can pay with crypto below.' });
+      return;
+    }
+    setPending(pickedPlan);
+    void (async () => {
+      const reading = guard(await api.checkout(token, { kind: 'subscription', plan: pickedPlan }));
+      if (reading.ok) {
+        window.location.assign(reading.value.url);
+        return;
+      }
+      setPending(undefined);
+      setNotice({ tone: 'bad', text: reading.failure.message });
+    })();
+  }, [token, pickedPlan, setParams, guard]);
+
+  if (session === undefined) {
+    // A picked plan survives sign-in: it rides inside `next`. Someone picking a
+    // plan is most often new, so they land on account creation; both pages link
+    // to each other and carry `next` across.
+    if (isPaidPlan(pickedPlan)) {
+      return <Navigate to={`/signup?next=${encodeURIComponent(planCheckoutPath(pickedPlan))}`} replace />;
+    }
+    return <Navigate to="/signin?next=/account" replace />;
+  }
 
   const buy = async (purchase: Purchase, label: string) => {
     if (token === undefined || pending !== undefined) return;

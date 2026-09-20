@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import Checkout from './Checkout';
-import { cardReady, checkoutUrl } from '@/lib/checkout';
+import { useNavigate } from 'react-router-dom';
+import { isPaidPlan, planCheckoutPath } from '@/lib/checkout';
 
 export type Plan = {
   id: string;
@@ -74,21 +73,20 @@ const plans: Plan[] = [
 ];
 
 export default function Pricing() {
-  const [selected, setSelected] = useState<Plan | null>(null);
+  const navigate = useNavigate();
 
   /**
-   * One click, not two: a plan whose hosted checkout exists opens it directly.
-   * Anything else opens the panel, which states what is available rather than
-   * simulating a payment.
+   * A paid plan goes to the account page, which starts the card checkout for
+   * the signed-in customer and takes a visitor through sign-in first. The free
+   * plan has nothing to pay: it goes to the install section.
    * @param plan - the plan whose button was pressed.
    */
   const choose = (plan: Plan): void => {
-    const url = checkoutUrl(plan.id);
-    if (url !== undefined) {
-      window.location.assign(url);
+    if (isPaidPlan(plan.id)) {
+      navigate(planCheckoutPath(plan.id));
       return;
     }
-    setSelected(plan);
+    document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -159,8 +157,6 @@ export default function Pricing() {
           </span>
         </div>
       </div>
-
-      {selected && <Checkout plan={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }
