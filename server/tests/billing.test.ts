@@ -55,6 +55,9 @@ describe('configuration', () => {
     assert.throws(() => loadConfig({ ...ENV, XLAUNCH_BILLING_SERVICE_TOKEN: 'short' }), ConfigError)
     assert.throws(() => loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: 'http://gateway.example' }), ConfigError)
     assert.doesNotThrow(() => loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: 'http://localhost:3001' }))
+    // A single-label name is a private network name; only the server-to-server address may use one.
+    assert.doesNotThrow(() => loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: 'http://gateway:3001' }))
+    assert.throws(() => loadConfig({ ...ENV, XLAUNCH_SITE_ORIGIN: 'http://site' }), ConfigError)
   })
 
   it('accepts a plan given as a Stripe product id, and refuses anything else', () => {

@@ -69,8 +69,17 @@ function positiveInteger(env: NodeJS.ProcessEnv, name: string): number {
   return Number(raw)
 }
 
-/** Read a required URL and return it without a trailing slash. */
-function url(env: NodeJS.ProcessEnv, name: string): string {
+/**
+ * Read a required URL and return it without a trailing slash.
+ *
+ * Plain http is refused except where it cannot leave the machine or the
+ * private network: `localhost`, and, for a server-to-server address only, a
+ * single-label host such as `gateway`. A name with no dot is resolved by the
+ * container network's own DNS and never by the public one, which is how
+ * services on one Docker network reach each other. An address a browser uses
+ * is never `internal`.
+ */
+function url(env: NodeJS.ProcessEnv, name: string, reach: 'public' | 'internal' = 'public'): string {
   const raw = required(env, name)
   let parsed: URL
   try {
@@ -78,8 +87,10 @@ function url(env: NodeJS.ProcessEnv, name: string): string {
   } catch {
     throw new ConfigError(`${name} is not a URL: "${raw}"`)
   }
-  if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost' && parsed.hostname !== '127.0.0.1'
-    && !parsed.hostname.endsWith('.localhost')) {
+  const local = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1'
+    || parsed.hostname.endsWith('.localhost')
+  const privateName = reach === 'internal' && !parsed.hostname.includes('.')
+  if (parsed.protocol !== 'https:' && !local && !privateName) {
     throw new ConfigError(`${name} must be https outside local development`)
   }
   return raw.replace(/\/+$/, '')
@@ -138,7 +149,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): BillingConfig 
   return {
     port: positiveInteger(env, 'PORT'),
     siteOrigin: url(env, 'XLAUNCH_SITE_ORIGIN'),
-    gatewayUrl: url(env, 'XLAUNCH_GATEWAY_URL'),
+    // The service calls the Gateway itself; no browser ever sees this address.
+    gatewayUrl: url(env, 'XLAUNCH_GATEWAY_URL', 'internal'),
     gatewayServiceToken,
     stripeSecretKey,
     stripeWebhookSecret,

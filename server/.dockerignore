@@ -1,0 +1,7 @@
+# The secrets file never enters a build context, even though the Dockerfile
+# copies only package files and src: the context itself is sent to the daemon.
+.env
+.env.*
+!.env.example
+node_modules
+tests
