@@ -15,9 +15,7 @@ const LINKS: Record<string, string | undefined> = {
   team: import.meta.env['VITE_STRIPE_LINK_TEAM'] as string | undefined,
 };
 
-/** The publishable key, for Elements-based flows. Never the secret key. */
-export const STRIPE_PUBLISHABLE_KEY =
-  (import.meta.env['VITE_STRIPE_PUBLISHABLE_KEY'] as string | undefined) ?? '';
+export { STRIPE_PUBLISHABLE_KEY } from './runtime-config';
 
 /**
  * The hosted checkout for a plan.

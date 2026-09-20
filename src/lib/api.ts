@@ -8,6 +8,8 @@
  * what to show for each case; this layer never decides for it by defaulting.
  */
 
+import { BILLING_URL, GATEWAY_URL } from './runtime-config';
+
 /** A value that was read, or the reason it was not. */
 export type Reading<T> =
   | { readonly ok: true; readonly value: T }
@@ -24,9 +26,6 @@ export interface Failure {
   readonly kind: 'unconfigured' | 'signed-out' | 'refused' | 'unreachable';
   readonly message: string;
 }
-
-const GATEWAY_URL = ((import.meta.env['VITE_GATEWAY_URL'] as string | undefined) ?? '').replace(/\/+$/, '');
-const BILLING_URL = ((import.meta.env['VITE_BILLING_URL'] as string | undefined) ?? '').replace(/\/+$/, '');
 
 /** Whether this build knows where accounts live. */
 export const accountsConfigured = GATEWAY_URL !== '';

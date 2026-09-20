@@ -1,4 +1,9 @@
+import { GATEWAY_URL } from '../../../lib/runtime-config';
+
 export default function Gateway() {
+  // The sample shows the Gateway this site is connected to. With none, it shows
+  // a placeholder no reader could mistake for a working address.
+  const sampleBase = GATEWAY_URL === '' ? 'https://<your-gateway>' : GATEWAY_URL;
   return (
     <section id="gateway" className="py-24 md:py-28 bg-void-850 border-y border-void-600">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
@@ -51,14 +56,14 @@ export default function Gateway() {
               </div>
               <div className="mt-1">
                 client = OpenAI(<span className="text-fog-300">base_url</span>=
-                <span className="text-neon-400">"https://gateway.xlaunch.app/v1"</span>)
+                <span className="text-neon-400">"{sampleBase}/v1"</span>)
               </div>
               <div className="mt-4 text-fog-500"># anthropic? same deal</div>
               <div className="mt-2 text-fog-400">
                 client = anthropic.<span className="text-fog-300">Anthropic</span>(
               </div>
               <div className="pl-6 text-fog-400">
-                base_url=<span className="text-neon-400">"https://gateway.xlaunch.app"</span>)
+                base_url=<span className="text-neon-400">"{sampleBase}"</span>)
               </div>
               <div className="mt-4 text-fog-500"># done — route any model, one bill</div>
               <div className="mt-2">

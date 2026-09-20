@@ -1,0 +1,49 @@
+#!/bin/sh
+# Write /runtime-config.js from this container's environment, before nginx
+# starts. The official nginx image runs every executable in
+# /docker-entrypoint.d in name order.
+#
+#   XLAUNCH_GATEWAY_URL             the Gateway's public origin
+#   XLAUNCH_BILLING_URL             the billing service's public origin
+#   XLAUNCH_STRIPE_PUBLISHABLE_KEY  the Stripe publishable key (pk_...)
+#
+# Every variable is optional: an unset one leaves that part of the site saying
+# it is not connected. A SET value that is malformed stops the container,
+# because a site that starts with a half-written address looks healthy and is
+# not.
+set -eu
+
+out=/usr/share/nginx/html/runtime-config.js
+
+# The values are spliced into a JavaScript string literal, so only characters
+# that cannot end one are admitted. An origin and a publishable key need no
+# others.
+check() {
+  name=$1
+  value=$2
+  pattern=$3
+  if [ -n "$value" ] && ! printf '%s' "$value" | grep -Eq "$pattern"; then
+    # The value is never echoed: the commonest mistake is a secret key pasted
+    # where the publishable one belongs, and logs are not a safe place for it.
+    echo "runtime-config: $name is set but is not a valid value for it" >&2
+    exit 1
+  fi
+}
+
+gateway=${XLAUNCH_GATEWAY_URL:-}
+billing=${XLAUNCH_BILLING_URL:-}
+stripe=${XLAUNCH_STRIPE_PUBLISHABLE_KEY:-}
+
+check XLAUNCH_GATEWAY_URL "$gateway" '^https?://[A-Za-z0-9._~:/-]+$'
+check XLAUNCH_BILLING_URL "$billing" '^https?://[A-Za-z0-9._~:/-]+$'
+check XLAUNCH_STRIPE_PUBLISHABLE_KEY "$stripe" '^pk_(test|live)_[A-Za-z0-9]+$'
+
+cat > "$out" <<EOF
+window.__XLAUNCH_CONFIG__ = {
+  gatewayUrl: "$gateway",
+  billingUrl: "$billing",
+  stripePublishableKey: "$stripe"
+};
+EOF
+
+echo "runtime-config: gateway=${gateway:-unset} billing=${billing:-unset} stripe=$([ -n "$stripe" ] && echo set || echo unset)"

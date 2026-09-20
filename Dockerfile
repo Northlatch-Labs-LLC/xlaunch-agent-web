@@ -10,4 +10,7 @@ RUN npm run build
 FROM nginx:1.29-alpine
 COPY --from=build /app/out /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Runs before nginx starts and writes /runtime-config.js from the environment,
+# so this one image serves any environment.
+COPY --chmod=755 docker/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 EXPOSE 80
