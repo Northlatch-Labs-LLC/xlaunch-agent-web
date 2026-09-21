@@ -1,0 +1,92 @@
+/* The site's two backends: the Xlaunch Gateway, which owns accounts, balances,
+   keys, wallets and payments, and the billing service, which owns card
+   checkout. The contract is the one the previous build used, unchanged.
+
+   Every call resolves to a Reading: { ok: true, value } or { ok: false,
+   failure: { kind, message } }. A balance that could not be read is never
+   shown as zero, and a key list that failed is never shown as "no keys".
+   kind: "unconfigured" | "signed-out" | "refused" | "unreachable". */
+(function () {
+  "use strict";
+  var XL = window.XL;
+  var TIMEOUT = 15000;
+
+  function messageOf(body, fallback) {
+    if (body && typeof body === "object") {
+      if (typeof body.error === "string") return body.error;
+      if (body.error && typeof body.error.message === "string") return body.error.message;
+    }
+    return fallback;
+  }
+
+  function request(base, path, opt) {
+    opt = opt || {};
+    if (!base) return Promise.resolve({ ok: false, failure: { kind: "unconfigured", message: "This site has not been connected to its backend yet." } });
+    var headers = {};
+    if (opt.token) headers.authorization = "Bearer " + opt.token;
+    if (opt.body !== undefined) headers["content-type"] = "application/json";
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT) : 0;
+    return fetch(base + path, {
+      method: opt.method || "GET", headers: headers,
+      body: opt.body === undefined ? undefined : JSON.stringify(opt.body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return undefined; }).then(function (body) {
+        if (r.status === 401) return { ok: false, failure: { kind: "signed-out", message: messageOf(body, "Sign in to continue.") } };
+        if (!r.ok) return { ok: false, failure: { kind: r.status >= 500 ? "unreachable" : "refused", message: messageOf(body, "The server answered " + r.status + ".") } };
+        if (body === undefined) return { ok: false, failure: { kind: "unreachable", message: "The server sent an answer that could not be read." } };
+        return { ok: true, value: body };
+      });
+    }, function () {
+      clearTimeout(timer);
+      return { ok: false, failure: { kind: "unreachable", message: "The server could not be reached. Check your connection and try again." } };
+    });
+  }
+
+  var G = XL.gatewayUrl, B = XL.billingUrl;
+  var api = {
+    signUp: function (email, password) { return request(G, "/customer-api/signup", { method: "POST", body: { email: email, password: password } }); },
+    signIn: function (email, password) { return request(G, "/customer-api/login", { method: "POST", body: { email: email, password: password } }); },
+    signOut: function (t) { return request(G, "/customer-api/logout", { method: "POST", token: t }); },
+    account: function (t) { return request(G, "/customer-api/me", { token: t }); },
+    ledger: function (t) { return request(G, "/customer-api/ledger", { token: t }); },
+    keys: function (t) { return request(G, "/customer-api/keys", { token: t }); },
+    mintKey: function (t, name) { return request(G, "/customer-api/keys", { method: "POST", token: t, body: { name: name } }); },
+    revokeKey: function (t, id) { return request(G, "/customer-api/keys/" + encodeURIComponent(id), { method: "DELETE", token: t }); },
+    wallets: function (t) { return request(G, "/customer-api/wallets", { token: t }); },
+    addWallet: function (t, chain, address) { return request(G, "/customer-api/wallets", { method: "POST", token: t, body: { chain: chain, address: address } }); },
+    removeWallet: function (t, id) { return request(G, "/customer-api/wallets/" + encodeURIComponent(id), { method: "DELETE", token: t }); },
+    payments: function (t) { return request(G, "/customer-api/payments", { token: t }); },
+    /* the value is the Stripe-hosted page to send the customer to */
+    checkout: function (t, purchase) { return request(B, "/billing/checkout", { method: "POST", token: t, body: purchase }); }
+  };
+
+  /* micro-dollars to dollars, integer arithmetic throughout. Sub-cent amounts
+     keep their real digits so a charge never prints as free. */
+  function usd(micros) {
+    var neg = micros < 0, a = Math.abs(micros);
+    if (micros !== 0 && a < 10000) {
+      var d = String(a); while (d.length < 6) d = "0" + d;
+      return (neg ? "-" : "") + "$0." + d.replace(/0+$/, "");
+    }
+    var cents = Math.round(a / 10000), dollars = Math.floor(cents / 100), rest = String(cents % 100);
+    if (rest.length < 2) rest = "0" + rest;
+    return (neg ? "-" : "") + "$" + dollars.toLocaleString("en-US") + "." + rest;
+  }
+
+  /* a treasury address worth showing, or undefined. An absent route, the zero
+     address and the conventional dead address are never offered: money sent
+     there is gone. */
+  function treasury(v) {
+    if (typeof v !== "string") return undefined;
+    var t = v.trim();
+    if (!t || t === "null" || t === "undefined") return undefined;
+    var d = t.replace(/^0x/i, "").toLowerCase();
+    if (/^0+$/.test(d) || /^0+dead$/.test(d)) return undefined;
+    return t;
+  }
+
+  window.XLapi = { api: api, usd: usd, treasury: treasury };
+})();

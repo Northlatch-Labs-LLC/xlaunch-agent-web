@@ -1,4 +1,7 @@
-node_modules
-out
+server
+site-build
 .git
-.DS_Store
+.claude
+.env*
+README.md
+**/.DS_Store

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your account — Xlaunch</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0f0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/xl.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav shell-top">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
+    <div class="nav-cta"><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
+  </div>
+</header>
+<main id="main" class="acct">
+  <div class="wrap">
+    <div class="acct-head"><div><p class="cmd"><span data-glyph="user"></span>$ xlaunch account</p><h1>Your account</h1></div></div>
+    <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
+    <div class="acct-grid">
+      <div class="acct-grid two">
+      <section class="panel" aria-labelledby="bal-h">
+        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch balance</p><h2 id="bal-h">Balance</h2></div></header>
+        <div class="bd"><div id="balance"><p class="loading">Reading your balance</p></div></div>
+      </section>
+      <section class="panel" aria-labelledby="card-h">
+        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add --card</p><h2 id="card-h">Add credit by card</h2></div></header>
+        <div class="bd"><div id="cards"></div></div>
+      </section>
+      </div>
+      <section class="panel" aria-labelledby="cr-h">
+        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add --crypto</p><h2 id="cr-h">Pay with crypto</h2></div></header>
+        <div class="bd"><div id="crypto"><p class="loading">Reading payment routes</p></div></div>
+      </section>
+      <section class="panel" aria-labelledby="pl-h">
+        <header><div><p class="cmd"><span data-glyph="tag"></span>$ xlaunch plan</p><h2 id="pl-h">Plans</h2></div></header>
+        <div class="bd"><div id="plans"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="hn-h">
+        <header><div><p class="cmd"><span data-glyph="terminal"></span>$ xlaunch web</p><h2 id="hn-h">Your harness</h2></div></header>
+        <div class="bd"><div id="harness"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="ky-h">
+        <header><div><p class="cmd"><span data-glyph="key"></span>$ xlaunch keys</p><h2 id="ky-h">API keys</h2></div><code class="aside" id="keys-base"></code></header>
+        <div class="bd"><div id="key-reveal"></div><div id="keys-list"></div><div class="row-form" style="margin-top:16px"><input class="input" id="new-key" maxlength="100" placeholder="key name, e.g. laptop" aria-label="New key name"><button class="btn btn-primary" id="mint" type="button" disabled>Create key</button></div></div>
+      </section>
+      <section class="panel" aria-labelledby="lg-h">
+        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div></header>
+        <div class="bd"><div id="ledger"></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="/js/blocks.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/api.js" defer></script>
+<script src="/js/account.js" defer></script>
+</body>
+</html>
