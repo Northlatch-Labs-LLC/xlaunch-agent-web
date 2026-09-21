@@ -6,6 +6,7 @@
  * layout and are not screenshots of anyone's work.
  */
 
+import type { ReactNode } from 'react';
 import { useReveal } from '@/lib/reveal';
 
 function Tile({ className = '', eyebrow, title, body, children }: {
@@ -13,7 +14,7 @@ function Tile({ className = '', eyebrow, title, body, children }: {
   eyebrow: string;
   title: string;
   body: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const ref = useReveal<HTMLDivElement>();
   return (

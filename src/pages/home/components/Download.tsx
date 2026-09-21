@@ -1,5 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ALL_INSTALLS, detectPlatform } from '@/lib/platform';
+import { DESKTOP_DOWNLOADS } from '@/lib/runtime-config';
+
+/** The card button's look: the visitor's own platform is the filled one. */
+function buttonClass(isMine: boolean): string {
+  return `mt-5 w-full py-2.5 rounded-md font-mono text-sm font-semibold cursor-pointer transition ${
+    isMine
+      ? 'bg-neon-500 text-void-950 hover:bg-neon-400'
+      : 'bg-void-700 text-fog-100 border border-void-500 hover:bg-void-600'
+  }`;
+}
 
 /**
  * The download section: the visitor's own platform first, as one button, with
@@ -9,6 +19,13 @@ import { ALL_INSTALLS, detectPlatform } from '@/lib/platform';
 export default function Download() {
   const mine = useMemo(() => detectPlatform(), []);
   const [copied, setCopied] = useState(false);
+  const commandRef = useRef<HTMLDivElement>(null);
+
+  /** Copy the install command and bring it into view, so the visitor sees what they now hold. */
+  const install = async (): Promise<void> => {
+    await copy();
+    commandRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   const copy = async (): Promise<void> => {
     try {
@@ -58,21 +75,23 @@ export default function Download() {
                 </h3>
                 <p className="text-sm text-fog-500 font-mono mt-1">{p.app}</p>
                 <p className="text-xs text-fog-600 font-mono mt-1">{p.note}</p>
-                <button
-                  className={`mt-5 w-full py-2.5 rounded-md font-mono text-sm font-semibold cursor-pointer transition ${
-                    isMine
-                      ? 'bg-neon-500 text-void-950 hover:bg-neon-400'
-                      : 'bg-void-700 text-fog-100 border border-void-500 hover:bg-void-600'
-                  }`}
-                >
-                  Download
-                </button>
+                {DESKTOP_DOWNLOADS[p.id] !== '' ? (
+                  <a href={DESKTOP_DOWNLOADS[p.id]} download className={`block text-center ${buttonClass(isMine)}`}>
+                    Download
+                  </a>
+                ) : (
+                  // No hosted build for this platform yet: the button does the
+                  // install that works everywhere, and shows where it went.
+                  <button type="button" onClick={() => { void install(); }} className={buttonClass(isMine)}>
+                    {copied ? 'Command copied' : 'Install with npm'}
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
 
-        <div className="mt-8 rounded-lg border border-void-600 bg-void-950 px-5 py-4">
+        <div ref={commandRef} className="mt-8 rounded-lg border border-void-600 bg-void-950 px-5 py-4">
           <p className="font-mono text-xs text-fog-500 mb-2">or install the CLI</p>
           <div className="flex items-center gap-3">
             <span className="font-mono text-neon-500">$</span>

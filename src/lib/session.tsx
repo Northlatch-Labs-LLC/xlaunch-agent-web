@@ -82,6 +82,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 }
 
 /** Read the session and its actions. */
+// The hook lives beside its provider on purpose: they share one private context.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSession(): SessionContextValue {
   const value = useContext(SessionContext);
   if (value === undefined) throw new Error('useSession must be used inside SessionProvider');

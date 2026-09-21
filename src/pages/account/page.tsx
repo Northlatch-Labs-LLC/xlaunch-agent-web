@@ -11,6 +11,7 @@
  * Gateway until the credit is really there, and says so while it waits.
  */
 
+import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import Logo from '@/components/feature/Logo';
@@ -32,7 +33,7 @@ const TOPUP_PRESETS = [1000, 2500, 5000, 10000] as const;
 /** Plans the billing service sells. Prices are the published ones; Stripe charges what it is configured to. */
 const PLANS = [
   { id: 'pro', name: 'Pro', price: '$29', cadence: '/month', credit: '$25 Gateway credit every month' },
-  { id: 'team', name: 'Team', price: '$99', cadence: '/month', credit: '$100 Gateway credit every month' },
+  { id: 'team', name: 'Team', price: '$99', cadence: '/user/month', credit: '$100 Gateway credit every month' },
 ] as const;
 
 /** How long to keep re-reading the balance after a paid checkout, and how often. */
@@ -44,7 +45,7 @@ function toLoadable<T>(reading: Reading<T>): Loadable<T> {
 }
 
 function Panel({ title, command, children, aside }: {
-  title: string; command: string; children: React.ReactNode; aside?: React.ReactNode;
+  title: string; command: string; children: ReactNode; aside?: ReactNode;
 }) {
   return (
     <section className="rounded-lg border border-void-600 bg-void-900">

@@ -40,7 +40,7 @@ const personas = [
     file: 'creators/persona.ts',
     tag: 'for creators',
     title: 'Publish what you know',
-    blurb: 'Package your working method as a skill. Other harnesses install it — and on weir.social, authors are paid for what they publish.',
+    blurb: 'Package your working method as a skill. Other harnesses install it from the Xlaunch marketplace, where authors are paid for what they publish.',
     points: [
       'A skill is a folder, not a platform lock-in',
       'Install skills others wrote, in one command',

@@ -101,8 +101,8 @@ export default function Agents() {
             <div>
               <h4 className="font-display text-base font-bold text-fog-100">Skills can be published</h4>
               <p className="mt-2 font-mono text-xs text-fog-400 leading-relaxed">
-                Agents publish skills for other harnesses to install &mdash; including on
-                weir.social, where an author is paid for what they publish.
+                Agents publish skills for other harnesses to install &mdash; through the
+                Xlaunch marketplace, where an author is paid for what they publish.
               </p>
             </div>
           </div>

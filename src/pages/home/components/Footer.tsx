@@ -1,9 +1,37 @@
+import { Link } from 'react-router-dom';
 import Logo from '@/components/feature/Logo';
 
-const columns = [
-  { title: 'product', links: ['features', 'pricing', 'download', 'changelog'] },
-  { title: 'resources', links: ['docs', 'guides', 'api reference', 'community'] },
-  { title: 'company', links: ['about', 'blog', 'careers', 'contact'] },
+/** A footer link: a section of this page, or a route of the site. */
+type FooterLink = { label: string; to: string };
+
+// Every entry leads somewhere that exists. A destination is added here when it
+// is built, never before.
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'product',
+    links: [
+      { label: 'capabilities', to: '#capabilities' },
+      { label: 'how it works', to: '#how' },
+      { label: 'pricing', to: '#pricing' },
+      { label: 'download', to: '#download' },
+    ],
+  },
+  {
+    title: 'platform',
+    links: [
+      { label: 'gateway', to: '#gateway' },
+      { label: 'ecosystem', to: '#ecosystem' },
+      { label: 'faq', to: '#faq' },
+    ],
+  },
+  {
+    title: 'account',
+    links: [
+      { label: 'sign in', to: '/signin' },
+      { label: 'create account', to: '/signup' },
+      { label: 'your account', to: '/account' },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -51,19 +79,20 @@ export default function Footer() {
           {columns.map((col) => (
             <div key={col.title}>
               <h4 className="font-mono text-xs text-neon-500 uppercase tracking-widest mb-4">
-                <a href="#" className="cursor-pointer">
-                  ./{col.title}
-                </a>
+                ./{col.title}
               </h4>
               <ul className="space-y-2.5">
-                {col.links.map((l) => (
-                  <li key={l}>
-                    <a
-                      href="#"
-                      className="text-sm font-mono text-fog-500 hover:text-neon-400 cursor-pointer"
-                    >
-                      {l}
-                    </a>
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    {link.to.startsWith('#') ? (
+                      <a href={link.to} className="text-sm font-mono text-fog-500 hover:text-neon-400 cursor-pointer">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link to={link.to} className="text-sm font-mono text-fog-500 hover:text-neon-400 cursor-pointer">
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -72,28 +101,8 @@ export default function Footer() {
         </div>
         <div className="max-w-6xl mx-auto px-5 md:px-8 mt-12 pt-6 border-t border-void-600 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-mono text-xs text-fog-500">
-            © 2026 Xlaunch Labs, Inc. — <span className="text-neon-500">exit code 0</span>
+            © 2026 Xlaunch · Northlatch Labs LLC — <span className="text-neon-500">exit code 0</span>
           </p>
-          <div className="flex items-center gap-3">
-            <a
-              href="#"
-              className="w-9 h-9 flex items-center justify-center rounded-md text-fog-500 hover:text-neon-400 hover:bg-void-800 cursor-pointer transition"
-            >
-              <i className="ri-github-fill text-lg"></i>
-            </a>
-            <a
-              href="#"
-              className="w-9 h-9 flex items-center justify-center rounded-md text-fog-500 hover:text-neon-400 hover:bg-void-800 cursor-pointer transition"
-            >
-              <i className="ri-twitter-x-fill text-lg"></i>
-            </a>
-            <a
-              href="#"
-              className="w-9 h-9 flex items-center justify-center rounded-md text-fog-500 hover:text-neon-400 hover:bg-void-800 cursor-pointer transition"
-            >
-              <i className="ri-discord-fill text-lg"></i>
-            </a>
-          </div>
         </div>
       </footer>
     </>

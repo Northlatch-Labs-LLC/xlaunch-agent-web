@@ -9,7 +9,7 @@
  * and the page says so rather than printing one that fails.
  */
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { HARNESS_INSTALL_COMMAND } from '../../lib/runtime-config';
 
 /** The command that starts the harness web app once it is installed. */
@@ -47,7 +47,7 @@ function Copyable({ value, label }: { value: string; label: string }) {
   );
 }
 
-function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
+function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
     <li className="flex gap-4">
       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neon-600 font-mono text-xs text-neon-400">
@@ -78,7 +78,7 @@ export default function HarnessPanel({ gatewayApiBase, mintedKey, keyCount, onCr
           ? <p>The harness download opens soon. Your account, credit and keys are ready to use the moment it does.</p>
           : (
             <>
-              <p>Install it once on the machine you work on. It needs Node.js 24 or newer.</p>
+              <p>Install it once on the machine you work on. It needs Node.js 22.19 or newer.</p>
               <Copyable value={HARNESS_INSTALL_COMMAND} label="install command" />
             </>
           )}

@@ -21,6 +21,9 @@ interface RuntimeConfig {
   readonly billingUrl?: unknown;
   readonly stripePublishableKey?: unknown;
   readonly harnessInstallCommand?: unknown;
+  readonly downloadMacos?: unknown;
+  readonly downloadWindows?: unknown;
+  readonly downloadLinux?: unknown;
 }
 
 declare global {
@@ -63,6 +66,28 @@ export const BILLING_URL =
  */
 export const HARNESS_INSTALL_COMMAND =
   text(runtime.harnessInstallCommand) || text(import.meta.env['VITE_HARNESS_INSTALL_COMMAND']);
+
+/** An absolute https address of a file, kept whole, or the empty string when absent or malformed. */
+function fileAddress(value: unknown): string {
+  const raw = text(value);
+  if (raw === '') return '';
+  try {
+    return new URL(raw).protocol === 'https:' ? raw : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Where each platform's desktop app is downloaded from. Empty until that build
+ * is hosted: the download section then offers the terminal install instead of
+ * a button that leads nowhere.
+ */
+export const DESKTOP_DOWNLOADS = {
+  macos: fileAddress(runtime.downloadMacos) || fileAddress(import.meta.env['VITE_DOWNLOAD_MACOS']),
+  windows: fileAddress(runtime.downloadWindows) || fileAddress(import.meta.env['VITE_DOWNLOAD_WINDOWS']),
+  linux: fileAddress(runtime.downloadLinux) || fileAddress(import.meta.env['VITE_DOWNLOAD_LINUX']),
+} as const;
 
 /** The Stripe publishable key. Safe for the browser; it cannot create a charge. Never the secret key. */
 export const STRIPE_PUBLISHABLE_KEY =
