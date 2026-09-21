@@ -235,7 +235,7 @@
   function harness() {
     var steps = [];
     steps.push(h("li", {}, [h("span", { class: "n", text: "1" }), h("div", {}, [h("h3", { text: "Get the harness" }),
-      XL.installCommand ? h("div", {}, [h("p", { text: "Install it once on the machine you work on. It needs Node.js 22.19 or newer." }), cline(XL.installCommand, "install command")])
+      XL.installCommand ? h("div", {}, [h("p", { text: "Install it once on the machine you work on. It needs Node.js 24 or newer." }), cline(XL.installCommand, "install command")])
                         : h("p", { text: "The harness download opens soon. Your account, credit and keys are ready to use the moment it does." })])]));
     steps.push(h("li", {}, [h("span", { class: "n", text: "2" }), h("div", {}, [h("h3", { text: "Start it" }), h("p", { text: "It opens in your browser and runs on your own machine." }), cline("xlaunch web", "start command")])]));
     var three = [h("h3", { text: "Connect it to this account" })];
