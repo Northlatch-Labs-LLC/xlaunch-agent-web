@@ -193,6 +193,39 @@ describe('webhook', () => {
     assert.equal(outcome.action === 'credit' && outcome.credit.amountCents, 10000)
   })
 
+  it('records the plan beside the credit, keyed by the subscription, with the period end Stripe wrote', () => {
+    const outcome = outcomeOf(invoice({
+      parent: { subscription_details: { subscription: 'sub_test_1', metadata: { [META.kind]: 'subscription', [META.email]: EMAIL, [META.plan]: 'pro' } } },
+      lines: { data: [{ period: { end: 1_800_000_000 } }, { period: { end: 1_790_000_000 } }] },
+    }), config)
+    assert.equal(outcome.action, 'credit')
+    assert.deepEqual(outcome.action === 'credit' && outcome.plan, {
+      customerEmail: EMAIL, plan: 'pro', subscriptionRef: 'sub_test_1', renewsAtMs: 1_800_000_000_000,
+    })
+  })
+
+  it('reads the subscription from the older invoice shape, and leaves the renewal null when Stripe wrote none', () => {
+    const outcome = outcomeOf(invoice({ subscription: 'sub_legacy' }), config)
+    assert.deepEqual(outcome.action === 'credit' && outcome.plan, {
+      customerEmail: EMAIL, plan: 'pro', subscriptionRef: 'sub_legacy', renewsAtMs: null,
+    })
+  })
+
+  it('still credits an invoice that names no subscription, and records no plan for it', () => {
+    const outcome = outcomeOf(invoice(), config)
+    assert.equal(outcome.action, 'credit')
+    assert.equal(outcome.action === 'credit' && outcome.plan, undefined)
+  })
+
+  it('clears the plan when the subscription ends, and ignores a cancellation that is not ours', () => {
+    const ended = outcomeOf({
+      type: 'customer.subscription.deleted',
+      data: { object: { id: 'sub_test_1', metadata: { [META.kind]: 'subscription', [META.email]: EMAIL, [META.plan]: 'pro' } } },
+    }, config)
+    assert.deepEqual(ended, { action: 'plan', plan: { customerEmail: EMAIL, plan: null, subscriptionRef: 'sub_test_1', renewsAtMs: null } })
+    assert.equal(outcomeOf({ type: 'customer.subscription.deleted', data: { object: { id: 'sub_x', metadata: {} } } }, config).action, 'ignore')
+  })
+
   it('does not credit an unpaid invoice, a foreign invoice, or a plan no longer on sale', () => {
     assert.equal(outcomeOf(invoice({ amount_paid: 0 }), config).action, 'ignore')
     assert.equal(outcomeOf(invoice({ parent: {} }), config).action, 'ignore')

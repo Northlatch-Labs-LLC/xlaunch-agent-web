@@ -14,7 +14,7 @@
  */
 
 import type { BillingConfig } from './config.ts'
-import type { CreditInstruction } from './webhook.ts'
+import type { CreditInstruction, PlanInstruction } from './webhook.ts'
 
 /** Ceiling on one Gateway call, so a hung Gateway cannot hang a webhook. */
 const GATEWAY_TIMEOUT_MS = 10_000
@@ -89,4 +89,34 @@ export async function applyCredit(credit: CreditInstruction, config: BillingConf
     throw new GatewayUnavailable('gateway credit response is malformed')
   }
   return { state: body.applied ? 'applied' : 'already-applied', balanceMicros: body.balanceMicros }
+}
+
+/** What recording a plan did. */
+export type PlanResult =
+  | { readonly state: 'recorded'; readonly outcome: string }
+  | { readonly state: 'no-such-customer' }
+
+/**
+ * Tell the Gateway which plan an account now holds, or that it ended.
+ * @param plan - the plan instruction.
+ * @param config - the service configuration.
+ * @returns whether it was recorded, or names no customer.
+ * @throws GatewayUnavailable when the Gateway cannot answer or refuses the service token.
+ */
+export async function applyPlan(plan: PlanInstruction, config: BillingConfig): Promise<PlanResult> {
+  const response = await call(`${config.gatewayUrl}/service-api/plan`, {
+    method: 'POST',
+    headers: {
+      'authorization': `Bearer ${config.gatewayServiceToken}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify(plan),
+  })
+  if (response.status === 404) return { state: 'no-such-customer' }
+  if (response.status !== 200 && response.status !== 201) {
+    throw new GatewayUnavailable(`gateway answered ${response.status} to /service-api/plan`)
+  }
+  const body = await response.json() as { outcome?: unknown }
+  if (typeof body.outcome !== 'string') throw new GatewayUnavailable('gateway plan response is malformed')
+  return { state: 'recorded', outcome: body.outcome }
 }

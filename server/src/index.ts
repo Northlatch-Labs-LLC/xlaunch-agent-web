@@ -19,7 +19,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import Stripe from 'stripe'
 import { CheckoutRefused, parseCheckoutRequest, sessionParams } from './checkout.ts'
 import { ConfigError, loadConfig, type BillingConfig, type PlanConfig } from './config.ts'
-import { applyCredit, GatewayUnavailable, whoIs } from './gateway.ts'
+import { applyCredit, applyPlan, GatewayUnavailable, whoIs } from './gateway.ts'
 import { outcomeOf } from './webhook.ts'
 
 /** Largest request body accepted. Stripe events are a few kilobytes. */
@@ -129,6 +129,21 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
         send(response, 200, { received: true })
         return
       }
+      if (outcome.action === 'plan') {
+        // A subscription ended. Nothing is credited; the plan is cleared so the
+        // account page stops naming it and a new subscription is not refused as
+        // a duplicate.
+        try {
+          const result = await applyPlan(outcome.plan, config)
+          log('webhook.plan', { id: event.id, subscription: outcome.plan.subscriptionRef, state: result.state, plan: null, account: redact(outcome.plan.customerEmail) })
+          send(response, 200, { received: true })
+        } catch (cause: unknown) {
+          log('webhook.plan-failed', { id: event.id, subscription: outcome.plan.subscriptionRef, detail: cause instanceof Error ? cause.message : String(cause) })
+          send(response, 500, { error: 'Plan not recorded; retry' })
+        }
+        return
+      }
+
       try {
         const result = await applyCredit(outcome.credit, config)
         if (result.state === 'no-such-customer') {
@@ -145,6 +160,14 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
           cents: outcome.credit.amountCents,
           account: redact(outcome.credit.customerEmail),
         })
+        if (outcome.plan !== undefined) {
+          // Recorded after the credit, and a failure here fails the delivery:
+          // Stripe retries, the credit is idempotent, and the plan gets its
+          // second chance. A plan the account page cannot see is a support
+          // ticket waiting to happen.
+          const plan = await applyPlan(outcome.plan, config)
+          log('webhook.plan', { id: event.id, subscription: outcome.plan.subscriptionRef, state: plan.state, plan: outcome.plan.plan, account: redact(outcome.plan.customerEmail) })
+        }
         send(response, 200, { received: true })
       } catch (cause: unknown) {
         log('webhook.credit-failed', { id: event.id, payment: outcome.credit.paymentId, detail: cause instanceof Error ? cause.message : String(cause) })

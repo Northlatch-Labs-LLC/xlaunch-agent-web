@@ -31,9 +31,22 @@ export interface CreditInstruction {
   readonly reason: string
 }
 
+/**
+ * Which plan an account holds, as the Gateway should now record it. `plan` is
+ * null when the subscription ended. `renewsAtMs` is what Stripe said, or null:
+ * this service never computes a renewal date of its own.
+ */
+export interface PlanInstruction {
+  readonly customerEmail: string
+  readonly plan: string | null
+  readonly subscriptionRef: string
+  readonly renewsAtMs: number | null
+}
+
 /** The outcome of reading one event. */
 export type EventOutcome =
-  | { readonly action: 'credit'; readonly credit: CreditInstruction }
+  | { readonly action: 'credit'; readonly credit: CreditInstruction; readonly plan?: PlanInstruction }
+  | { readonly action: 'plan'; readonly plan: PlanInstruction }
   | { readonly action: 'ignore'; readonly why: string }
 
 /** The fields of a Stripe event this service reads. */
@@ -48,6 +61,23 @@ function text(value: unknown): string | undefined {
 }
 
 /** Read the metadata bag of a Stripe object. */
+/**
+ * When the period this invoice paid for ends, in milliseconds, from the latest
+ * line period Stripe wrote on it. Undefined shapes give null, never a guess.
+ */
+function periodEndOf(invoice: Record<string, unknown>): number | null {
+  const lines = invoice['lines']
+  const data = lines && typeof lines === 'object' ? (lines as Record<string, unknown>)['data'] : undefined
+  if (!Array.isArray(data)) return null
+  let latest: number | null = null
+  for (const line of data) {
+    const period = line && typeof line === 'object' ? (line as Record<string, unknown>)['period'] : undefined
+    const end = period && typeof period === 'object' ? (period as Record<string, unknown>)['end'] : undefined
+    if (typeof end === 'number' && Number.isFinite(end) && end > 0 && (latest === null || end > latest)) latest = end
+  }
+  return latest === null ? null : latest * 1000
+}
+
 function metadataOf(value: unknown): Record<string, unknown> {
   return typeof value === 'object' && value !== null ? value as Record<string, unknown> : {}
 }
@@ -99,16 +129,31 @@ export function outcomeOf(event: StripeEventLike, config: BillingConfig): EventO
     if (plan === undefined) return { action: 'ignore', why: 'invoice names a plan that is not on sale' }
     const paid = object['amount_paid']
     if (typeof paid !== 'number' || paid <= 0) return { action: 'ignore', why: 'nothing was paid on this invoice' }
-    return {
-      action: 'credit',
-      credit: {
-        customerEmail: email,
-        amountCents: plan.includedCreditCents,
-        currency: 'usd',
-        paymentId: id,
-        reason: `Xlaunch ${plan.id} plan: included credit`,
-      },
+    const credit: CreditInstruction = {
+      customerEmail: email,
+      amountCents: plan.includedCreditCents,
+      currency: 'usd',
+      paymentId: id,
+      reason: `Xlaunch ${plan.id} plan: included credit`,
     }
+    // The subscription this invoice belongs to. Newer API versions put it on the
+    // parent details; older ones on the invoice itself. Without it the plan
+    // cannot be recorded idempotently, so the credit still lands and the plan
+    // is left for the next event that names it.
+    const subscriptionRef = text(details['subscription']) ?? text(object['subscription'])
+    if (subscriptionRef === undefined) return { action: 'credit', credit }
+    return { action: 'credit', credit, plan: { customerEmail: email, plan: plan.id, subscriptionRef, renewsAtMs: periodEndOf(object) } }
+  }
+
+  if (event.type === 'customer.subscription.deleted') {
+    // The subscription carries the metadata written at checkout, so the account
+    // is named here even though no invoice is.
+    const metadata = metadataOf(object['metadata'])
+    if (metadata[META.kind] !== 'subscription') return { action: 'ignore', why: 'not an Xlaunch subscription' }
+    const email = text(metadata[META.email])
+    const subscriptionRef = text(object['id'])
+    if (email === undefined || subscriptionRef === undefined) return { action: 'ignore', why: 'subscription carries no account' }
+    return { action: 'plan', plan: { customerEmail: email, plan: null, subscriptionRef, renewsAtMs: null } }
   }
 
   return { action: 'ignore', why: `event type ${event.type} moves no credit` }
