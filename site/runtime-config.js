@@ -4,6 +4,6 @@
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "https://gateway.xlaunch.work",
   billingUrl: "https://billing.xlaunch.work",
-  harnessInstallCommand: "npm install -g @xlaunch/cli",
+  harnessInstallCommand: "npm install -g @xlaunch/cli@next",
   downloads: { macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.2.0-beta.1/Xlaunch-0.2.0-beta.1-mac-arm64.dmg", windows: "", linux: "" }
 };
