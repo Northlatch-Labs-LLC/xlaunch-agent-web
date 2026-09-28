@@ -244,7 +244,7 @@
       h("button", { class: "btn btn-primary btn-sm", type: "button", id: "open-harness", text: "Open the hosted harness", onclick: function () {
         var btn = $("open-harness");
         btn.disabled = true;
-        XL.api.harnessAccess(token).then(function (r) {
+        api.harnessAccess(token).then(function (r) {
           btn.disabled = false;
           if (r.ok && r.value && typeof r.value.url === "string" && r.value.url) {
             window.open(r.value.url, "_blank", "noopener");
