@@ -23,6 +23,9 @@
   var cfg = {
     gatewayUrl: origin(raw.gatewayUrl),
     billingUrl: origin(raw.billingUrl),
+    /* the hosted harness's origin: set, the account page offers one-click
+       sign-in to it; empty, that offer is absent */
+    harnessUrl: origin(raw.harnessUrl),
     /* the harness install line: empty until the package is published, because
        a command that fails is worse than no command */
     installCommand: text(raw.harnessInstallCommand),

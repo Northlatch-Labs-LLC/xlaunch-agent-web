@@ -5,6 +5,7 @@
 #
 #   XLAUNCH_GATEWAY_URL        the Gateway's public origin
 #   XLAUNCH_BILLING_URL        the billing service's public origin
+#   XLAUNCH_HARNESS_URL        the hosted harness's public origin, for one-click sign-in
 #   XLAUNCH_HARNESS_INSTALL    the command that installs the harness, once it is published
 #   XLAUNCH_DOWNLOAD_MACOS     https address of the macOS desktop app file
 #   XLAUNCH_DOWNLOAD_WINDOWS   https address of the Windows desktop app file
@@ -34,6 +35,7 @@ check() {
 
 gateway=${XLAUNCH_GATEWAY_URL:-}
 billing=${XLAUNCH_BILLING_URL:-}
+harness=${XLAUNCH_HARNESS_URL:-}
 install=${XLAUNCH_HARNESS_INSTALL:-}
 macos=${XLAUNCH_DOWNLOAD_MACOS:-}
 windows=${XLAUNCH_DOWNLOAD_WINDOWS:-}
@@ -41,6 +43,7 @@ linux=${XLAUNCH_DOWNLOAD_LINUX:-}
 
 check XLAUNCH_GATEWAY_URL "$gateway" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_BILLING_URL "$billing" '^https?://[A-Za-z0-9._~:/-]+$'
+check XLAUNCH_HARNESS_URL "$harness" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_HARNESS_INSTALL "$install" '^[A-Za-z0-9 @/._:=-]+$'
 check XLAUNCH_DOWNLOAD_MACOS "$macos" '^https://[A-Za-z0-9._~:/%+-]+$'
 check XLAUNCH_DOWNLOAD_WINDOWS "$windows" '^https://[A-Za-z0-9._~:/%+-]+$'
@@ -50,6 +53,7 @@ cat > "$out" <<JS
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "$gateway",
   billingUrl: "$billing",
+  harnessUrl: "$harness",
   harnessInstallCommand: "$install",
   downloads: { macos: "$macos", windows: "$windows", linux: "$linux" }
 };

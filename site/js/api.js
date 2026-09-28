@@ -59,6 +59,9 @@
     addWallet: function (t, chain, address) { return request(G, "/customer-api/wallets", { method: "POST", token: t, body: { chain: chain, address: address } }); },
     removeWallet: function (t, id) { return request(G, "/customer-api/wallets/" + encodeURIComponent(id), { method: "DELETE", token: t }); },
     payments: function (t) { return request(G, "/customer-api/payments", { token: t }); },
+    /* mint a one-click harness access token; the value carries the harness
+       URL to open, with the access token already in it */
+    harnessAccess: function (t) { return request(G, "/customer-api/harness-access", { method: "POST", token: t }); },
     /* the value is the Stripe-hosted page to send the customer to */
     checkout: function (t, purchase) { return request(B, "/billing/checkout", { method: "POST", token: t, body: purchase }); }
   };

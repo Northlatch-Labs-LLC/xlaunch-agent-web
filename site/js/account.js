@@ -234,6 +234,26 @@
   var minted = null, keyCount;
   function harness() {
     var steps = [];
+    var session = XL.session.get();
+    var token = session && typeof session.token === "string" ? session.token : "";
+    /* One click into the hosted harness: the gateway mints a short-lived
+       access token and its answer carries the URL to open, so the account's
+       session token never goes into a link. */
+    var hosted = XL.harnessUrl && token ? h("div", { style: "margin-bottom:16px" }, [
+      h("p", { text: "Your account already works on the hosted harness — it opens in your browser, nothing to install." }),
+      h("button", { class: "btn btn-primary btn-sm", type: "button", id: "open-harness", text: "Open the hosted harness", onclick: function () {
+        var btn = $("open-harness");
+        btn.disabled = true;
+        XL.api.harnessAccess(token).then(function (r) {
+          btn.disabled = false;
+          if (r.ok && r.value && typeof r.value.url === "string" && r.value.url) {
+            window.open(r.value.url, "_blank", "noopener");
+          } else {
+            window.alert(r.failure && r.failure.message ? r.failure.message : "Harness access could not be opened right now.");
+          }
+        });
+      } })
+    ]) : null;
     steps.push(h("li", {}, [h("span", { class: "n", text: "1" }), h("div", {}, [h("h3", { text: "Get the harness" }),
       XL.installCommand ? h("div", {}, [h("p", { text: "Install it once on the machine you work on. It needs Node.js 24 or newer." }), cline(XL.installCommand, "install command")])
                         : h("p", { text: "The harness download opens soon. Your account, credit and keys are ready to use the moment it does." })])]));
@@ -249,7 +269,8 @@
         h("button", { class: "btn btn-primary btn-sm", type: "button", style: "margin-top:12px", text: "Create a key", onclick: function () { var i = $("new-key"); i.scrollIntoView({ behavior: "smooth", block: "center" }); i.focus({ preventScroll: true }); } })]));
     }
     steps.push(h("li", {}, [h("span", { class: "n", text: "3" }), h("div", {}, three)]));
-    fill($("harness"), h("ol", { class: "steps-list" }, steps));
+    var list = h("ol", { class: "steps-list" }, steps);
+    fill($("harness"), hosted ? h("div", {}, [hosted, list]) : list);
   }
 
   /* ---------------------------------------------------------------- keys */
