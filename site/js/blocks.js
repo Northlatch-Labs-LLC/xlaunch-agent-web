@@ -6,7 +6,7 @@
      [data-mark="hero"]     agents build the mark, then it falls and lands as
                             the next word: mark -> Launch -> agent -> work.
                             data-mark-seq overrides the sequence.
-     [data-digits="48"]     a figure that drops in block by block, once
+     [data-digits="44"]     a figure that drops in block by block, once
      [data-glyph="name"]    a 5 x 5 icon that assembles when it scrolls in
      [data-stream]          requests travelling code -> gateway -> providers
      [data-field]           a faint dot grid that wakes near the pointer
