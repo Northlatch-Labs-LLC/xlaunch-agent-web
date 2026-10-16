@@ -7,9 +7,10 @@
 #   XLAUNCH_BILLING_URL        the billing service's public origin
 #   XLAUNCH_HARNESS_URL        the hosted harness's public origin, for one-click sign-in
 #   XLAUNCH_HARNESS_INSTALL    the command that installs the harness, once it is published
-#   XLAUNCH_DOWNLOAD_MACOS     https address of the macOS desktop app file
-#   XLAUNCH_DOWNLOAD_WINDOWS   https address of the Windows desktop app file
-#   XLAUNCH_DOWNLOAD_LINUX     https address of the Linux desktop app file
+#   XLAUNCH_DOWNLOAD_MACOS        https address of the Apple-silicon macOS desktop app file
+#   XLAUNCH_DOWNLOAD_MACOS_INTEL  https address of the Intel macOS desktop app file
+#   XLAUNCH_DOWNLOAD_WINDOWS      https address of the Windows desktop app file
+#   XLAUNCH_DOWNLOAD_LINUX        https address of the Linux desktop app file
 #
 # Every variable is optional: an unset one leaves that part of the site saying
 # it is not connected. A SET value that is malformed stops the container,
@@ -38,6 +39,7 @@ billing=${XLAUNCH_BILLING_URL:-}
 harness=${XLAUNCH_HARNESS_URL:-}
 install=${XLAUNCH_HARNESS_INSTALL:-}
 macos=${XLAUNCH_DOWNLOAD_MACOS:-}
+macos_intel=${XLAUNCH_DOWNLOAD_MACOS_INTEL:-}
 windows=${XLAUNCH_DOWNLOAD_WINDOWS:-}
 linux=${XLAUNCH_DOWNLOAD_LINUX:-}
 
@@ -46,6 +48,7 @@ check XLAUNCH_BILLING_URL "$billing" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_HARNESS_URL "$harness" '^https?://[A-Za-z0-9._~:/-]+$'
 check XLAUNCH_HARNESS_INSTALL "$install" '^[A-Za-z0-9 @/._:=-]+$'
 check XLAUNCH_DOWNLOAD_MACOS "$macos" '^https://[A-Za-z0-9._~:/%+-]+$'
+check XLAUNCH_DOWNLOAD_MACOS_INTEL "$macos_intel" '^https://[A-Za-z0-9._~:/%+-]+$'
 check XLAUNCH_DOWNLOAD_WINDOWS "$windows" '^https://[A-Za-z0-9._~:/%+-]+$'
 check XLAUNCH_DOWNLOAD_LINUX "$linux" '^https://[A-Za-z0-9._~:/%+-]+$'
 
@@ -55,7 +58,7 @@ window.__XLAUNCH_CONFIG__ = {
   billingUrl: "$billing",
   harnessUrl: "$harness",
   harnessInstallCommand: "$install",
-  downloads: { macos: "$macos", windows: "$windows", linux: "$linux" }
+  downloads: { macos: "$macos", macosIntel: "$macos_intel", windows: "$windows", linux: "$linux" }
 };
 JS
 
@@ -76,4 +79,4 @@ add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 CONF
 
-echo "runtime-config: gateway=${gateway:-unset} billing=${billing:-unset} install=$([ -n "$install" ] && echo set || echo unset)"
+echo "runtime-config: gateway=${gateway:-unset} billing=${billing:-unset} install=$([ -n "$install" ] && echo set || echo unset) intel=$([ -n "$macos_intel" ] && echo set || echo unset)"

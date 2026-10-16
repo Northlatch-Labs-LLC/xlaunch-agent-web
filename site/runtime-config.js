@@ -1,9 +1,15 @@
 /* Written by the container at start-up from its own environment; this copy
    holds the production values so the files also work served as they are.
-   downloads: one https URL per platform, each optional. */
+   downloads: one https URL per platform, each optional; macosIntel is the
+   Intel build alongside the Apple-silicon macos one. */
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "https://gateway.xlaunch.work",
   billingUrl: "https://billing.xlaunch.work",
   harnessInstallCommand: "npm install -g @xlaunch/cli@next",
-  downloads: { macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.2/Xlaunch-0.3.0-beta.2-mac-arm64.dmg", windows: "", linux: "" }
+  downloads: {
+    macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.2/Xlaunch-0.3.0-beta.2-mac-arm64.dmg",
+    macosIntel: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.2/Xlaunch-0.3.0-beta.2-mac-x64.dmg",
+    windows: "",
+    linux: ""
+  }
 };

@@ -66,14 +66,29 @@
 
   /* ------------------------------------------- downloads + install line */
   var ICON_DL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>';
+  /* macOS card link for the other CPU line, so either build stays one click
+     away however the page guessed. Rendered only when both builds exist. */
+  function macAltLink(dl) {
+    if (!dl.macos || !dl.macosIntel) return null;
+    var a = document.createElement("a");
+    a.className = "small faint";
+    a.setAttribute("data-arch-alt", "");
+    a.href = XL.arch === "x64" ? dl.macos : dl.macosIntel;
+    a.textContent = XL.arch === "x64" ? "Apple silicon build also available" : "Intel build also available";
+    return a;
+  }
   function installs() {
     var dl = XL.downloads || {}, plat = XL.platform || "macos", name = (XL.platformName || {})[plat] || "your machine";
-    var anyDl = dl.macos || dl.windows || dl.linux;
+    /* an Intel machine that says so gets the Intel build everywhere the
+       Apple-silicon one would have led */
+    var macBuild = XL.arch === "x64" && dl.macosIntel ? dl.macosIntel : dl.macos;
+    var anyDl = dl.macos || dl.macosIntel || dl.windows || dl.linux;
 
     /* hero primary: the one download for this machine when it exists,
        otherwise the account, which works today */
     $$("[data-primary-download]").forEach(function (a) {
-      if (dl[plat]) { a.href = dl[plat]; a.innerHTML = ICON_DL + "<span>Download for " + name + "</span>"; }
+      var url = plat === "macos" ? macBuild : dl[plat];
+      if (url) { a.href = url; a.innerHTML = ICON_DL + "<span>Download for " + name + "</span>"; }
     });
 
     /* the install line only appears when the package is published */
@@ -88,13 +103,26 @@
 
     /* the three download cards */
     $$("[data-download]").forEach(function (card) {
-      var id = card.getAttribute("data-download"), btn = $(".btn", card), url = dl[id];
+      var id = card.getAttribute("data-download"), btn = $(".btn", card), url = id === "macos" ? macBuild : dl[id];
       if (id === plat) { card.classList.add("mine"); var tag = $("[data-mine]", card); if (tag) tag.hidden = false; }
       if (url) { btn.href = url; btn.removeAttribute("aria-disabled"); btn.innerHTML = ICON_DL + "<span>Download</span>"; }
       else { btn.removeAttribute("href"); btn.setAttribute("aria-disabled", "true"); btn.innerHTML = "<span>Opens soon</span>"; }
+      /* the other Mac build, one link under the button; replaced, not
+         duplicated, when the arch hint arrives after first render */
+      if (id === "macos") {
+        var alt = macAltLink(dl);
+        var prev = $("[data-arch-alt]", card);
+        if (prev) prev.remove();
+        if (alt) card.appendChild(alt);
+      }
     });
     $$("[data-downloads-pending]").forEach(function (n) { n.hidden = !!anyDl; });
   }
+
+  /* the arch hint lands after first paint; re-render the download surfaces
+     when it flips the guess. Assigned once here, so config.js's promise can
+     call it only when this file loaded and boot already ran. */
+  XL.onArch = function () { installs(); };
 
   /* ------------------------------------------------ pricing buttons */
   /* A paid plan is bought on the account page for a signed-in customer. The
@@ -156,7 +184,10 @@
       i = (i + 1) % STEPS.length;
       timer = setTimeout(tick, st.hold);
     }
-    if (reduce.matches) { log.innerHTML = ""; STEPS.forEach(render); setPage("passing"); return; }
+    /* no IntersectionObserver (old browsers): draw the finished scene
+       statically, the way reduced motion does, instead of throwing past
+       typed() and year() in boot() */
+    if (reduce.matches || !("IntersectionObserver" in window)) { log.innerHTML = ""; STEPS.forEach(render); setPage("passing"); return; }
     STEPS.slice(0, 3).forEach(render); i = 3;
     var io = new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;
@@ -174,7 +205,7 @@
       var body = box, started = false;
       function line(l) { var d = el("div", l.k === "hi" ? "hi" : l.k, l.t || "\u00a0"); body.appendChild(d); return d; }
       function finish() { body.innerHTML = ""; data.forEach(line); body.appendChild(el("div", "c cur", "")); }
-      if (reduce.matches) { finish(); return; }
+      if (reduce.matches || !("IntersectionObserver" in window)) { finish(); return; }
       function run() {
         body.innerHTML = "";
         var i = 0;

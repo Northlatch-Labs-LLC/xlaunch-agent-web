@@ -29,8 +29,9 @@
     /* the harness install line: empty until the package is published, because
        a command that fails is worse than no command */
     installCommand: text(raw.harnessInstallCommand),
-    /* desktop builds, one https URL per platform, each optional */
-    downloads: { macos: origin(dl.macos), windows: origin(dl.windows), linux: origin(dl.linux) }
+    /* desktop builds, one https URL per platform, each optional; macosIntel
+       is the Intel build alongside the Apple-silicon macos one */
+    downloads: { macos: origin(dl.macos), macosIntel: origin(dl.macosIntel), windows: origin(dl.windows), linux: origin(dl.linux) }
   };
   cfg.accounts = cfg.gatewayUrl !== "";
   cfg.cards = cfg.billingUrl !== "";
@@ -44,6 +45,22 @@
     return "macos";
   })();
   cfg.platformName = { macos: "macOS", windows: "Windows", linux: "Linux" };
+
+  /* which Mac CPU line the visitor is on: Apple silicon unless the browser
+     positively reports an Intel architecture over Client Hints. UA strings
+     lie on exactly this point — Safari and Chrome on Apple silicon both say
+     "Intel Mac OS X" — so only an explicit high-entropy hint flips it, and
+     the download cards always keep the other build one link away. */
+  cfg.arch = "arm64";
+  if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+    navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (h) {
+      if (h && h.architecture === "x86") {
+        cfg.arch = "x64";
+        /* cfg is window.XL; site.js assigns onArch on it after this file */
+        if (typeof cfg.onArch === "function") cfg.onArch();
+      }
+    }).catch(function () { /* the hint stays arm64 */ });
+  }
 
   /* the signed-in session: the Gateway's bearer token plus its email, under
      the same key the previous build used, so nobody is signed out by the
