@@ -19,32 +19,51 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav shell-top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    <div class="nav-cta"><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
+    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener">playground</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
   </div>
 </header>
 <main id="main" class="acct">
   <div class="wrap">
-    <div class="acct-head"><div><p class="cmd"><span data-glyph="user"></span>$ xlaunch account</p><h1>Your account</h1></div></div>
+    <div class="acct-banner">
+      <img class="acct-banner-bg" src="/img/optical-gate.webp" alt="" aria-hidden="true" />
+      <div class="acct-head">
+        <div>
+          <p class="cmd"><span data-glyph="user"></span>$ xlaunch account --status=live</p>
+          <h1>Your account</h1>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models &rarr;</a>
+      </div>
+      <nav class="acct-jump" aria-label="Account sections">
+        <a href="#bal-h">Balance</a>
+        <a href="#card-h">Instant checkout</a>
+        <a href="#cr-h">Crypto wallets</a>
+        <a href="#pl-h">Credit packs</a>
+        <a href="#hn-h">Harness setup</a>
+        <a href="#ky-h">API keys</a>
+        <a href="#lg-h">Activity ledger</a>
+      </nav>
+    </div>
     <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
     <div class="acct-grid">
       <div class="acct-grid two">
-      <section class="panel" aria-labelledby="bal-h">
+      <section class="panel tone-emerald" aria-labelledby="bal-h">
         <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch balance</p><h2 id="bal-h">Balance</h2></div></header>
         <div class="bd"><div id="balance"><p class="loading">Reading your balance</p></div></div>
       </section>
-      <section class="panel" aria-labelledby="card-h">
-        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add --card</p><h2 id="card-h">Add credit by card</h2></div></header>
+      <section class="panel tone-cyan" aria-labelledby="card-h">
+        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add</p><h2 id="card-h">Instant checkout</h2></div></header>
         <div class="bd"><div id="cards"></div></div>
       </section>
       </div>
-      <section class="panel" aria-labelledby="cr-h">
+      <section class="panel tone-violet" aria-labelledby="cr-h">
         <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add --crypto</p><h2 id="cr-h">Pay with crypto</h2></div></header>
         <div class="bd"><div id="crypto"><p class="loading">Reading payment routes</p></div></div>
       </section>
       <section class="panel" aria-labelledby="pl-h">
-        <header><div><p class="cmd"><span data-glyph="tag"></span>$ xlaunch plan</p><h2 id="pl-h">Plans</h2></div></header>
+        <header><div><p class="cmd"><span data-glyph="tag"></span>$ xlaunch plan</p><h2 id="pl-h">Credit packs</h2></div></header>
         <div class="bd"><div id="plans"></div></div>
       </section>
       <section class="panel" aria-labelledby="hn-h">

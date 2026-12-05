@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/((?!runtime-config\\.js$).*)\\.(css|js|svg|png)$",
+      "source": "/((?!runtime-config\\.js$).*)\\.(css|js|svg|png|webp|jpg)$",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
     },
     {

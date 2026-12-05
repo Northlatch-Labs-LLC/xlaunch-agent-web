@@ -22,10 +22,21 @@
       $$(":scope > [data-reveal]", p).forEach(function (s, k) { if (s === i) n = k; });
       i.style.setProperty("--i", Math.min(n, 6));
     });
+    function sweepVisible() {
+      var vh = window.innerHeight || 800;
+      items.forEach(function (i) {
+        if (i.classList.contains("is-in")) return;
+        var r = i.getBoundingClientRect();
+        if (r.top < vh * 1.08 && r.bottom > -40) i.classList.add("is-in");
+      });
+    }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
     items.forEach(function (i) { io.observe(i); });
+    sweepVisible();
+    window.addEventListener("scroll", sweepVisible, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(sweepVisible, 80); });
   }
 
   /* -------------------------------------------------------------- copy */
@@ -230,6 +241,128 @@
 
   function year() { $$("[data-year]").forEach(function (y) { y.textContent = String(new Date().getFullYear()); }); }
 
-  function boot() { reveal(); copyButtons(); nav(); installs(); plans(); productWindow(); typed(); year(); }
+  /* ------------------------------- controlled velocity: parallax & rail */
+  function scrollEffects() {
+    var progress = $("#scroll-progress");
+    var pItems = $$("[data-parallax]");
+    var pw = $("[data-pw]");
+    var dock = $("#funnel-dock");
+    var dockClose = $("[data-funnel-close]");
+    var pricingEl = $("#pricing"), ctaEl = $(".cta");
+    var dockDismissed = false;
+    try { dockDismissed = sessionStorage.getItem("xl.dock.dismissed") === "1"; } catch (e) { /* ignore */ }
+    if (dockClose && dock) {
+      dockClose.addEventListener("click", function () {
+        dockDismissed = true;
+        dock.setAttribute("data-visible", "false");
+        try { sessionStorage.setItem("xl.dock.dismissed", "1"); } catch (e) { /* ignore */ }
+      });
+    }
+
+    var hideTargetsInView = false;
+    if ("IntersectionObserver" in window && dock && (pricingEl || ctaEl)) {
+      var visSet = new Set();
+      var dockIo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) visSet.add(e.target); else visSet.delete(e.target);
+        });
+        hideTargetsInView = visSet.size > 0;
+        update();
+      }, { threshold: 0.05 });
+      if (pricingEl) dockIo.observe(pricingEl);
+      if (ctaEl) dockIo.observe(ctaEl);
+    }
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || 800;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      if (progress) {
+        progress.style.setProperty("--scroll-p", Math.min(1, Math.max(0, sy / maxScroll)).toFixed(4));
+      }
+      if (dock) {
+        var showDock = !dockDismissed && sy > 640 && !hideTargetsInView;
+        dock.setAttribute("data-visible", showDock ? "true" : "false");
+      }
+      if (reduce.matches) return;
+
+      for (var i = 0; i < pItems.length; i++) {
+        var item = pItems[i];
+        var rect = item.getBoundingClientRect();
+        if (rect.bottom < -vh * 0.5 || rect.top > vh * 1.5) continue;
+        var speed = parseFloat(item.getAttribute("data-parallax")) || 0.08;
+        var offset = (rect.top + rect.height / 2 - vh / 2) * speed;
+        item.style.transform = "translate3d(0," + Math.round(offset) + "px,0)";
+      }
+      if (pw) {
+        var pRect = pw.getBoundingClientRect();
+        var rel = Math.max(0, Math.min(1, (pRect.top - vh * 0.18) / (vh * 0.72)));
+        pw.style.setProperty("--pw-tilt", (rel * 4.5).toFixed(2) + "deg");
+      }
+    }
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    update();
+  }
+
+  /* --------------------------------------- specular cursor card spotlight */
+  function spotlights() {
+    if (reduce.matches || !window.matchMedia("(pointer: fine)").matches) return;
+    document.addEventListener("pointermove", function (e) {
+      var target = e.target && e.target.closest ? e.target.closest(".card, .panel, .step") : null;
+      if (!target) return;
+      var r = target.getBoundingClientRect();
+      target.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+      target.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  /* --------------------------------------------------- active section spy */
+  function scrollSpy() {
+    if (!("IntersectionObserver" in window)) return;
+    var links = $$('.nav-links a[href^="#"]');
+    if (!links.length) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute("aria-current"); });
+        var active = map[e.target.id];
+        if (active) active.setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 });
+    Object.keys(map).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) io.observe(sec);
+    });
+  }
+
+  /* ---------------------------------------- architecture stage focus tabs */
+  function archTabs() {
+    var stage = $(".arch-stage");
+    if (!stage) return;
+    var tabs = $$("[data-arch-stage]", stage);
+    function select(n) {
+      stage.setAttribute("data-stage", n);
+      tabs.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-arch-stage") === n ? "true" : "false");
+      });
+    }
+    tabs.forEach(function (b) {
+      var n = b.getAttribute("data-arch-stage");
+      b.addEventListener("click", function () { select(n); });
+      b.addEventListener("mouseenter", function () { select(n); });
+    });
+  }
+
+  function boot() {
+    reveal(); copyButtons(); nav(); installs(); plans();
+    productWindow(); typed(); year();
+    scrollEffects(); spotlights(); scrollSpy(); archTabs();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

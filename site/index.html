@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xlaunch — Launch an army of AI agents in one command</title>
-<meta name="description" content="Xlaunch turns raw AI into a production workforce. Deploy, monitor, and control AI agents with an Anthropic- and OpenAI-compatible API gateway, a free tier, and card or SUI crypto payments.">
+<title>Xlaunch Agentic Harness — Tame the autonomy. Harness the output.</title>
+<meta name="description" content="Controlled velocity for enterprise AI. Deploy, monitor, and govern autonomous agents with 21 sandboxed tools, a unified 111-model Gateway, deterministic verification gates, and instant NOWPayments & crypto credit.">
 <meta name="theme-color" content="#0a0f0c">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="https://xlaunch.work/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Xlaunch — An AI engineer that ships">
-<meta property="og:description" content="21 tools, a real shell, replayable sessions, and one Gateway for 111 models.">
+<meta property="og:title" content="Xlaunch Agentic Harness — Tame the autonomy. Harness the output.">
+<meta property="og:description" content="Enterprise control plane for autonomous agents: 21 tools, replayable sessions, deterministic gates, and one Gateway for 44 providers & 111 models.">
 <meta property="og:url" content="https://xlaunch.work/">
 <meta property="og:image" content="https://xlaunch.work/img/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,14 +35,16 @@
 </svg>
 
 <header class="nav">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch, home">
       <span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#architecture"><span>./</span>harness</a>
       <a href="#platform"><span>./</span>platform</a>
+      <a href="#workbench"><span>./</span>workbench</a>
       <a href="#capabilities"><span>./</span>agent</a>
-      <a href="#market"><span>./</span>market</a>
       <a href="#gateway"><span>./</span>gateway</a>
       <a href="#pricing"><span>./</span>pricing</a>
       <a href="#faq"><span>./</span>faq</a>
@@ -57,10 +59,11 @@
     </div>
   </div>
   <div class="nav-panel" id="nav-panel" data-open="false">
+    <a href="#architecture">./harness</a>
     <a href="#platform">./platform</a>
+    <a href="#workbench">./workbench</a>
     <a href="#capabilities">./agent</a>
     <a href="#market">./market</a>
-    <a href="#workbench">./workbench</a>
     <a href="#gateway">./gateway</a>
     <a href="#pricing">./pricing</a>
     <a href="#faq">./faq</a>
@@ -72,28 +75,44 @@
 
 <!-- ================================================================ hero -->
 <section class="hero">
+  <div class="hero-aurora" data-parallax="0.16" aria-hidden="true"></div>
   <div class="hero-field" data-field></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="pill"><span class="dot" aria-hidden="true"></span><span class="t"><b>$ xl --status</b> &rarr; 21 tools &middot; real shell &middot; replayable sessions</span></p>
-        <h1>An AI engineer that ships. You just press <em>launch.</em><span class="caret" aria-hidden="true"></span></h1>
-        <p class="lede">Xlaunch Harness is an AI engineer that <b>does the work</b> — 21 tools, a real shell, your whole repository, and rules you set. It finishes the task and shows every step.</p>
+        <p class="pill"><span class="dot" aria-hidden="true"></span><span class="t"><b>$ xlaunch harness --status</b> &rarr; controlled velocity &middot; 21 tools &middot; 111 models</span></p>
+        <h1>Tame the autonomy. <em>Harness the output.</em><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lede">Autonomous AI moves fast—until drift, unscoped keys, and retry storms break production. <b>Xlaunch Agentic Harness</b> channels raw agent velocity through sandboxed shells, deterministic verification gates, and one unified Gateway.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/signup" data-primary-download><svg><use href="#i-arrow"/></svg><span>Start free</span></a>
-          <a class="btn btn-ghost" href="#pricing"><svg><use href="#i-bolt"/></svg><span>Subscribe in one click</span></a>
+          <a class="btn btn-ghost" href="#architecture"><svg><use href="#i-bolt"/></svg><span>See how the Harness works</span></a>
+          <a class="btn btn-quiet" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener">Live playground &rarr;</a>
         </div>
         <div class="install-line" data-install hidden>
           <div class="cline"><span class="p">$</span><code></code>
             <button class="copy" type="button" data-copy="" aria-label="Copy install command"><svg><use href="#i-copy"/></svg><span data-copy-label>copy</span></button>
           </div>
         </div>
-        <p class="hero-note">free to start &middot; no card needed &middot; macOS &middot; Windows &middot; Linux</p>
+        <div class="hero-trust" aria-label="Platform highlights">
+          <span><i aria-hidden="true"></i>$5 free Gateway credit</span>
+          <span><i aria-hidden="true"></i>NOWPayments &amp; USDC / SUI</span>
+          <span><i aria-hidden="true"></i>macOS &middot; Windows &middot; Linux</span>
+        </div>
         <p class="hero-note" data-install-pending>The harness download opens soon. Your account, Gateway credit and API keys work today.</p>
       </div>
-      <figure class="markfig">
-        <div class="markfield" data-mark="hero" data-mark-caption="fig1" role="img"
-             aria-label="Small agents carry blocks from a rail and build the Xlaunch mark, then let it fall and rebuild it as the words Launch, agent and work."></div>
+      <figure class="markfig" data-parallax="-0.06">
+        <div class="hero-mark-stage">
+          <div class="hero-stage-bar">
+            <span>// LIVE BLOCK ASSEMBLY ENGINE</span>
+            <span>GATE: <b>VERIFIED</b></span>
+          </div>
+          <div class="markfield" data-mark="hero" data-mark-caption="fig1" role="img"
+               aria-label="Small agents carry blocks from a rail and build the Xlaunch mark, then let it fall and rebuild it as the words Launch, agent and work."></div>
+          <div class="hero-stage-foot">
+            <span>21 tools &middot; replayable JSONL</span>
+            <span>xlaunch.work</span>
+          </div>
+        </div>
       </figure>
     </div>
 
@@ -167,6 +186,97 @@
     <span aria-hidden="true">xlaunch web</span><span aria-hidden="true">agent ran the test suite and read the failure</span><span aria-hidden="true">xlaunch skill add ./deploy-steps</span><span aria-hidden="true">preset workspace-write · it asks before it writes</span><span aria-hidden="true">route xlaunch · 44 providers · 111 models</span><span aria-hidden="true">subagent spawned · workflow on its own thread</span><span aria-hidden="true">session replayed from checkpoint</span>
   </div>
 </div>
+
+<!-- ======================================================== architecture -->
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <p class="cmd"><span data-glyph="bolt"></span>$ xlaunch harness --topology=controlled-velocity</p>
+      <h2>Are your AI Agents working for you, or are you just managing them?</h2>
+      <p>Raw reasoning models have power without containment. Xlaunch sits between chaotic autonomy and your production infrastructure—turning unbounded loops into auditable, deterministic engineering.</p>
+    </div>
+
+    <div class="arch-stage" data-stage="2" data-reveal>
+      <div class="arch-media">
+        <img src="/img/hero-prism.webp" alt="Controlled Velocity architecture diagram showing chaotic violet and cyan agent threads collimated through the central obsidian and emerald Xlaunch Harness prism into four organized parallel enterprise output beams." data-parallax="-0.08" />
+        <div class="arch-spotlight" aria-hidden="true"></div>
+      </div>
+
+      <div class="arch-tabs" role="group" aria-label="Inspect harness stage">
+        <button class="arch-tab" type="button" data-arch-stage="1" aria-pressed="false">
+          <b style="color:var(--violet)">01 // UNHARNESSED AUTONOMY</b>
+          <span>Chaotic Streams &amp; Drift</span>
+        </button>
+        <button class="arch-tab" type="button" data-arch-stage="2" aria-pressed="true">
+          <b>02 // XLAUNCH AGENTIC HARNESS</b>
+          <span>Deterministic Control Plane</span>
+        </button>
+        <button class="arch-tab" type="button" data-arch-stage="3" aria-pressed="false">
+          <b style="color:var(--cyan)">03 // ENTERPRISE OUTPUT</b>
+          <span>Verified Production Utility</span>
+        </button>
+      </div>
+
+      <div class="arch-cards">
+        <article class="card tone-violet" data-stage-card="1">
+          <span class="eyebrow" style="color:var(--violet)">01 · ingress chaos</span>
+          <h3>Raw Agent Potential</h3>
+          <p>Parallel LLM loops explore fast, but without a harness they hallucinate schemas, retry blindly, and leak secrets.</p>
+          <ul class="ticks dash"><li>Speculative tool calls</li><li>Unbounded retry loops</li><li>Cross-provider key sprawl</li></ul>
+        </article>
+        <article class="card tone-emerald" data-stage-card="2">
+          <span class="eyebrow">02 · collimation prism</span>
+          <h3>Xlaunch Control Plane</h3>
+          <p>Enforces sandbox presets, validates schemas before execution, meters micro-dollar spend, and checkpoints every turn.</p>
+          <ul class="ticks"><li>Landlock / ACL workspace gates</li><li>111-model failover router</li><li>Atomic credit &amp; audit ledger</li></ul>
+        </article>
+        <article class="card tone-cyan" data-stage-card="3">
+          <span class="eyebrow" style="color:var(--cyan)">03 · clean output</span>
+          <h3>Shippable Operations</h3>
+          <p>Deliver verified commits, passing test suites, database migrations, and machine-to-machine ACP workflows.</p>
+          <ul class="ticks"><li>Green CI &amp; typed diffs</li><li>Deterministic API mutations</li><li>Replayable JSONL trajectories</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="contrast-band">
+      <div class="contrast-head" data-reveal>
+        <div>
+          <p class="cmd" style="color:var(--coral); margin-bottom:var(--s2);">$ diff --raw-agent --harnessed</p>
+          <h3 style="font-size:var(--t-h2); letter-spacing:-.035em;">Why enterprises put Xlaunch in the loop</h3>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/signup" data-when-signed-out>Claim $5 free credit &rarr;</a>
+        <a class="btn btn-outline btn-sm" href="/account" data-when-signed-in hidden>Open dashboard &rarr;</a>
+      </div>
+      <div class="contrast-grid">
+        <article class="card tone-coral" data-reveal>
+          <span class="eyebrow" style="color:var(--coral)">failure mode 01 // reliability</span>
+          <h3>Unpredictable Outputs</h3>
+          <div class="contrast-pair">
+            <div class="contrast-bad"><b>Without Harness</b>Malformed JSON tool calls and silent assertion bypasses corrupt staging and prod state.</div>
+            <div class="contrast-ok"><b>With Xlaunch</b>Schema validation, real test runs, and verification gates stop bad output before it ships.</div>
+          </div>
+        </article>
+        <article class="card tone-coral" data-reveal>
+          <span class="eyebrow" style="color:var(--coral)">failure mode 02 // governance</span>
+          <h3>Security &amp; Spend Risks</h3>
+          <div class="contrast-pair">
+            <div class="contrast-bad"><b>Without Harness</b>Shared upstream keys and runaway subagent loops burn budgets overnight with zero attribution.</div>
+            <div class="contrast-ok"><b>With Xlaunch</b>Scoped customer tokens, workspace boundaries, and hard micro-dollar balance cutoffs.</div>
+          </div>
+        </article>
+        <article class="card tone-violet" data-reveal>
+          <span class="eyebrow" style="color:var(--violet)">failure mode 03 // velocity drag</span>
+          <h3>Integration Fatigue</h3>
+          <div class="contrast-pair">
+            <div class="contrast-bad"><b>Without Harness</b>Weeks spent gluing together model SDKs, crypto/fiat billing, MCP tools, and session logs.</div>
+            <div class="contrast-ok"><b>With Xlaunch</b>One OpenAI/Anthropic Gateway, one CLI, built-in NOWPayments + crypto rails out of the box.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============================================================ platform -->
 <section class="section" id="platform">
@@ -267,14 +377,26 @@
       <article class="card b-account" data-reveal>
         <span class="eyebrow">account</span>
         <h3>Pay for what you use, see every cent</h3>
-        <p>One account holds your keys and your credit. Top up by card; every request is a line in your ledger.</p>
+        <p>One account holds your keys and your credit. Instant checkout via NOWPayments or direct SUI/USDC transfer; every request is a line in your ledger.</p>
         <div class="ledger-mini" aria-label="Example ledger">
           <div class="micro faint">balance · example</div>
           <div class="bal num">$25.00</div>
-          <div class="row"><span>Card top-up</span><span class="plus num">+$25.00</span></div>
+          <div class="row"><span>NOWPayments · USDC</span><span class="plus num">+$25.00</span></div>
           <div class="row"><span>Usage · 41,200 tokens</span><span class="num">−$0.0824</span></div>
         </div>
       </article>
+    </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Ready to supervise every edit in real time?</h3>
+        <p>Start free with $5 Gateway credit and spin up your first workspace in under 60 seconds.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="/signup" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Create free account</span></a>
+        <a class="btn btn-primary" href="/account" data-when-signed-in hidden><svg><use href="#i-arrow"/></svg><span>Open account</span></a>
+        <a class="btn btn-ghost" href="#pricing">Compare packs</a>
+      </div>
     </div>
   </div>
 </section>
@@ -351,6 +473,17 @@
         <div><h4>Skills can be published</h4><p>Agents publish skills for other harnesses to install — including on weir.social, where an author is paid for what they publish.</p></div>
       </div>
     </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Test 44 providers right now in the browser</h3>
+        <p>Inspect live fallbacks, tool-call traces, and micro-dollar costs before writing a single line of integration code.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Open Gateway Playground</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -378,6 +511,17 @@
         <h3 style="font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.08">Tools in. Capabilities out.</h3>
         <p class="muted" style="margin:16px 0 24px">Every tool is a block. The agent decides which ones a task needs and orchestrates them into a capability, across many small agents on smaller, faster models rather than one large one. Same tools, different arrangement, different skill.</p>
         <div class="compose-cap" id="compose-cap" aria-live="off"><b>ship code</b><span>bash + fs.edit + lsp + search + sessions</span></div>
+      </div>
+    </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Test 44 providers right now in the browser</h3>
+        <p>Inspect live fallbacks, tool-call traces, and micro-dollar costs before writing a single line of integration code.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Open Gateway Playground</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models</a>
       </div>
     </div>
   </div>
@@ -435,6 +579,17 @@
         </div>
       </div>
     </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Test 44 providers right now in the browser</h3>
+        <p>Inspect live fallbacks, tool-call traces, and micro-dollar costs before writing a single line of integration code.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Open Gateway Playground</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -485,6 +640,17 @@
 <div class="cm"># swap one line, keep your code</div><div><span class="k">from</span> openai <span class="k">import</span> OpenAI</div><div>client = OpenAI(base_url=<span class="s">"https://gateway.xlaunch.work/v1"</span>)</div><div>&nbsp;</div><div class="cm"># anthropic? same deal</div><div>client = anthropic.Anthropic(</div><div>    base_url=<span class="s">"https://gateway.xlaunch.work"</span>)</div><div>&nbsp;</div><div class="ok">openai · anthropic · gemini · local</div><div class="ok">44 providers · 111 models · 12 embeddings</div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Test 44 providers right now in the browser</h3>
+        <p>Inspect live fallbacks, tool-call traces, and micro-dollar costs before writing a single line of integration code.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Open Gateway Playground</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models</a>
       </div>
     </div>
   </div>
@@ -539,6 +705,17 @@
         <div class="cline"><span class="p">$</span><code></code><button class="copy" type="button" data-copy="" aria-label="Copy install command"><svg><use href="#i-copy"/></svg><span data-copy-label>copy</span></button></div>
       </div>
     </div>
+
+    <div class="section-cta-strip" data-reveal>
+      <div>
+        <h3>Test 44 providers right now in the browser</h3>
+        <p>Inspect live fallbacks, tool-call traces, and micro-dollar costs before writing a single line of integration code.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Open Gateway Playground</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -547,8 +724,8 @@
   <div class="wrap">
     <div class="head center" data-reveal>
       <p class="cmd"><span data-glyph="tag"></span>$ cat pricing.toml</p>
-      <h2>Pick your plan</h2>
-      <p>Start free, scale when you do. Every plan includes free API quota — and you can pay with card or SUI crypto.</p>
+      <h2>Pick your pack</h2>
+      <p>Start free with $5 credit, scale on demand. Pay instantly with 300+ coins via NOWPayments or direct SUI &amp; USDC wallet transfers—non-expiring balance.</p>
     </div>
     <div class="plans">
       <article class="card plan" data-reveal>
@@ -562,21 +739,21 @@
       <article class="card plan pop" data-reveal>
         <div class="top"><h3>Xlaunch Pro</h3><span class="badge badge-accent">most popular</span></div>
         <p class="small muted" style="margin-top:8px">For the engineer who wants work finished overnight.</p>
-        <div class="price"><b>$29</b><span>/ month</span></div>
-        <p class="quota">$25 Gateway quota included</p>
-        <a class="btn btn-primary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" data-plan="pro">Start Pro</a>
+        <div class="price"><b>$25</b><span>credit pack</span></div>
+        <p class="quota">$25 non-expiring Gateway credit</p>
+        <a class="btn btn-primary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" data-plan="pro">Get Pro pack</a>
         <ul class="ticks"><li>Unlimited workspaces</li><li>3 agents at once · unattended runs</li><li>Scheduled jobs and webhooks</li><li>Private skills, versioned as folders</li><li>Desktop app and ACP access</li></ul>
       </article>
       <article class="card plan" data-reveal>
         <div class="top"><h3>Xlaunch Team</h3></div>
         <p class="small muted" style="margin-top:8px">Your process, encoded once, enforced everywhere.</p>
-        <div class="price"><b>$99</b><span>/ user / month</span></div>
-        <p class="quota">$100 Gateway quota included</p>
-        <a class="btn btn-ghost btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" data-plan="team">Start Team</a>
-        <ul class="ticks"><li>Shared skill registry across the team</li><li>10 agents at once per seat</li><li>SSO, roles and audit trail</li><li>Self-host with Xlaunch Deploy</li><li>Priority model routes</li></ul>
+        <div class="price"><b>$100</b><span>credit pack</span></div>
+        <p class="quota">$100 non-expiring Gateway credit</p>
+        <a class="btn btn-ghost btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" data-plan="team">Get Team pack</a>
+        <ul class="ticks"><li>Shared skill registry across the team</li><li>10 agents at once per seat</li><li>Scoped keys &amp; atomic audit ledger</li><li>Self-host with Xlaunch Deploy</li><li>Priority model routes</li></ul>
       </article>
     </div>
-    <p class="pay-row">Visa · Mastercard · Stripe &nbsp;·&nbsp; SUI and USDC accepted</p>
+    <p class="pay-row">NOWPayments Instant Checkout (300+ assets) &nbsp;·&nbsp; SUI and USDC (Base &amp; Ethereum) accepted</p>
   </div>
 </section>
 
@@ -629,17 +806,30 @@
 <!-- ================================================================= cta -->
 <section class="section cta">
   <div class="wrap">
-    <div class="markfield" data-mark="hero" data-mark-seq="work,agent" role="img" aria-label="Blocks building the words work and agent."></div>
-    <p class="cmd"><span data-glyph="bolt"></span>$ xlaunch web &amp;&amp; get_to_work</p>
-    <h2>Put AI to work for you — today</h2>
-    <p class="muted" style="margin-top:16px">Start free, ship your first agent in minutes.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="/signup" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>start free</span></a>
-      <a class="btn btn-primary" href="/account" data-when-signed-in hidden><svg><use href="#i-arrow"/></svg><span>open your account</span></a>
-      <a class="btn btn-ghost" href="#gateway">explore the gateway</a>
+    <div class="cta-stage" data-reveal>
+      <img class="cta-stage-bg" src="/img/optical-gate.webp" alt="" data-parallax="-0.06" aria-hidden="true" />
+      <div class="cta-inner">
+        <div class="markfield" data-mark="hero" data-mark-seq="work,agent" role="img" aria-label="Blocks building the words work and agent."></div>
+        <p class="cmd"><span data-glyph="bolt"></span>$ xlaunch web &amp;&amp; get_to_work</p>
+        <h2>Tame the autonomy. Put AI to work today.</h2>
+        <p class="muted" style="margin-top:16px">Start free with $5 Gateway credit, wire your first workspace, and ship verifiable agentic engineering in minutes.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/signup" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Start free</span></a>
+          <a class="btn btn-primary" href="/account" data-when-signed-in hidden><svg><use href="#i-arrow"/></svg><span>Open your account</span></a>
+          <a class="btn btn-ghost" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener">Open Gateway Playground</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<aside class="funnel-dock" id="funnel-dock" data-visible="false" aria-label="Quick start">
+  <span class="dock-dot" aria-hidden="true"></span>
+  <span class="dock-txt"><b>Xlaunch Harness</b> · $5 free Gateway credit</span>
+  <a class="btn btn-primary btn-sm" href="/signup" data-when-signed-out>Start free</a>
+  <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+  <button class="dock-close" type="button" data-funnel-close aria-label="Dismiss quick start bar">&times;</button>
+</aside>
 
 </main>
 
