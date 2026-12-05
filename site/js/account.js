@@ -321,18 +321,29 @@
         })));
       });
     }
+    var paysShowAll = false;
     function loadPayments() {
       fill(pays, loading("Reading your payments"));
       api.payments(T).then(guard).then(function (r) {
         if (!r.ok) { fill(pays, failed(r.failure, loadPayments)); return; }
         if (!r.value.length) { fill(pays, h("p", { class: "small muted", style: "margin-top:8px", text: "No payments yet. Card and on-chain payments both appear here once received." })); return; }
-        fill(pays, h("ul", { class: "list", style: "margin-top:12px" }, r.value.map(function (p) {
-          var ex = EXPLORER[p.chain];
-          return h("li", {}, [h("div", { class: "min" }, [
-            h("p", {}, [(CHAIN[p.chain] || p.chain) + " \u00b7 " + p.asset + " ", h("span", { class: "badge " + (p.status === "credited" ? "badge-ok" : "badge-warn"), text: p.status })]),
-            ex ? h("a", { class: "mono-s", href: ex(p.txHash), target: "_blank", rel: "noreferrer noopener", text: short(p.txHash) }) : h("p", { class: "mono-s", text: short(p.txHash) })]),
-            h("span", { class: "num accent", text: "+" + usd(p.usdMicros) })]);
-        })));
+        function paintPayments() {
+          var slice = paysShowAll ? r.value : r.value.slice(0, 8);
+          var nodes = [h("ul", { class: "list", style: "margin-top:12px" }, slice.map(function (p) {
+            var ex = EXPLORER[p.chain];
+            return h("li", {}, [h("div", { class: "min" }, [
+              h("p", {}, [(CHAIN[p.chain] || p.chain) + " \u00b7 " + p.asset + " ", h("span", { class: "badge " + (p.status === "credited" ? "badge-ok" : "badge-warn"), text: p.status })]),
+              ex ? h("a", { class: "mono-s", href: ex(p.txHash), target: "_blank", rel: "noreferrer noopener", text: short(p.txHash) }) : h("p", { class: "mono-s", text: short(p.txHash) })]),
+              h("span", { class: "num accent", text: "+" + usd(p.usdMicros) })]);
+          }))];
+          if (r.value.length > 8) {
+            nodes.push(h("div", { style: "margin-top:10px" }, [
+              h("button", { class: "btn btn-quiet btn-sm", type: "button", text: paysShowAll ? "Show fewer" : "Show all (" + r.value.length + ")", onclick: function () { paysShowAll = !paysShowAll; paintPayments(); } })
+            ]));
+          }
+          fill(pays, nodes);
+        }
+        paintPayments();
       });
     }
     loadWallets(); loadPayments();
@@ -437,21 +448,93 @@
   }
 
   /* -------------------------------------------------------------- ledger */
+  var LEDGER_COLLAPSE_KEY = "xlaunch_ledger_collapsed";
+  var ledgerCollapsed = false;
+  try { ledgerCollapsed = localStorage.getItem(LEDGER_COLLAPSE_KEY) === "1"; } catch (e) { /* ignore */ }
+  var ledgerFilter = "all";
+  var ledgerShowAll = false;
+  var ledgerTotal = 0;
+
+  function syncLedgerChrome() {
+    var panel = $("lg-panel"), body = $("ledger-bd"), actions = $("ledger-actions");
+    if (body) body.hidden = ledgerCollapsed;
+    if (panel) panel.setAttribute("data-collapsed", ledgerCollapsed ? "true" : "false");
+    if (actions) {
+      var label = ledgerCollapsed
+        ? ("Expand" + (ledgerTotal > 0 ? " (" + ledgerTotal + ")" : ""))
+        : "Collapse";
+      fill(actions, h("button", {
+        class: "btn btn-quiet btn-sm",
+        type: "button",
+        "aria-controls": "ledger-bd",
+        "aria-expanded": ledgerCollapsed ? "false" : "true",
+        text: label,
+        onclick: function () {
+          ledgerCollapsed = !ledgerCollapsed;
+          try { localStorage.setItem(LEDGER_COLLAPSE_KEY, ledgerCollapsed ? "1" : "0"); } catch (e) { /* ignore */ }
+          syncLedgerChrome();
+        }
+      }));
+    }
+  }
+  syncLedgerChrome();
+
   function loadLedger() {
     var box = $("ledger");
     fill(box, loading("Reading your activity"));
     api.ledger(T).then(guard).then(function (r) {
       if (!r.ok) { fill(box, failed(r.failure, loadLedger)); return; }
       var rows = r.value.entries || [];
+      ledgerTotal = rows.length;
+      syncLedgerChrome();
       if (!rows.length) { fill(box, h("p", { class: "small muted", text: "Nothing yet. Credit you add and usage you run will be listed here." })); return; }
-      fill(box, h("div", { class: "table-wrap" }, [h("table", {}, [
-        h("thead", {}, [h("tr", {}, [h("th", { scope: "col", text: "when" }), h("th", { scope: "col", text: "what" }), h("th", { scope: "col", class: "r", text: "tokens" }), h("th", { scope: "col", class: "r", text: "amount" })])]),
-        h("tbody", {}, rows.map(function (e) {
-          var credit = e.kind === "credit";
-          return h("tr", {}, [h("td", { class: "faint", text: when(e.createdAt) }), h("td", { text: e.reason }),
-            h("td", { class: "r num", text: credit ? "" : ((e.inputTokens || 0) + (e.outputTokens || 0)).toLocaleString("en-US") }),
-            h("td", { class: "r num" + (credit ? " plus" : ""), text: (credit ? "+" : "\u2212") + usd(e.usdMicros) })]);
-        }))])]));
+
+      function paintLedger() {
+        var creditCount = rows.filter(function (e) { return e.kind === "credit"; }).length;
+        var debitCount = rows.length - creditCount;
+        var filtered = ledgerFilter === "all" ? rows : rows.filter(function (e) { return e.kind === ledgerFilter; });
+        var slice = ledgerShowAll ? filtered : filtered.slice(0, 10);
+
+        var toolbar = h("div", { class: "ledger-toolbar" }, [
+          h("span", { class: "small faint", text: creditCount + " credit(s) \u00b7 " + debitCount + " usage charge(s)" }),
+          h("div", { class: "pill-group", role: "group", "aria-label": "Filter activity" }, [
+            ["all", "All"],
+            ["credit", "Credits"],
+            ["debit", "Usage"]
+          ].map(function (item) {
+            return h("button", {
+              class: "btn btn-sm " + (ledgerFilter === item[0] ? "btn-primary" : "btn-quiet"),
+              type: "button",
+              text: item[1],
+              onclick: function () { ledgerFilter = item[0]; ledgerShowAll = false; paintLedger(); }
+            });
+          }))
+        ]);
+
+        var table = h("div", { class: "table-wrap" }, [h("table", {}, [
+          h("thead", {}, [h("tr", {}, [h("th", { scope: "col", text: "when" }), h("th", { scope: "col", text: "what" }), h("th", { scope: "col", class: "r", text: "tokens" }), h("th", { scope: "col", class: "r", text: "amount" })])]),
+          h("tbody", {}, slice.map(function (e) {
+            var credit = e.kind === "credit";
+            return h("tr", {}, [h("td", { class: "faint", text: when(e.createdAt) }), h("td", { text: e.reason }),
+              h("td", { class: "r num", text: credit ? "" : ((e.inputTokens || 0) + (e.outputTokens || 0)).toLocaleString("en-US") }),
+              h("td", { class: "r num" + (credit ? " plus" : ""), text: (credit ? "+" : "\u2212") + usd(e.usdMicros) })]);
+          }))])]);
+
+        var nodes = [toolbar, table];
+        if (filtered.length > 10) {
+          nodes.push(h("div", { style: "margin-top:12px" }, [
+            h("button", {
+              class: "btn btn-quiet btn-sm",
+              type: "button",
+              text: ledgerShowAll ? "Show fewer" : "Show all (" + filtered.length + ")",
+              onclick: function () { ledgerShowAll = !ledgerShowAll; paintLedger(); }
+            })
+          ]));
+        }
+        fill(box, nodes);
+      }
+
+      paintLedger();
     });
   }
 

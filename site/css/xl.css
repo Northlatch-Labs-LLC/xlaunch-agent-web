@@ -608,6 +608,10 @@ select.input { cursor: pointer; }
 .panel > header .cmd { margin-bottom: var(--s1); }
 .panel > header h2 { font-size: 1.25rem; letter-spacing: -.02em; }
 .panel > .bd { padding: var(--s5); }
+.panel[data-collapsed="true"] > header { padding-bottom: var(--s5); }
+.panel-actions { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.ledger-toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s3); }
+.pill-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .panel code.aside { font-size: .75rem; color: var(--text-faint); }
 .balance { font: 700 clamp(2.4rem, 2rem + 2vw, 3.25rem)/1 var(--display); letter-spacing: -.05em; }
 .balance.neg { color: var(--fail); }
