@@ -82,12 +82,13 @@
       kids.push(h("p", { class: "small muted", style: "margin-top:12px", text: line }));
       if (!a.billingEnabled) kids.push(h("p", { class: "notice warn", style: "margin-top:12px", text: "Metering is switched off on this Gateway right now, so requests are not drawing down your balance." }));
       fill($("balance"), kids);
+      cards();
       crypto();
       return a;
     });
   }
 
-  /* --------------------------------------------------------- card credit */
+  /* ---------------------------------------------- instant credit (NOWPayments + legacy card fallback) */
   function checkout(purchase, tag, btn) {
     if (busy) return;
     busy = tag; notify();
@@ -95,8 +96,6 @@
     if (btn) btn.textContent = "One moment\u2026";
     api.checkout(T, purchase).then(guard).then(function (r) {
       if (r.ok && r.value && typeof r.value.url === "string") {
-        /* the balance before paying, so the return can tell a credit that landed
-           while the customer was still on Stripe's page from one still to come */
         try { if (account) sessionStorage.setItem(BEFORE, String(account.balanceMicros)); } catch (e) { /* this tab only */ }
         location.assign(r.value.url); return;
       }
@@ -104,8 +103,88 @@
       notify("bad", r.ok ? "Checkout did not return a payment page." : r.failure.message);
     });
   }
+  function nowpaymentsCheckout(amountUsd, payCurrency, simulate, btn) {
+    if (busy) return;
+    busy = "np"; notify();
+    var old = btn ? btn.textContent : "";
+    if (btn) btn.textContent = simulate ? "Simulating\u2026" : "Creating invoice\u2026";
+    var body = { amountUsd: amountUsd };
+    if (payCurrency && payCurrency !== "any") body.payCurrency = payCurrency;
+    api.gatewayCheckout(T, body).then(guard).then(function (r) {
+      if (!r.ok) {
+        busy = null; if (btn) btn.textContent = old;
+        notify("bad", r.failure.message);
+        return;
+      }
+      var inv = r.value || {};
+      if (simulate) {
+        api.simulateCheckout(T, inv.orderId).then(guard).then(function (sim) {
+          busy = null; if (btn) btn.textContent = old;
+          if (!sim.ok) { notify("bad", sim.failure.message); return; }
+          loadAccount(); loadLedger();
+          notify("good", "Sandbox test credit added. Balance is " + usd(sim.value.balanceMicros) + ".");
+        });
+        return;
+      }
+      if (typeof inv.invoiceUrl === "string" && inv.invoiceUrl && inv.invoiceUrl.indexOf("sandbox_order=") === -1) {
+        try { if (account) sessionStorage.setItem(BEFORE, String(account.balanceMicros)); } catch (e) { /* this tab only */ }
+        location.assign(inv.invoiceUrl);
+        return;
+      }
+      busy = null; if (btn) btn.textContent = old;
+      notify("info", inv.sandbox
+        ? "Sandbox invoice " + (inv.orderId || "") + " created. Use Simulate test payment to credit immediately."
+        : "Invoice " + (inv.orderId || "") + " created.");
+    });
+  }
   function cards() {
     var box = $("cards");
+    var np = account && account.nowpayments;
+    if (np && np.enabled) {
+      if ($("card-h")) $("card-h").textContent = "Instant checkout (NOWPayments)";
+      var curSelect = h("select", { class: "input", "aria-label": "Payment cryptocurrency", style: "margin-top:12px" }, [
+        h("option", { value: "any", text: "Any supported crypto (300+ coins via NOWPayments)" }),
+        h("option", { value: "usdcbase", text: "USDC (Base)" }),
+        h("option", { value: "usdcerc20", text: "USDC (Ethereum)" }),
+        h("option", { value: "usdterc20", text: "USDT (Ethereum)" }),
+        h("option", { value: "usdttrc20", text: "USDT (Tron)" }),
+        h("option", { value: "btc", text: "Bitcoin (BTC)" }),
+        h("option", { value: "eth", text: "Ethereum (ETH)" }),
+        h("option", { value: "sol", text: "Solana (SOL)" }),
+        h("option", { value: "sui", text: "Sui (SUI)" })
+      ]);
+      var input = h("input", { class: "input", inputmode: "decimal", value: "25", placeholder: "amount USD (" + (np.minUsd || 5) + "-" + (np.maxUsd || 10000) + ")", "aria-label": "Top-up amount in dollars" });
+      var amounts = h("div", { class: "amounts" }, [10, 25, 50, 100].map(function (d) {
+        var b = h("button", { class: "btn btn-ghost", type: "button", text: "$" + d });
+        b.addEventListener("click", function () { input.value = String(d); });
+        return b;
+      }));
+      var go = h("button", { class: "btn btn-primary", type: "button", text: "Pay with NOWPayments" });
+      function submitNp(simulate, btn) {
+        var amt = Number(input.value.trim());
+        var min = np.minUsd || 5, max = np.maxUsd || 10000;
+        if (!isFinite(amt) || amt < min || amt > max) {
+          notify("bad", "Enter an amount between $" + min + " and $" + max + ".");
+          return;
+        }
+        nowpaymentsCheckout(amt, curSelect.value, simulate, btn);
+      }
+      go.addEventListener("click", function () { submitNp(false, go); });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") submitNp(false, go); });
+      var nodes = [];
+      if (np.sandbox) {
+        nodes.push(h("p", { class: "notice warn", style: "margin-bottom:12px", text: "NOWPayments Sandbox test mode is active — no real crypto is spent." }));
+      }
+      nodes.push(amounts, curSelect, h("div", { class: "row-form" }, [h("div", { class: "money" }, [h("span", { text: "$" }), input]), go]));
+      if (np.sandbox) {
+        var simBtn = h("button", { class: "btn btn-outline", type: "button", style: "margin-top:10px", text: "Simulate test payment" });
+        simBtn.addEventListener("click", function () { submitNp(true, simBtn); });
+        nodes.push(simBtn);
+      }
+      nodes.push(h("p", { class: "small faint", style: "margin-top:12px", text: "Instant hosted invoice via NOWPayments.io. Credits are posted atomically on confirmation and never expire." }));
+      fill(box, nodes);
+      return;
+    }
     if (!XL.cards) { fill(box, h("p", { class: "notice warn", text: "Card checkout is not connected on this build yet, so credit cannot be bought here. You can pay with crypto below." })); return; }
     var amounts = h("div", { class: "amounts" }, [1000, 2500, 5000, 10000].map(function (c) {
       var b = h("button", { class: "btn btn-ghost", type: "button", text: "$" + c / 100 });
@@ -128,8 +207,31 @@
 
   /* -------------------------------------------------------------- crypto */
   /* The Gateway credits an on-chain payment by its sender: register the wallet
-     you pay from first, then send. No keys or signatures touch this page. */
-  var CHAIN = { sui: "Sui", ethereum: "Ethereum", base: "Base", stripe: "Card" };
+     you pay from first with a wallet signature, then send. */
+  var CHAIN = { sui: "Sui", ethereum: "Ethereum", base: "Base", nowpayments: "NOWPayments", stripe: "Card" };
+  function utf8ToHex(message) {
+    var bytes = new TextEncoder().encode(message), out = "0x";
+    for (var i = 0; i < bytes.length; i++) out += ("0" + bytes[i].toString(16)).slice(-2);
+    return out;
+  }
+  function utf8ToBase64(message) {
+    var bytes = new TextEncoder().encode(message), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function signWalletChallenge(chainName, walletAddress, message) {
+    if (chainName === "sui") {
+      var suiFeature = window.suiWallet && window.suiWallet.features && window.suiWallet.features["sui:signPersonalMessage"];
+      if (!suiFeature) return Promise.reject(new Error("Connect a Sui browser wallet extension (e.g. Sui Wallet) to sign ownership proof."));
+      return suiFeature.signPersonalMessage({ message: utf8ToBase64(message), account: { address: walletAddress } }).then(function (signed) {
+        return signed && signed.signature;
+      });
+    }
+    if (!window.ethereum || typeof window.ethereum.request !== "function") {
+      return Promise.reject(new Error("Connect an EVM browser wallet (e.g. MetaMask or Coinbase Wallet) to sign ownership proof."));
+    }
+    return window.ethereum.request({ method: "personal_sign", params: [utf8ToHex(message), walletAddress] }).then(String);
+  }
   var EXPLORER = {
     sui: function (x) { return "https://suivision.xyz/txblock/" + encodeURIComponent(x); },
     ethereum: function (x) { return "https://etherscan.io/tx/" + encodeURIComponent(x); },
@@ -141,20 +243,39 @@
     var box = $("crypto"), tr = account.treasury || {};
     var sui = A.treasury(tr.sui), evm = A.treasury(tr.evm), routes = [];
     if (sui) routes.push({ chain: "sui", asset: "SUI", address: sui });
-    if (evm && (tr.evmChain === "ethereum" || tr.evmChain === "base")) routes.push({ chain: tr.evmChain, asset: "USDC", address: evm });
-    if (!routes.length) { fill(box, h("p", { class: "notice warn", text: "Crypto payments are not set up on this Gateway yet, so there is no address to send to. Card payments are unaffected." })); return; }
+    if (evm && (tr.evmChain === "ethereum" || tr.evmChain === "base")) {
+      routes.push({ chain: tr.evmChain, asset: "USDC", address: evm });
+    } else if (evm && tr.evmChain === "both") {
+      routes.push({ chain: "base", asset: "USDC", address: evm });
+      routes.push({ chain: "ethereum", asset: "USDC", address: evm });
+    }
+    if (!routes.length) { fill(box, h("p", { class: "notice warn", text: "Crypto payments are not set up on this Gateway yet, so there is no address to send to. Instant checkout is unaffected." })); return; }
 
     var list = h("div"), sel = h("select", { class: "input", "aria-label": "Chain", style: "flex:0 1 180px" },
       routes.map(function (r) { return h("option", { value: r.chain, text: CHAIN[r.chain] + " \u00b7 " + r.asset }); }));
     var addr = h("input", { class: "input", placeholder: "your wallet address, 0x\u2026", "aria-label": "Wallet address", spellcheck: "false" });
-    var add = h("button", { class: "btn btn-outline", type: "button", text: "Register wallet" });
+    var add = h("button", { class: "btn btn-outline", type: "button", text: "Sign & register wallet" });
     function register() {
-      if (!addr.value.trim() || add.disabled) return;
-      add.disabled = true; add.textContent = "Adding\u2026";
-      api.addWallet(T, sel.value, addr.value.trim()).then(guard).then(function (r) {
-        add.disabled = false; add.textContent = "Register wallet";
-        if (!r.ok) { notify("bad", r.failure.message); return; }
-        addr.value = ""; loadWallets();
+      var trimmed = addr.value.trim();
+      if (!trimmed || add.disabled) return;
+      add.disabled = true; add.textContent = "Sign in wallet\u2026";
+      api.walletChallenge(T, sel.value, trimmed).then(guard).then(function (ch) {
+        if (!ch.ok) {
+          add.disabled = false; add.textContent = "Sign & register wallet";
+          notify("bad", ch.failure.message);
+          return;
+        }
+        return signWalletChallenge(sel.value, trimmed, ch.value.message).then(function (sig) {
+          return api.addWallet(T, sel.value, trimmed, ch.value.nonce, sig).then(guard).then(function (r) {
+            add.disabled = false; add.textContent = "Sign & register wallet";
+            if (!r.ok) { notify("bad", r.failure.message); return; }
+            addr.value = ""; loadWallets();
+            notify("good", "Wallet verified and registered.");
+          });
+        }, function (err) {
+          add.disabled = false; add.textContent = "Sign & register wallet";
+          notify("bad", err && err.message ? err.message : "Wallet signature was rejected or unavailable.");
+        });
       });
     }
     add.addEventListener("click", register);
@@ -367,10 +488,11 @@
     }
     /* a plan picked on the pricing section: start its checkout now */
     if (PLANS.indexOf(plan) > -1) {
-      if (!XL.cards) notify("info", "Card checkout is not connected on this build yet. You can pay with crypto below.");
+      if (!XL.cards) notify("info", "Card subscriptions are disabled; pay as you go using NOWPayments or registered crypto wallets below.");
       else checkout({ kind: "subscription", plan: plan }, plan, null);
     }
   }
 
-  loadAccount(); cards(); plans(); harness(); loadKeys(); keyForm(); loadLedger(); returns();
+  fill($("cards"), loading("Reading payment options"));
+  loadAccount(); plans(); harness(); loadKeys(); keyForm(); loadLedger(); returns();
 })();
