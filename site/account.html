@@ -55,9 +55,9 @@
         <header><div><p class="cmd"><span data-glyph="key"></span>$ xlaunch keys</p><h2 id="ky-h">API keys</h2></div><code class="aside" id="keys-base"></code></header>
         <div class="bd"><div id="key-reveal"></div><div id="keys-list"></div><div class="row-form" style="margin-top:16px"><input class="input" id="new-key" maxlength="100" placeholder="key name, e.g. laptop" aria-label="New key name"><button class="btn btn-primary" id="mint" type="button" disabled>Create key</button></div></div>
       </section>
-      <section class="panel" aria-labelledby="lg-h">
-        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div></header>
-        <div class="bd"><div id="ledger"></div></div>
+      <section class="panel" id="lg-panel" aria-labelledby="lg-h">
+        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div><div class="panel-actions" id="ledger-actions"></div></header>
+        <div class="bd" id="ledger-bd"><div id="ledger"></div></div>
       </section>
     </div>
   </div>

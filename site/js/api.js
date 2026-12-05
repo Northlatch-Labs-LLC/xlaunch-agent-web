@@ -22,26 +22,38 @@
   function request(base, path, opt) {
     opt = opt || {};
     if (!base) return Promise.resolve({ ok: false, failure: { kind: "unconfigured", message: "This site has not been connected to its backend yet." } });
+    var method = (opt.method || "GET").toUpperCase();
     var headers = {};
     if (opt.token) headers.authorization = "Bearer " + opt.token;
     if (opt.body !== undefined) headers["content-type"] = "application/json";
-    var ctl = "AbortController" in window ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT) : 0;
-    return fetch(base + path, {
-      method: opt.method || "GET", headers: headers,
-      body: opt.body === undefined ? undefined : JSON.stringify(opt.body),
-      signal: ctl ? ctl.signal : undefined
-    }).then(function (r) {
-      clearTimeout(timer);
-      return r.json().catch(function () { return undefined; }).then(function (body) {
-        if (r.status === 401) return { ok: false, failure: { kind: "signed-out", message: messageOf(body, "Sign in to continue.") } };
-        if (!r.ok) return { ok: false, failure: { kind: r.status >= 500 ? "unreachable" : "refused", message: messageOf(body, "The server answered " + r.status + ".") } };
-        if (body === undefined) return { ok: false, failure: { kind: "unreachable", message: "The server sent an answer that could not be read." } };
-        return { ok: true, value: body };
+    var encodedBody = opt.body === undefined ? undefined : JSON.stringify(opt.body);
+
+    function attempt() {
+      var ctl = "AbortController" in window ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, TIMEOUT) : 0;
+      return fetch(base + path, {
+        method: method, headers: headers,
+        body: encodedBody,
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) {
+        clearTimeout(timer);
+        return r.json().catch(function () { return undefined; }).then(function (body) {
+          if (r.status === 401) return { ok: false, failure: { kind: "signed-out", message: messageOf(body, "Sign in to continue.") } };
+          if (!r.ok) return { ok: false, failure: { kind: r.status >= 500 ? "unreachable" : "refused", message: messageOf(body, "The server answered " + r.status + ".") } };
+          if (body === undefined) return { ok: false, failure: { kind: "unreachable", message: "The server sent an answer that could not be read." } };
+          return { ok: true, value: body };
+        });
+      }, function () {
+        clearTimeout(timer);
+        return { ok: false, failure: { kind: "unreachable", message: "The server could not be reached. Check your connection and try again." } };
       });
-    }, function () {
-      clearTimeout(timer);
-      return { ok: false, failure: { kind: "unreachable", message: "The server could not be reached. Check your connection and try again." } };
+    }
+
+    return attempt().then(function (res) {
+      if (!res.ok && method === "GET" && res.failure && res.failure.kind === "unreachable") {
+        return new Promise(function (resolve) { setTimeout(resolve, 600); }).then(attempt);
+      }
+      return res;
     });
   }
 
@@ -56,13 +68,17 @@
     mintKey: function (t, name) { return request(G, "/customer-api/keys", { method: "POST", token: t, body: { name: name } }); },
     revokeKey: function (t, id) { return request(G, "/customer-api/keys/" + encodeURIComponent(id), { method: "DELETE", token: t }); },
     wallets: function (t) { return request(G, "/customer-api/wallets", { token: t }); },
-    addWallet: function (t, chain, address) { return request(G, "/customer-api/wallets", { method: "POST", token: t, body: { chain: chain, address: address } }); },
+    walletChallenge: function (t, chain, address) { return request(G, "/customer-api/wallets/challenge", { method: "POST", token: t, body: { chain: chain, address: address } }); },
+    addWallet: function (t, chain, address, challenge, signature) { return request(G, "/customer-api/wallets", { method: "POST", token: t, body: { chain: chain, address: address, challenge: challenge, signature: signature } }); },
     removeWallet: function (t, id) { return request(G, "/customer-api/wallets/" + encodeURIComponent(id), { method: "DELETE", token: t }); },
     payments: function (t) { return request(G, "/customer-api/payments", { token: t }); },
+    invoices: function (t) { return request(G, "/customer-api/invoices", { token: t }); },
+    gatewayCheckout: function (t, purchase) { return request(G, "/customer-api/checkout", { method: "POST", token: t, body: purchase }); },
+    simulateCheckout: function (t, orderId) { return request(G, "/customer-api/checkout/" + encodeURIComponent(orderId) + "/simulate", { method: "POST", token: t }); },
     /* mint a one-click harness access token; the value carries the harness
        URL to open, with the access token already in it */
     harnessAccess: function (t) { return request(G, "/customer-api/harness-access", { method: "POST", token: t }); },
-    /* the value is the Stripe-hosted page to send the customer to */
+    /* legacy external card checkout fallback when NOWPayments is disabled on Gateway */
     checkout: function (t, purchase) { return request(B, "/billing/checkout", { method: "POST", token: t, body: purchase }); }
   };
 

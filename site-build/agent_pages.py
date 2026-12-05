@@ -66,10 +66,12 @@ def auth(mode):
 
 def account():
     right = '<div class="nav-cta"><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>'
-    def panel(pid, glyph, cmd, title, inner, aside=""):
-        return f"""<section class="panel" aria-labelledby="{pid}-h">
+    def panel(pid, glyph, cmd, title, inner, aside="", panel_id="", body_id=""):
+        pid_attr = f' id="{panel_id}"' if panel_id else ""
+        bd_attr = f' id="{body_id}"' if body_id else ""
+        return f"""<section class="panel"{pid_attr} aria-labelledby="{pid}-h">
         <header><div><p class="cmd"><span data-glyph="{glyph}"></span>$ {cmd}</p><h2 id="{pid}-h">{title}</h2></div>{aside}</header>
-        <div class="bd">{inner}</div>
+        <div class="bd"{bd_attr}>{inner}</div>
       </section>"""
     body = f"""<main id="main" class="acct">
   <div class="wrap">
@@ -84,7 +86,7 @@ def account():
       {panel("pl", "tag", "xlaunch plan", "Plans", '<div id="plans"></div>')}
       {panel("hn", "terminal", "xlaunch web", "Your harness", '<div id="harness"></div>')}
       {panel("ky", "key", "xlaunch keys", "API keys", '<div id="key-reveal"></div><div id="keys-list"></div><div class="row-form" style="margin-top:16px"><input class="input" id="new-key" maxlength="100" placeholder="key name, e.g. laptop" aria-label="New key name"><button class="btn btn-primary" id="mint" type="button" disabled>Create key</button></div>', '<code class="aside" id="keys-base"></code>')}
-      {panel("lg", "ledger", "xlaunch ledger --tail 200", "Activity", '<div id="ledger"></div>')}
+      {panel("lg", "ledger", "xlaunch ledger --tail 200", "Activity", '<div id="ledger"></div>', '<div class="panel-actions" id="ledger-actions"></div>', panel_id="lg-panel", body_id="ledger-bd")}
     </div>
   </div>
 </main>
