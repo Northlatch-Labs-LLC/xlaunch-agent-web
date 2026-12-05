@@ -4,7 +4,7 @@
    Intel build alongside the Apple-silicon macos one. */
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "https://gateway.xlaunch.work",
-  billingUrl: "https://billing.xlaunch.work",
+  billingUrl: "",
   harnessInstallCommand: "npm install -g @xlaunch/cli@next",
   downloads: {
     macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.2/Xlaunch-0.3.0-beta.2-mac-arm64.dmg",

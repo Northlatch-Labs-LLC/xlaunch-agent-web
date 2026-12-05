@@ -71,10 +71,17 @@
 
   /* ------------------------------------------------------------ balance */
   var account = null;
+  var npAmountInput = null;
   function loadAccount() {
     fill($("balance"), loading("Reading your balance"));
     return api.account(T).then(guard).then(function (r) {
-      if (!r.ok) { fill($("balance"), failed(r.failure, loadAccount)); fill($("crypto"), failed(r.failure, loadAccount)); return null; }
+      if (!r.ok) {
+        fill($("balance"), failed(r.failure, loadAccount));
+        fill($("cards"), failed(r.failure, loadAccount));
+        fill($("crypto"), failed(r.failure, loadAccount));
+        fill($("plans"), failed(r.failure, loadAccount));
+        return null;
+      }
       account = r.value;
       var a = account, kids = [h("p", { class: "balance num" + (a.balanceMicros < 0 ? " neg" : ""), text: usd(a.balanceMicros) })];
       var line = "Gateway usage is $" + a.usdPerMillionTokens + " per million tokens.";
@@ -84,6 +91,7 @@
       fill($("balance"), kids);
       cards();
       crypto();
+      plans();
       return a;
     });
   }
@@ -100,7 +108,13 @@
         location.assign(r.value.url); return;
       }
       busy = null; if (btn) btn.textContent = old;
-      notify("bad", r.ok ? "Checkout did not return a payment page." : r.failure.message);
+      if (r.ok) {
+        notify("bad", "Checkout did not return a payment page.");
+      } else if (r.failure && r.failure.kind === "unreachable" && account && account.nowpayments && account.nowpayments.enabled) {
+        notify("bad", "Legacy card checkout is offline. Use Instant checkout (NOWPayments) or Pay with crypto on this page.");
+      } else {
+        notify("bad", r.failure.message);
+      }
     });
   }
   function nowpaymentsCheckout(amountUsd, payCurrency, simulate, btn) {
@@ -154,6 +168,7 @@
         h("option", { value: "sui", text: "Sui (SUI)" })
       ]);
       var input = h("input", { class: "input", inputmode: "decimal", value: "25", placeholder: "amount USD (" + (np.minUsd || 5) + "-" + (np.maxUsd || 10000) + ")", "aria-label": "Top-up amount in dollars" });
+      npAmountInput = input;
       var amounts = h("div", { class: "amounts" }, [10, 25, 50, 100].map(function (d) {
         var b = h("button", { class: "btn btn-ghost", type: "button", text: "$" + d });
         b.addEventListener("click", function () { input.value = String(d); });
@@ -351,8 +366,27 @@
 
   /* --------------------------------------------------------------- plans */
   function plans() {
-    var list = [{ id: "pro", name: "Pro", price: "$29", cadence: "/month", credit: "$25 Gateway credit every month" },
-                { id: "team", name: "Team", price: "$99", cadence: "/user/month", credit: "$100 Gateway credit every month" }];
+    var np = account && account.nowpayments && account.nowpayments.enabled;
+    var list = [{ id: "pro", name: "Pro", price: "$29", cadence: "/month", creditUsd: 25, credit: "$25 Gateway credit pack" },
+                { id: "team", name: "Team", price: "$99", cadence: "/user/month", creditUsd: 100, credit: "$100 Gateway credit pack" }];
+    if (np) {
+      fill($("plans"), [
+        h("div", { class: "grid g2" }, list.map(function (p) {
+          var b = h("button", { class: "btn " + (p.id === "pro" ? "btn-primary" : "btn-outline") + " btn-block", type: "button", text: "Pay $" + p.creditUsd + " with NOWPayments" });
+          b.addEventListener("click", function () {
+            if (npAmountInput) npAmountInput.value = String(p.creditUsd);
+            var cardEl = $("card-h");
+            if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            nowpaymentsCheckout(p.creditUsd, "any", false, b);
+          });
+          return h("div", { class: "panel", style: "background:var(--bg-sunken)" }, [h("div", { class: "bd", style: "display:grid;gap:8px" }, [
+            h("div", { style: "display:flex;justify-content:space-between;align-items:baseline" }, [h("b", { text: p.name }), h("span", {}, [h("b", { class: "num", style: "font:700 1.5rem var(--display)", text: p.price }), h("span", { class: "small faint", text: " " + p.cadence })])]),
+            h("p", { class: "small accent", text: p.credit }), b])]);
+        })),
+        h("p", { class: "small faint", style: "margin-top:12px", text: "Recurring card subscriptions are replaced by non-expiring NOWPayments credit packs above." })
+      ]);
+      return;
+    }
     fill($("plans"), [h("div", { class: "grid g2" }, list.map(function (p) {
       var b = h("button", { class: "btn " + (p.id === "pro" ? "btn-primary" : "btn-outline") + " btn-block", type: "button", disabled: !XL.cards, text: "Subscribe to " + p.name });
       b.addEventListener("click", function () { checkout({ kind: "subscription", plan: p.id }, p.id, b); });
@@ -569,13 +603,26 @@
         });
       }, 3000);
     }
-    /* a plan picked on the pricing section: start its checkout now */
-    if (PLANS.indexOf(plan) > -1) {
-      if (!XL.cards) notify("info", "Card subscriptions are disabled; pay as you go using NOWPayments or registered crypto wallets below.");
-      else checkout({ kind: "subscription", plan: plan }, plan, null);
+  }
+
+  function applyInitialPlan() {
+    if (PLANS.indexOf(plan) === -1) return;
+    var packUsd = plan === "team" ? 100 : 25;
+    var packName = plan === "team" ? "Team" : "Pro";
+    if (account && account.nowpayments && account.nowpayments.enabled) {
+      if (npAmountInput) npAmountInput.value = String(packUsd);
+      var cardEl = $("card-h");
+      if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      notify("info", packName + " ($" + packUsd + " credit pack) selected \u2014 choose your currency under Instant checkout and click Pay with NOWPayments.");
+    } else if (!XL.cards) {
+      notify("info", "Card subscriptions are disabled; pay as you go using registered crypto wallets below.");
+    } else {
+      checkout({ kind: "subscription", plan: plan }, plan, null);
     }
   }
 
   fill($("cards"), loading("Reading payment options"));
-  loadAccount(); plans(); harness(); loadKeys(); keyForm(); loadLedger(); returns();
+  fill($("plans"), loading("Reading plan options"));
+  harness(); loadKeys(); keyForm(); loadLedger(); returns();
+  loadAccount().then(function () { applyInitialPlan(); });
 })();
