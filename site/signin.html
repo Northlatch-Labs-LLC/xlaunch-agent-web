@@ -19,27 +19,45 @@
 <body data-auth="signin">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav shell-top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    <div class="nav-cta"><a class="btn btn-quiet btn-sm" href="/signup">create account</a></div>
+    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="/">home</a><a class="btn btn-outline btn-sm" href="/signup">create account</a></div>
   </div>
 </header>
 <main id="main" class="auth">
-  <div class="auth-card">
-    <p class="cmd"><span data-glyph="key"></span>$ xlaunch login</p>
-    <h1>Welcome back</h1>
-    <p class="sub">Sign in to see your balance, manage keys and add credit.</p>
-    <p class="notice warn" id="auth-unconfigured" style="margin-top:24px" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
-    <form class="form" id="auth-form" novalidate>
-      <label class="field"><span>email</span>
-        <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-      <label class="field"><span>password</span>
-        <input class="input" id="password" type="password" required autocomplete="current-password">
-        </label>
-      <p class="notice bad" id="auth-error" role="alert" hidden></p>
-      <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Sign in</button>
-    </form>
-    <p class="swap">New to Xlaunch? <a id="auth-swap" href="/signup">Create an account</a></p>
+  <div class="auth-split">
+    <aside class="auth-visual">
+      <div>
+        <p class="cmd"><span data-glyph="bolt"></span>$ xlaunch harness --controlled-velocity</p>
+        <h2 style="font-size:clamp(1.5rem, 1.2rem + 1.2vw, 2rem);line-height:1.15">Tame the autonomy. <span class="accent">Harness the output.</span></h2>
+        <p class="small muted" style="margin-top:10px">One identity unlocks the local Harness CLI, scoped API keys across 44 providers, and atomic micro-dollar ledger billing.</p>
+      </div>
+      <div class="auth-visual-media">
+        <img src="/img/command-console.webp" alt="Isometric Xlaunch Agentic Harness command console" />
+      </div>
+      <div class="auth-visual-chips">
+        <div><i aria-hidden="true"></i><span>21 sandboxed tools with replayable JSONL checkpoints</span></div>
+        <div><i aria-hidden="true"></i><span>$5 free starter Gateway quota across 111 models</span></div>
+        <div><i aria-hidden="true"></i><span>Instant NOWPayments (300+ coins) &amp; direct SUI / USDC wallets</span></div>
+      </div>
+    </aside>
+    <div class="auth-card">
+      <p class="cmd"><span data-glyph="key"></span>$ xlaunch login</p>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to see your balance, manage keys and add credit.</p>
+      <p class="notice warn" id="auth-unconfigured" style="margin-top:24px" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
+      <form class="form" id="auth-form" novalidate>
+        <label class="field"><span>email</span>
+          <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+        <label class="field"><span>password</span>
+          <input class="input" id="password" type="password" required autocomplete="current-password">
+          </label>
+        <p class="notice bad" id="auth-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Sign in</button>
+      </form>
+      <p class="swap">New to Xlaunch? <a id="auth-swap" href="/signup">Create an account</a></p>
+    </div>
   </div>
 </main>
 <script src="/js/blocks.js" defer></script>
