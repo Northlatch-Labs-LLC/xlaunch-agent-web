@@ -36,6 +36,24 @@ check('XLAUNCH_DOWNLOAD_MACOS_INTEL', macosIntel, '^https://[A-Za-z0-9._~:/%+-]+
 check('XLAUNCH_DOWNLOAD_WINDOWS', windows, '^https://[A-Za-z0-9._~:/%+-]+$');
 check('XLAUNCH_DOWNLOAD_LINUX', linux, '^https://[A-Za-z0-9._~:/%+-]+$');
 
+// Drift guard: a download URL and an install command that name different
+// versions means the site is about to ship one build as a DMG and another as
+// the npm install (this happened: beta.3 DMGs beside a @next install). Refuse
+// the deploy rather than publish the mismatch.
+const tagOf = (url) => /xlaunch-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/.exec(url)?.[1] ?? null;
+const installVersion = /@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:\s|$)/.exec(install)?.[1] ?? null;
+const downloadTags = new Set([tagOf(macos), tagOf(macosIntel), tagOf(windows), tagOf(linux)].filter(Boolean));
+if (downloadTags.size > 1) {
+  throw new Error(`runtime-config: download URLs disagree on version (${[...downloadTags].join(', ')}); refuse to deploy`);
+}
+const [downloadVersion] = downloadTags;
+if (downloadVersion && installVersion && downloadVersion !== installVersion) {
+  throw new Error(`runtime-config: downloads are ${downloadVersion} but the install command pins ${installVersion}; refuse to deploy`);
+}
+if (install && !/@xlaunch\/harness\b/.test(install)) {
+  throw new Error('runtime-config: the install command must install @xlaunch/harness (bundle-only publish decision, 2026-10-17)');
+}
+
 // Values are spliced into a JavaScript string literal, so only characters that
 // cannot end one are admitted — the checks above already ensure it.
 const body = `/* Generated at deploy time from the project's environment variables.
