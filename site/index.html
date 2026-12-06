@@ -604,7 +604,7 @@
         <div class="term code">
           <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>gateway — 200 OK</span></div>
           <div class="term-body">
-<div class="cm"># swap one line, keep your code</div><div><span class="k">from</span> openai <span class="k">import</span> OpenAI</div><div>client = OpenAI(base_url=<span class="s">"https://gateway.xlaunch.work/v1"</span>)</div><div>&nbsp;</div><div class="cm"># anthropic? same deal</div><div>client = anthropic.Anthropic(</div><div>    base_url=<span class="s">"https://gateway.xlaunch.work"</span>)</div><div>&nbsp;</div><div class="ok">openai · anthropic · gemini · local</div><div class="ok">44 providers · 111 models · 12 embeddings</div>
+<div class="cm"># swap one line, keep your code</div><div><span class="k">from</span> openai <span class="k">import</span> OpenAI</div><div>client = OpenAI(base_url=<span class="s">"https://gateway.xlaunch.work/v1"</span>)</div><div>&nbsp;</div><div class="cm"># anthropic? same deal</div><div>client = anthropic.Anthropic(</div><div>    base_url=<span class="s">"https://gateway.xlaunch.work"</span>)</div><div>&nbsp;</div><div class="ok">openai · anthropic · gemini · local · mcp</div><div class="ok">multi-provider failover · 99+ live models · $2/1M tokens</div>
           </div>
         </div>
       </div>
@@ -612,11 +612,11 @@
 
     <div class="section-cta-strip" data-reveal>
       <div>
-        <h3>Inspect the unified Gateway API before you write a line</h3>
-        <p>Explore OpenAI, Anthropic, and Responses schemas, automatic failover rules, and $5 free starter credits.</p>
+        <h3>Acquire your API key on Xlaunch Gateway — pay strictly per token</h3>
+        <p>Start with $5 free credit on email verification, browse all 99+ live models, and fund non-expiring credits via 300+ coins or USDC/SUI.</p>
       </div>
       <div class="actions" style="margin-top:0">
-        <a class="btn btn-primary" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener"><svg><use href="#i-bolt"/></svg><span>Read API Reference</span></a>
+        <a class="btn btn-primary" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg><span>Claim $5 Free on Gateway</span></a>
         <a class="btn btn-ghost" href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">Explore Xlaunch Gateway</a>
       </div>
     </div>
@@ -680,36 +680,36 @@
   <div class="wrap">
     <div class="head center" data-reveal>
       <p class="cmd"><span data-glyph="tag"></span>$ cat pricing.toml</p>
-      <h2>Pick your pack</h2>
-      <p>Start free with $5 credit, scale on demand. Pay instantly with 300+ coins via NOWPayments or direct SUI &amp; USDC wallet transfers—non-expiring balance.</p>
+      <h2>Pure Gateway credits. Zero licenses.</h2>
+      <p>Start free with $5 credit on email verify, then pay strictly per token routed on <a href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">gateway.xlaunch.work</a>. Fund anytime with 300+ coins via NOWPayments or direct SUI &amp; USDC — zero seat fees or subscriptions.</p>
     </div>
     <div class="plans">
       <article class="card plan" data-reveal>
-        <div class="top"><h3>Xlaunch Free</h3></div>
-        <p class="small muted" style="margin-top:8px">The whole engineer, one workspace at a time.</p>
-        <div class="price"><b>$0</b><span>forever</span></div>
-        <p class="quota">$5 Gateway quota included</p>
-        <a class="btn btn-ghost btn-block" href="/signup" data-plan="free">Start free</a>
-        <ul class="ticks"><li>All 21 tools, full local runs</li><li>1 workspace · 1 agent at a time</li><li>Community skills</li><li>Sessions checkpointed and replayable</li></ul>
+        <div class="top"><h3>Starter Credit</h3></div>
+        <p class="small muted" style="margin-top:8px">Test any live model through Gateway or Harness before topping up.</p>
+        <div class="price"><b>$0</b><span>to start</span></div>
+        <p class="quota">$5 free Gateway credit on email verify</p>
+        <a class="btn btn-ghost btn-block" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener" data-plan="free">Claim $5 free credit</a>
+        <ul class="ticks"><li>Full Harness with 21 tools included free</li><li>Unlimited local workspaces &amp; sessions</li><li>All 99+ live Gateway models &amp; 6 protocols</li><li>No card required · non-expiring balance</li></ul>
       </article>
       <article class="card plan pop" data-reveal>
-        <div class="top"><h3>Xlaunch Pro</h3><span class="badge badge-accent">most popular</span></div>
-        <p class="small muted" style="margin-top:8px">For the engineer who wants work finished overnight.</p>
-        <div class="price"><b>$25</b><span>credit pack</span></div>
-        <p class="quota">$25 non-expiring Gateway credit</p>
-        <a class="btn btn-primary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" data-plan="pro">Get Pro pack</a>
-        <ul class="ticks"><li>Unlimited workspaces</li><li>3 agents at once · unattended runs</li><li>Scheduled jobs and webhooks</li><li>Private skills, versioned as folders</li><li>Desktop app and ACP access</li></ul>
+        <div class="top"><h3>Builder Credit Pack</h3><span class="badge badge-accent">most popular</span></div>
+        <p class="small muted" style="margin-top:8px">Pay-as-you-go tokens across OpenAI, Anthropic, Gemini &amp; Qwen.</p>
+        <div class="price"><b>$25</b><span>one-time pack</span></div>
+        <p class="quota">$25 non-expiring Gateway credit (~12.5M tokens)</p>
+        <a class="btn btn-primary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" data-plan="pro">Get $25 credit pack</a>
+        <ul class="ticks"><li>$2 / 1M combined tokens metered flat rate</li><li>Unlimited parallel agents &amp; workspaces</li><li>Scheduled jobs, webhooks &amp; desktop ACP</li><li>Automatic failover &amp; response cache</li><li>Zero recurring fees or expiration</li></ul>
       </article>
       <article class="card plan" data-reveal>
-        <div class="top"><h3>Xlaunch Team</h3></div>
-        <p class="small muted" style="margin-top:8px">Your process, encoded once, enforced everywhere.</p>
-        <div class="price"><b>$100</b><span>credit pack</span></div>
-        <p class="quota">$100 non-expiring Gateway credit</p>
-        <a class="btn btn-ghost btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" data-plan="team">Get Team pack</a>
-        <ul class="ticks"><li>Shared skill registry across the team</li><li>10 agents at once per seat</li><li>Scoped keys &amp; atomic audit ledger</li><li>Self-host with Xlaunch Deploy</li><li>Priority model routes</li></ul>
+        <div class="top"><h3>Scale Credit Pack</h3></div>
+        <p class="small muted" style="margin-top:8px">Shared Gateway balance for high-volume fleets &amp; engineering teams.</p>
+        <div class="price"><b>$100</b><span>one-time pack</span></div>
+        <p class="quota">$100 non-expiring Gateway credit (~50M tokens)</p>
+        <a class="btn btn-ghost btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" data-plan="team">Get $100 credit pack</a>
+        <ul class="ticks"><li>Unlimited team API keys — zero per-seat fees</li><li>Per-key dollar budgets &amp; atomic audit ledger</li><li>Multi-provider failover cooldowns</li><li>Prompt compression cuts token spend</li><li>Instant crypto &amp; on-chain USDC/SUI top-ups</li></ul>
       </article>
     </div>
-    <p class="pay-row">NOWPayments Instant Checkout (300+ assets) &nbsp;·&nbsp; SUI and USDC (Base &amp; Ethereum) accepted</p>
+    <p class="pay-row">Powered by <a href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">gateway.xlaunch.work</a> &nbsp;·&nbsp; NOWPayments (300+ coins) &nbsp;·&nbsp; Direct SUI &amp; USDC (Base &amp; Ethereum)</p>
   </div>
 </section>
 
@@ -728,7 +728,7 @@
       <details><summary>Which models can it use?</summary><p>Any. The default route points at the Xlaunch Gateway, which is OpenAI-compatible and Anthropic-compatible across 44 providers and 111 models. You can also declare your own OpenAI-compatible endpoint in Settings and use that instead.</p></details>
       <details><summary>Where does it run?</summary><p>macOS, Windows and Linux. A signed desktop app, one Node package, a web UI on 127.0.0.1:3080, and an ACP server over JSON-RPC stdio for machine-to-machine use.</p></details>
       <details><summary>Can I see what it did?</summary><p>Every session persists as JSONL with checkpoints and projections, and there is a query tool over them. Ask what happened last Tuesday and you get the turn back, not a summary.</p></details>
-      <details><summary>What does it cost?</summary><p>Free to start. Paid plans add more agents, more runs and larger API quota; tokens routed through the Gateway are metered per million tokens, to the micro-dollar, on an append-only ledger. Your account shows the current rate.</p></details>
+      <details><summary>What does it cost?</summary><p>Free to start with $5 in Gateway credit upon email verification. There are no software licenses, no per-seat charges, and no monthly subscriptions — simply top up non-expiring credits on <a href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">gateway.xlaunch.work</a> and pay strictly for tokens routed, metered to the micro-dollar on an append-only ledger.</p></details>
     </div>
   </div>
 </section>
@@ -770,9 +770,9 @@
         <h2>Tame the autonomy. Put AI to work today.</h2>
         <p class="muted" style="margin-top:16px">Start free with $5 Gateway credit, wire your first workspace, and ship verifiable agentic engineering in minutes.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="/signup" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Start free</span></a>
+          <a class="btn btn-primary" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Claim $5 free on Gateway</span></a>
           <a class="btn btn-primary" href="/account" data-when-signed-in hidden><svg><use href="#i-arrow"/></svg><span>Open your account</span></a>
-          <a class="btn btn-ghost" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Read Gateway API Docs</a>
+          <a class="btn btn-ghost" href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">Explore Xlaunch Gateway</a>
         </div>
       </div>
     </div>

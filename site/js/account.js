@@ -113,6 +113,9 @@
       var line = "Gateway usage is $" + a.usdPerMillionTokens + " per million tokens.";
       if (a.balanceMicros > 0 && a.usdPerMillionTokens > 0) line += " That is about " + Math.floor(a.balanceMicros / a.usdPerMillionTokens).toLocaleString("en-US") + " tokens.";
       kids.push(h("p", { class: "small muted", style: "margin-top:12px", text: line }));
+      kids.push(h("p", { class: "small", style: "margin-top:10px" }, [
+        h("a", { class: "accent", href: "https://gateway.xlaunch.work/portal", target: "_blank", rel: "noopener", text: "Open Gateway Portal \u2192" })
+      ]));
       if (!a.billingEnabled) kids.push(h("p", { class: "notice warn", style: "margin-top:12px", text: "Metering is switched off on this Gateway right now, so requests are not drawing down your balance." }));
       fill($("balance"), kids);
       cards();
@@ -393,8 +396,8 @@
   /* --------------------------------------------------------------- plans */
   function plans() {
     var np = account && account.nowpayments && account.nowpayments.enabled;
-    var list = [{ id: "pro", name: "Pro", price: "$29", cadence: "/month", creditUsd: 25, credit: "$25 Gateway credit pack" },
-                { id: "team", name: "Team", price: "$99", cadence: "/user/month", creditUsd: 100, credit: "$100 Gateway credit pack" }];
+    var list = [{ id: "pro", name: "Builder Credit Pack", price: "$25", cadence: "one-time · never expires", creditUsd: 25, credit: "$25.00 Gateway balance · ~12.5M tokens" },
+                { id: "team", name: "Scale Credit Pack", price: "$100", cadence: "one-time · never expires", creditUsd: 100, credit: "$100.00 Gateway balance · ~50M tokens" }];
     if (np) {
       fill($("plans"), [
         h("div", { class: "grid g2" }, list.map(function (p) {
@@ -409,17 +412,17 @@
             h("div", { style: "display:flex;justify-content:space-between;align-items:baseline" }, [h("b", { text: p.name }), h("span", {}, [h("b", { class: "num", style: "font:700 1.5rem var(--display)", text: p.price }), h("span", { class: "small faint", text: " " + p.cadence })])]),
             h("p", { class: "small accent", text: p.credit }), b])]);
         })),
-        h("p", { class: "small faint", style: "margin-top:12px", text: "Recurring card subscriptions are replaced by non-expiring NOWPayments credit packs above." })
+        h("p", { class: "small faint", style: "margin-top:12px", text: "All credit packs add non-expiring balance to your gateway.xlaunch.work account — zero seat fees or monthly subscriptions." })
       ]);
       return;
     }
     fill($("plans"), [h("div", { class: "grid g2" }, list.map(function (p) {
-      var b = h("button", { class: "btn " + (p.id === "pro" ? "btn-primary" : "btn-outline") + " btn-block", type: "button", disabled: !XL.cards, text: "Subscribe to " + p.name });
+      var b = h("button", { class: "btn " + (p.id === "pro" ? "btn-primary" : "btn-outline") + " btn-block", type: "button", disabled: !XL.cards, text: "Buy " + p.name });
       b.addEventListener("click", function () { checkout({ kind: "subscription", plan: p.id }, p.id, b); });
       return h("div", { class: "panel", style: "background:var(--bg-sunken)" }, [h("div", { class: "bd", style: "display:grid;gap:8px" }, [
         h("div", { style: "display:flex;justify-content:space-between;align-items:baseline" }, [h("b", { text: p.name }), h("span", {}, [h("b", { class: "num", style: "font:700 1.5rem var(--display)", text: p.price }), h("span", { class: "small faint", text: " " + p.cadence })])]),
         h("p", { class: "small accent", text: p.credit }), b])]);
-    })), XL.cards ? null : h("p", { class: "notice warn", style: "margin-top:12px", text: "Card checkout is not connected on this build yet." })]);
+    })), XL.cards ? null : h("p", { class: "notice warn", style: "margin-top:12px", text: "Use NOWPayments checkout or direct crypto wallets above, or visit gateway.xlaunch.work/portal." })]);
   }
 
   /* ------------------------------------------------------------- harness */
