@@ -47,6 +47,7 @@
       <h1>Create your account</h1>
       <p class="sub">One account for the harness, your API keys and your Gateway credit.</p>
       <p class="notice warn" id="auth-unconfigured" style="margin-top:24px" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
+      <p class="notice good" id="auth-success" role="status" style="margin-top:20px" hidden></p>
       <form class="form" id="auth-form" novalidate>
         <label class="field"><span>email</span>
           <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
@@ -56,6 +57,7 @@
         <p class="notice bad" id="auth-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Create account</button>
       </form>
+      
       <p class="swap">Already have an account? <a id="auth-swap" href="/signin">Sign in</a></p>
     </div>
   </div>
