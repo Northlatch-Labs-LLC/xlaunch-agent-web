@@ -68,6 +68,7 @@ def auth(mode):
       <h1>{'Create your account' if c else 'Welcome back'}</h1>
       <p class="sub">{'One account for the harness, your API keys and your Gateway credit.' if c else 'Sign in to see your balance, manage keys and add credit.'}</p>
       <p class="notice warn" id="auth-unconfigured" style="margin-top:24px" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
+      <p class="notice good" id="auth-success" role="status" style="margin-top:20px" hidden></p>
       <form class="form" id="auth-form" novalidate>
         <label class="field"><span>email</span>
           <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
@@ -77,6 +78,17 @@ def auth(mode):
         <p class="notice bad" id="auth-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>{'Create account' if c else 'Sign in'}</button>
       </form>
+      {'' if c else '''<div style="margin-top:16px">
+        <button class="btn btn-quiet btn-sm" id="forgot-toggle" type="button" style="padding-inline:0">Forgot password?</button>
+        <div id="forgot-box" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sunken)" hidden>
+          <p class="small muted" style="margin-bottom:10px">Enter your email and we will mail a 60-minute reset link.</p>
+          <div class="row-form" style="margin-top:0">
+            <input class="input" id="forgot-email" type="email" placeholder="you@company.com" aria-label="Email for password reset">
+            <button class="btn btn-outline btn-sm" id="forgot-submit" type="button">Send reset link</button>
+          </div>
+          <p class="notice" id="forgot-msg" role="status" style="margin-top:10px" hidden></p>
+        </div>
+      </div>'''}
       <p class="swap">{'Already have an account? ' if c else 'New to Xlaunch? '}<a id="auth-swap" href="{'/signin' if c else '/signup'}">{'Sign in' if c else 'Create an account'}</a></p>
     </div>
   </div>
@@ -87,7 +99,7 @@ def auth(mode):
 
 
 def account():
-    right = '<div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener">playground</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>'
+    right = '<div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>'
 
     def panel(pid, glyph, cmd, title, inner, aside="", panel_id="", body_id="", tone=""):
         pid_attr = f' id="{panel_id}"' if panel_id else ""
@@ -107,7 +119,7 @@ def account():
           <p class="cmd"><span data-glyph="user"></span>$ xlaunch account --status=live</p>
           <h1>Your account</h1>
         </div>
-        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models &rarr;</a>
+        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
       </div>
       <nav class="acct-jump" aria-label="Account sections">
         <a href="#bal-h">Balance</a>
@@ -119,6 +131,7 @@ def account():
         <a href="#lg-h">Activity ledger</a>
       </nav>
     </div>
+    <div id="verify-banner" style="margin-bottom:16px"></div>
     <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
     <div class="acct-grid">
       <div class="acct-grid two">
@@ -145,7 +158,7 @@ account()
 <div class="markfield" data-mark="hero" data-mark-seq="work,agent" style="aspect-ratio:5/2;border:0;background:transparent;margin-bottom:24px" role="img" aria-label="Blocks building a word."></div>
 <p class="cmd"><span data-glyph="ask"></span>$ xlaunch open "this page"</p><h1>exit code 404</h1>
 <p class="sub">Nothing lives at this address. The Harness, the Gateway and your account are one click away.</p>
-<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="/">home</a><a class="btn btn-ghost" href="/account">account</a><a class="btn btn-quiet" href="https://gateway.xlaunch.work/playground">playground</a></div></div></main>
+<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="/">home</a><a class="btn btn-ghost" href="/account">account</a><a class="btn btn-quiet" href="https://gateway.xlaunch.work/v1/docs">api docs</a></div></div></main>
 <script src="/js/blocks.js" defer></script><script src="/js/site.js" defer></script></body></html>
 """)
 print("Controlled Velocity pages written cleanly to", OUT)

@@ -47,6 +47,7 @@
       <h1>Welcome back</h1>
       <p class="sub">Sign in to see your balance, manage keys and add credit.</p>
       <p class="notice warn" id="auth-unconfigured" style="margin-top:24px" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
+      <p class="notice good" id="auth-success" role="status" style="margin-top:20px" hidden></p>
       <form class="form" id="auth-form" novalidate>
         <label class="field"><span>email</span>
           <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
@@ -56,6 +57,17 @@
         <p class="notice bad" id="auth-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Sign in</button>
       </form>
+      <div style="margin-top:16px">
+        <button class="btn btn-quiet btn-sm" id="forgot-toggle" type="button" style="padding-inline:0">Forgot password?</button>
+        <div id="forgot-box" style="margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-sunken)" hidden>
+          <p class="small muted" style="margin-bottom:10px">Enter your email and we will mail a 60-minute reset link.</p>
+          <div class="row-form" style="margin-top:0">
+            <input class="input" id="forgot-email" type="email" placeholder="you@company.com" aria-label="Email for password reset">
+            <button class="btn btn-outline btn-sm" id="forgot-submit" type="button">Send reset link</button>
+          </div>
+          <p class="notice" id="forgot-msg" role="status" style="margin-top:10px" hidden></p>
+        </div>
+      </div>
       <p class="swap">New to Xlaunch? <a id="auth-swap" href="/signup">Create an account</a></p>
     </div>
   </div>

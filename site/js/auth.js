@@ -15,8 +15,8 @@
 
   var form = document.getElementById("auth-form"), email = document.getElementById("email"),
       pass = document.getElementById("password"), rule = document.getElementById("password-rule"),
-      err = document.getElementById("auth-error"), btn = document.getElementById("auth-submit"),
-      swap = document.getElementById("auth-swap");
+      err = document.getElementById("auth-error"), okBox = document.getElementById("auth-success"),
+      btn = document.getElementById("auth-submit"), swap = document.getElementById("auth-swap");
 
   if (next && swap) swap.href = swap.getAttribute("href") + "?next=" + encodeURIComponent(next);
   if (!XL.accounts) document.getElementById("auth-unconfigured").hidden = false;
@@ -32,11 +32,30 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (btn.disabled) return;
-    btn.disabled = true; btn.textContent = "One moment\u2026"; err.hidden = true;
+    btn.disabled = true; btn.textContent = "One moment\u2026";
+    err.hidden = true;
+    if (okBox) okBox.hidden = true;
+
     (creating ? api.signUp : api.signIn)(email.value.trim(), pass.value).then(function (r) {
       if (r.ok && r.value && typeof r.value.token === "string") {
         XL.session.set({ token: r.value.token, email: typeof r.value.email === "string" ? r.value.email : email.value.trim() });
         location.replace(dest);
+        return;
+      }
+      if (r.ok && creating && r.value && r.value.verificationRequired) {
+        var addr = typeof r.value.email === "string" ? r.value.email : email.value.trim();
+        var signinHref = "/signin" + (next ? "?next=" + encodeURIComponent(next) : "");
+        if (okBox) {
+          okBox.innerHTML = "";
+          okBox.appendChild(document.createTextNode("Account created for " + addr + ". Check your inbox and click the verification link to unlock your $5 starter credit and API keys, then "));
+          var link = document.createElement("a");
+          link.href = signinHref;
+          link.textContent = "sign in";
+          okBox.appendChild(link);
+          okBox.appendChild(document.createTextNode("."));
+          okBox.hidden = false;
+        }
+        form.hidden = true;
         return;
       }
       err.textContent = r.ok ? "The server answered without a session." : r.failure.message;
@@ -45,4 +64,33 @@
       sync();
     });
   });
+
+  /* Inline forgot-password flow on /signin */
+  var fToggle = document.getElementById("forgot-toggle"),
+      fBox = document.getElementById("forgot-box"),
+      fEmail = document.getElementById("forgot-email"),
+      fSubmit = document.getElementById("forgot-submit"),
+      fMsg = document.getElementById("forgot-msg");
+  if (fToggle && fBox && fEmail && fSubmit && fMsg) {
+    fToggle.addEventListener("click", function () {
+      var open = !fBox.hidden;
+      fBox.hidden = open;
+      if (!open && email.value.trim() && !fEmail.value.trim()) fEmail.value = email.value.trim();
+      if (!open) fEmail.focus();
+    });
+    fSubmit.addEventListener("click", function () {
+      var target = fEmail.value.trim();
+      if (!target || fSubmit.disabled) return;
+      fSubmit.disabled = true; fSubmit.textContent = "Sending\u2026";
+      fMsg.hidden = true;
+      api.requestPasswordReset(target).then(function (r) {
+        fSubmit.disabled = false; fSubmit.textContent = "Send reset link";
+        fMsg.className = "notice " + (r.ok ? "good" : "bad");
+        fMsg.textContent = r.ok
+          ? (r.value && r.value.message ? r.value.message : "If that address has an account, a reset link has been mailed to it.")
+          : r.failure.message;
+        fMsg.hidden = false;
+      });
+    });
+  }
 })();

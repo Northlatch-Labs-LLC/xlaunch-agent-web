@@ -62,6 +62,8 @@
     signUp: function (email, password) { return request(G, "/customer-api/signup", { method: "POST", body: { email: email, password: password } }); },
     signIn: function (email, password) { return request(G, "/customer-api/login", { method: "POST", body: { email: email, password: password } }); },
     signOut: function (t) { return request(G, "/customer-api/logout", { method: "POST", token: t }); },
+    resendVerification: function (t) { return request(G, "/customer-api/email-verification/resend", { method: "POST", token: t }); },
+    requestPasswordReset: function (email) { return request(G, "/customer-api/password-reset", { method: "POST", body: { email: email } }); },
     account: function (t) { return request(G, "/customer-api/me", { token: t }); },
     ledger: function (t) { return request(G, "/customer-api/ledger", { token: t }); },
     keys: function (t) { return request(G, "/customer-api/keys", { token: t }); },

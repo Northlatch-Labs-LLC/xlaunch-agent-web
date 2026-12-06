@@ -22,7 +22,7 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/playground" target="_blank" rel="noopener">playground</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
+    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
   </div>
 </header>
 <main id="main" class="acct">
@@ -34,7 +34,7 @@
           <p class="cmd"><span data-glyph="user"></span>$ xlaunch account --status=live</p>
           <h1>Your account</h1>
         </div>
-        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/models" target="_blank" rel="noopener">Browse 111 models &rarr;</a>
+        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
       </div>
       <nav class="acct-jump" aria-label="Account sections">
         <a href="#bal-h">Balance</a>
@@ -46,6 +46,7 @@
         <a href="#lg-h">Activity ledger</a>
       </nav>
     </div>
+    <div id="verify-banner" style="margin-bottom:16px"></div>
     <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
     <div class="acct-grid">
       <div class="acct-grid two">

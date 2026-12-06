@@ -72,6 +72,31 @@
   /* ------------------------------------------------------------ balance */
   var account = null;
   var npAmountInput = null;
+  function paintVerifyBanner(a) {
+    var box = $("verify-banner");
+    if (!box) return;
+    if (!a || a.emailVerified !== false) { fill(box, null); return; }
+    var statusSpan = h("span", { class: "small", style: "margin-left:8px" });
+    var resendBtn = h("button", { class: "btn btn-outline btn-sm", type: "button", text: "Resend verification email" });
+    resendBtn.addEventListener("click", function () {
+      if (resendBtn.disabled) return;
+      resendBtn.disabled = true; resendBtn.textContent = "Sending\u2026";
+      api.resendVerification(T).then(guard).then(function (res) {
+        resendBtn.disabled = false; resendBtn.textContent = "Resend verification email";
+        if (!res.ok) { statusSpan.textContent = res.failure.message; return; }
+        if (res.value && res.value.verified) { loadAccount(); return; }
+        statusSpan.textContent = res.value && res.value.sent
+          ? "Verification link mailed — check your inbox."
+          : "Could not send right now (" + ((res.value && res.value.reason) || "mail unavailable") + ").";
+      });
+    });
+    fill(box, h("div", { class: "notice warn", style: "justify-content:space-between;align-items:center;flex-wrap:wrap" }, [
+      h("span", {}, [
+        "Verify your email (", h("b", { text: a.email }), ") to unlock your starter credit, API keys, wallets, and instant checkout."
+      ]),
+      h("span", { style: "display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px" }, [resendBtn, statusSpan])
+    ]));
+  }
   function loadAccount() {
     fill($("balance"), loading("Reading your balance"));
     return api.account(T).then(guard).then(function (r) {
@@ -83,6 +108,7 @@
         return null;
       }
       account = r.value;
+      paintVerifyBanner(account);
       var a = account, kids = [h("p", { class: "balance num" + (a.balanceMicros < 0 ? " neg" : ""), text: usd(a.balanceMicros) })];
       var line = "Gateway usage is $" + a.usdPerMillionTokens + " per million tokens.";
       if (a.balanceMicros > 0 && a.usdPerMillionTokens > 0) line += " That is about " + Math.floor(a.balanceMicros / a.usdPerMillionTokens).toLocaleString("en-US") + " tokens.";
