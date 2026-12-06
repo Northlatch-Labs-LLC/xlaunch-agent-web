@@ -637,14 +637,14 @@
   function applyInitialPlan() {
     if (PLANS.indexOf(plan) === -1) return;
     var packUsd = plan === "team" ? 100 : 25;
-    var packName = plan === "team" ? "Team" : "Pro";
+    var packName = plan === "team" ? "Scale Credit Pack" : "Builder Credit Pack";
     if (account && account.nowpayments && account.nowpayments.enabled) {
       if (npAmountInput) npAmountInput.value = String(packUsd);
       var cardEl = $("card-h");
       if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      notify("info", packName + " ($" + packUsd + " credit pack) selected \u2014 choose your currency under Instant checkout and click Pay with NOWPayments.");
+      notify("info", packName + " ($" + packUsd + ") selected \u2014 choose your currency under Instant checkout and click Pay with NOWPayments.");
     } else if (!XL.cards) {
-      notify("info", "Card subscriptions are disabled; pay as you go using registered crypto wallets below.");
+      notify("info", "Top up instantly with NOWPayments (300+ coins) or direct crypto wallets below.");
     } else {
       checkout({ kind: "subscription", plan: plan }, plan, null);
     }
