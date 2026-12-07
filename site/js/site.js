@@ -39,6 +39,44 @@
     window.addEventListener("hashchange", function () { setTimeout(sweepVisible, 80); });
   }
 
+  /* ----------------------------------------------------- heading reveal */
+  /* Each heading line sits in a clipped mask and rises when the heading enters. */
+  function headingReveal() {
+    var hs = $$(".h-lines");
+    if (reduce.matches || !("IntersectionObserver" in window)) { hs.forEach(function (h) { h.classList.add("is-in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.2 });
+    hs.forEach(function (h) { io.observe(h); });
+  }
+
+  /* -------------------------------------------------------- section index */
+  /* Right-edge numbered dots built from the section eyebrows; the active one is lit. */
+  function sectionIndex() {
+    var heads = $$("p.eyebrow .n").map(function (n) { return n.closest("section"); }).filter(Boolean);
+    if (!heads.length) return;
+    var toc = document.createElement("nav");
+    toc.className = "toc"; toc.setAttribute("aria-label", "On this page");
+    var links = heads.map(function (sec) {
+      var id = sec.id, n = sec.querySelector("p.eyebrow .n"), t = sec.querySelector("p.eyebrow .t");
+      var a = document.createElement("a"); a.href = "#" + id;
+      a.innerHTML = '<span class="lbl">' + (t ? t.textContent : id) + '</span><span class="dot"></span>';
+      a.setAttribute("aria-label", (n ? n.textContent + " " : "") + (t ? t.textContent : id));
+      toc.appendChild(a); return a;
+    });
+    document.body.appendChild(toc);
+    var cur = -1;
+    function update() {
+      var y = window.scrollY + window.innerHeight * 0.35, idx = 0;
+      heads.forEach(function (sec, i) { if (sec.offsetTop <= y) idx = i; });
+      if (idx === cur) return; cur = idx;
+      links.forEach(function (a, i) { a.classList.toggle("on", i === idx); });
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+
   /* -------------------------------------------------------------- copy */
   function copyButtons(root) {
     $$("[data-copy]", root).forEach(function (b) {
@@ -360,7 +398,7 @@
   }
 
   function boot() {
-    reveal(); copyButtons(); nav(); installs(); plans();
+    reveal(); headingReveal(); sectionIndex(); copyButtons(); nav(); installs(); plans();
     productWindow(); typed(); year();
     scrollEffects(); spotlights(); scrollSpy(); archTabs();
   }
