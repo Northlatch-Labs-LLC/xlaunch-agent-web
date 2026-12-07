@@ -6,20 +6,23 @@
 <title>Subprocessors Register — Xlaunch by Northlatch Labs LLC</title>
 <meta name="description" content="Current infrastructure, payment, email, and upstream model provider subprocessors used by Xlaunch.">
 <link rel="canonical" href="https://xlaunch.work/legal/subprocessors">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0a0f0c">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <a class="brand" href="/" aria-label="Xlaunch home"><img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch"><img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
         <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
@@ -30,8 +33,12 @@
       </ul>
     </nav>
     <div class="nav-cta">
+      <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to Day theme" title="Switch Day / Night theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
-      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary cta-shimmer btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -45,7 +52,7 @@
 </header>
 
 <main id="main">
-  <section class="page-hero page-hero--center bg-grid-surface">
+  <section class="page-hero page-hero--center">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Subprocessors</span></nav>
       <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Updated December 7, 2026</span>
@@ -143,7 +150,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch"><img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
       <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
       <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
       <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>

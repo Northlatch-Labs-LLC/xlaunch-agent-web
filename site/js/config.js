@@ -8,6 +8,23 @@
   /* loaded in <head>, before first paint: marks the page as scripted so the
      scroll reveals can start hidden without a flash */
   document.documentElement.classList.add("js");
+  var THEME_KEY = "xlaunch.theme";
+  function readTheme() {
+    try {
+      var t = localStorage.getItem(THEME_KEY);
+      if (t === "light" || t === "dark") return t;
+    } catch (e) { /* storage disabled */ }
+    return "dark";
+  }
+  function applyTheme(next) {
+    var val = next === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", val);
+    document.documentElement.style.colorScheme = val;
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", val === "light" ? "#f4f7f5" : "#0a0f0c");
+    return val;
+  }
+  var currentTheme = applyTheme(readTheme());
   var raw = window.__XLAUNCH_CONFIG__ || {};
 
   function text(v) { return typeof v === "string" ? v.trim() : ""; }
@@ -78,6 +95,22 @@
     set: function (s) {
       memory = s;
       try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) { /* this tab only */ }
+    }
+  };
+
+  cfg.theme = {
+    get: function () { return currentTheme; },
+    set: function (next) {
+      currentTheme = applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) { /* ignore */ }
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+        var isLight = currentTheme === "light";
+        btn.setAttribute("aria-pressed", String(isLight));
+        btn.setAttribute("aria-label", isLight ? "Switch to Night theme" : "Switch to Day theme");
+        btn.setAttribute("title", isLight ? "Switch to Night theme" : "Switch to Day theme");
+      });
+      try { window.dispatchEvent(new Event("resize")); } catch (e) { /* repaint blocks.js canvases */ }
+      return currentTheme;
     }
   };
 

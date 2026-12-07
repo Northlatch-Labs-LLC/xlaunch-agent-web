@@ -1,60 +1,120 @@
-/* Interactive Control-Plane Hero Console & Section 4 Simulation Workbench.
+/* Interactive Control-Plane Routing Cockpit, Failover Simulator,
+   JSONL Supervision Stepper & CSV Ledger View.
    Strictly uses CSP-safe DOM handlers (no inline scripts/handlers) and
-   clearly distinguishes live Gateway telemetry from documented test scenarios. */
+   clearly distinguishes live Gateway health from documented test simulations. */
 (function () {
   "use strict";
 
   var XL = window.XL || {};
 
-  /* ------------------------------------------------ Hero Live Controls Demo */
-  function initHeroConsole() {
-    var approveBtn = document.querySelector("[data-hero-approve]");
-    var denyBtn = document.querySelector("[data-hero-deny]");
-    var badge = document.getElementById("hero-approval-badge");
-    var outcomeMeta = document.getElementById("hero-approval-meta");
-    var traceMeta = document.getElementById("hero-trace-meta");
-    var capFill = document.getElementById("hero-cap-fill");
-    var capLabel = document.getElementById("hero-cap-label");
-    var upstreamsPill = document.querySelector("[data-hero-upstreams]");
+  /* --------------------------------------- Strategy & Bezier SVG Cockpit */
+  function initRoutingCockpit() {
+    var stratBtns = Array.prototype.slice.call(document.querySelectorAll("[data-route-strategy]"));
+    var modelLabel = document.getElementById("route-model-label");
+    var latencyLabel = document.getElementById("route-latency-label");
+    var modePill = document.getElementById("route-mode-pill");
+    var beamPrimary = document.getElementById("beam-primary");
+    var beamBackup = document.getElementById("beam-backup");
+    var upstreamsPill = document.querySelector("[data-cockpit-upstreams]");
 
     if (upstreamsPill && XL.gatewayUrl) {
       fetch(XL.gatewayUrl + "/readyz")
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (d && typeof d.ready_upstreams === "number") {
-            upstreamsPill.textContent = d.ready_upstreams + " upstreams ready";
+            upstreamsPill.textContent = d.ready_upstreams + " upstreams live";
           }
         })
-        .catch(function () { /* keep default badge */ });
+        .catch(function () { /* keep static fallback */ });
     }
 
-    if (!approveBtn || !denyBtn || !badge || !outcomeMeta || !traceMeta) return;
+    var STRATEGIES = {
+      balanced: { primary: "claude-sonnet-4-5", backup: "gpt-4.1", note: "Balanced policy · 5M cap" },
+      cost: { primary: "qwen3-coder:480b", backup: "llama-3.1-8b-instant", note: "Cost-optimized · $2/1M flat" },
+      fastest: { primary: "gemini-2.5-flash", backup: "llama-3.3-70b-versatile", note: "Low-TTFB pool" },
+      frontier: { primary: "claude-opus-4-1", backup: "o3", note: "Allowlist: frontier only" }
+    };
+    var activeStrat = "balanced";
+    var inFailover = false;
 
-    function setState(mode) {
-      approveBtn.classList.toggle("is-active", mode === "approved");
-      denyBtn.classList.toggle("is-active", mode === "denied");
-      approveBtn.setAttribute("aria-pressed", mode === "approved" ? "true" : "false");
-      denyBtn.setAttribute("aria-pressed", mode === "denied" ? "true" : "false");
-
-      if (mode === "approved") {
-        badge.className = "status status-live";
-        badge.textContent = "allowed-once";
-        outcomeMeta.textContent = "approval/decided: allowed-once · vitest 15/15 passed";
-        traceMeta.textContent = "200 OK · 184ms · X-Routed-Via: claude-sonnet-4-5 · -$0.0036 · checkpoint #413";
-        if (capFill) capFill.style.width = "65%";
-        if (capLabel) capLabel.textContent = "3,251,800 / 5,000,000 tokens";
-      } else {
-        badge.className = "status status-deprecated";
-        badge.textContent = "denied (fail-closed)";
-        outcomeMeta.textContent = "approval/decided: denied · bash aborted · 0 files modified";
-        traceMeta.textContent = "exec blocked locally · 0 upstream tokens dispatched · $0.0000 spent";
-        if (capFill) capFill.style.width = "64%";
-        if (capLabel) capLabel.textContent = "3,250,000 / 5,000,000 tokens";
-      }
+    function syncCockpit() {
+      var spec = STRATEGIES[activeStrat] || STRATEGIES.balanced;
+      if (modelLabel) modelLabel.textContent = inFailover ? spec.backup + " (backup key_b)" : spec.primary + " (key_a)";
+      if (modePill) modePill.textContent = spec.note;
+      if (latencyLabel) latencyLabel.textContent = inFailover ? "HTTP 200 OK · X-Fallback-Attempts: 1" : "HTTP 200 OK · Pre-stream guarded";
+      if (beamPrimary) beamPrimary.setAttribute("stroke", inFailover ? "#e0716a" : "#45c580");
+      if (beamBackup) beamBackup.setAttribute("stroke", inFailover ? "#45c580" : "#33443c");
     }
 
-    approveBtn.addEventListener("click", function () { setState("approved"); });
-    denyBtn.addEventListener("click", function () { setState("denied"); });
+    stratBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeStrat = btn.getAttribute("data-route-strategy") || "balanced";
+        stratBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        syncCockpit();
+      });
+    });
+
+    window.__XLSyncRouteFailover = function (failed) {
+      inFailover = Boolean(failed);
+      syncCockpit();
+    };
+    syncCockpit();
+  }
+
+  /* ------------------------------------ Tab 2: Pre-Stream 429 Failover Demo */
+  function initFailoverSimulator() {
+    var runBtn = document.getElementById("sim-run-429");
+    var midBtn = document.getElementById("sim-run-midstream");
+    var resetBtn = document.getElementById("sim-reset");
+    var nodeRouter = document.getElementById("sim-node-router");
+    var nodeKeyA = document.getElementById("sim-node-keya");
+    var nodeKeyB = document.getElementById("sim-node-keyb");
+    var keyABadge = document.getElementById("sim-keya-badge");
+    var keyBBadge = document.getElementById("sim-keyb-badge");
+    var logOut = document.getElementById("sim-failover-log");
+    if (!runBtn || !nodeKeyA || !nodeKeyB || !logOut) return;
+
+    function reset() {
+      if (nodeRouter) nodeRouter.className = "sim-node";
+      nodeKeyA.className = "sim-node";
+      nodeKeyB.className = "sim-node";
+      if (keyABadge) { keyABadge.className = "status status-live"; keyABadge.textContent = "Primary healthy"; }
+      if (keyBBadge) { keyBBadge.className = "status status-beta"; keyBBadge.textContent = "Standby"; }
+      if (window.__XLSyncRouteFailover) window.__XLSyncRouteFailover(false);
+      logOut.textContent = "idle · Click \"Simulate upstream 429\" to replay failover.demo.test.ts trace";
+    }
+
+    runBtn.addEventListener("click", function () {
+      reset();
+      if (nodeRouter) nodeRouter.className = "sim-node is-ok";
+      nodeKeyA.className = "sim-node is-err";
+      if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "429 · Cooldown"; }
+      if (window.__XLSyncRouteFailover) window.__XLSyncRouteFailover(true);
+      logOut.textContent = "attempt=0 provider_key=key_a status=429 (pre-stream) action=bench_and_failover...";
+
+      setTimeout(function () {
+        nodeKeyB.className = "sim-node is-ok";
+        if (keyBBadge) { keyBBadge.className = "status status-live"; keyBBadge.textContent = "HTTP 200 OK"; }
+        logOut.textContent = "attempt=1 provider_key=key_b status=200 action=commit_response | X-Fallback-Attempts: 1 | 0 dropped turns";
+      }, 320);
+    });
+
+    if (midBtn) {
+      midBtn.addEventListener("click", function () {
+        reset();
+        if (nodeRouter) nodeRouter.className = "sim-node is-warn";
+        nodeKeyA.className = "sim-node is-err";
+        if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "Mid-stream drop"; }
+        if (keyBBadge) { keyBBadge.className = "status status-planned"; keyBBadge.textContent = "Not replayed"; }
+        logOut.textContent = "stream=committed headers_flushed=true -> explicit error emitted; never silently replayed to prevent duplicate side effects.";
+      });
+    }
+
+    if (resetBtn) resetBtn.addEventListener("click", reset);
   }
 
   /* --------------------------------------- Tab 1: Interactive JSONL Stepper */
@@ -80,70 +140,14 @@
         b.setAttribute("aria-pressed", i === idx ? "true" : "false");
       });
       lines.forEach(function (ln, i) {
-        ln.classList.toggle("is-highlighted", i === idx || (idx === 0 && i === 0) || (idx === 1 && (i === 1 || i === 2)) || (idx === 2 && i === 3) || (idx === 3 && i === 4));
+        ln.classList.toggle("is-highlighted", (idx === 0 && i === 0) || (idx === 1 && (i === 1 || i === 2)) || (idx === 2 && i === 3) || (idx === 3 && i === 4));
       });
       caption.textContent = CAPTIONS[idx] || CAPTIONS[0];
     }
 
-    stepBtns.forEach(function (b, i) {
-      b.addEventListener("click", function () { applyStep(i); });
-    });
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        applyStep((current + 1) % CAPTIONS.length);
-      });
-    }
+    stepBtns.forEach(function (b, i) { b.addEventListener("click", function () { applyStep(i); }); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { applyStep((current + 1) % CAPTIONS.length); });
     applyStep(2);
-  }
-
-  /* ------------------------------------ Tab 2: Pre-Stream 429 Failover Demo */
-  function initFailoverSimulator() {
-    var runBtn = document.getElementById("sim-run-429");
-    var midBtn = document.getElementById("sim-run-midstream");
-    var resetBtn = document.getElementById("sim-reset");
-    var nodeRouter = document.getElementById("sim-node-router");
-    var nodeKeyA = document.getElementById("sim-node-keya");
-    var nodeKeyB = document.getElementById("sim-node-keyb");
-    var keyABadge = document.getElementById("sim-keya-badge");
-    var keyBBadge = document.getElementById("sim-keyb-badge");
-    var logOut = document.getElementById("sim-failover-log");
-    if (!runBtn || !nodeKeyA || !nodeKeyB || !logOut) return;
-
-    function reset() {
-      if (nodeRouter) nodeRouter.className = "sim-node";
-      nodeKeyA.className = "sim-node";
-      nodeKeyB.className = "sim-node";
-      if (keyABadge) { keyABadge.className = "status status-live"; keyABadge.textContent = "Primary healthy"; }
-      if (keyBBadge) { keyBBadge.className = "status status-beta"; keyBBadge.textContent = "Standby"; }
-      logOut.textContent = "idle · Click \"Simulate upstream 429\" to replay failover.demo.test.ts trace";
-    }
-
-    runBtn.addEventListener("click", function () {
-      reset();
-      if (nodeRouter) nodeRouter.className = "sim-node is-ok";
-      nodeKeyA.className = "sim-node is-err";
-      if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "429 · Cooldown"; }
-      logOut.textContent = "attempt=0 provider_key=key_a status=429 (pre-stream) action=bench_and_failover...";
-
-      setTimeout(function () {
-        nodeKeyB.className = "sim-node is-ok";
-        if (keyBBadge) { keyBBadge.className = "status status-live"; keyBBadge.textContent = "HTTP 200 OK"; }
-        logOut.textContent = "attempt=1 provider_key=key_b status=200 action=commit_response | X-Fallback-Attempts: 1 | 0 dropped turns";
-      }, 320);
-    });
-
-    if (midBtn) {
-      midBtn.addEventListener("click", function () {
-        reset();
-        if (nodeRouter) nodeRouter.className = "sim-node is-warn";
-        nodeKeyA.className = "sim-node is-err";
-        if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "Mid-stream drop"; }
-        if (keyBBadge) { keyBBadge.className = "status status-planned"; keyBBadge.textContent = "Not replayed"; }
-        logOut.textContent = "stream=committed headers_flushed=true -> explicit error emitted; never silently replayed to prevent duplicate side effects.";
-      });
-    }
-
-    if (resetBtn) resetBtn.addEventListener("click", reset);
   }
 
   /* ------------------------------------ Tab 3: Ledger vs CSV Evidence View */
@@ -167,9 +171,9 @@
   }
 
   function boot() {
-    initHeroConsole();
-    initSupervisionStepper();
+    initRoutingCockpit();
     initFailoverSimulator();
+    initSupervisionStepper();
     initLedgerToggle();
   }
 

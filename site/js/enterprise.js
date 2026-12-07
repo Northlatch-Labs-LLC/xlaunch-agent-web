@@ -1,14 +1,27 @@
-/* Shared enterprise site interactions: scroll-elevated header, smooth mega-menus,
-   mobile drawer, sliding WAI-ARIA tabs, IntersectionObserver reveal choreography,
-   card pointer sheen, copy feedback, UTM attribution, install hydration,
-   footer live status pill, and privacy-safe funnel telemetry. */
+/* Shared Controlled Velocity × Enterprise JS Engine:
+   - Day / Night theme switcher synced with XL.theme (zero-flash)
+   - rAF scroll engine: multi-spectrum laser rail, [data-parallax], 3D .pw tilt, sticky header, #funnel-dock
+   - Live 3-pane Product Window (.pw) autonomous agent bug-fix replay
+   - 3-zone Optical Prism stage switcher (.arch-stage)
+   - Smooth mega-menus, mobile drawer, sliding WAI-ARIA tabs, [data-reveal] observer,
+     cursor spotlights, copy feedback, download hydration, footer status, and XLtrack funnel telemetry. */
 (function () {
   "use strict";
 
   var XL = window.XL || {};
   var ATTR_KEY = "xlaunch.attribution";
   var STATUS_CACHE_KEY = "xlaunch.livezCache";
-  document.documentElement.classList.add("js-ready");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.documentElement.classList.add("js", "js-ready");
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
 
   /* ------------------------------------------------- UTM & referrer capture */
   function readAttribution() {
@@ -50,8 +63,7 @@
   };
 
   function safeTrack(eventName, meta) {
-    if (!ALLOWED_EVENTS[eventName]) return;
-    if (!XL.gatewayUrl) return;
+    if (!ALLOWED_EVENTS[eventName] || !XL.gatewayUrl) return;
     meta = meta || {};
     var payload = {
       event: eventName,
@@ -72,26 +84,35 @@
   }
   window.XLtrack = safeTrack;
 
-  /* --------------------------------------------------- header menus & scroll */
-  function initNavigation() {
-    var header = document.querySelector(".site-header");
-    if (header) {
-      var syncScroll = function () {
-        if (window.scrollY > 12) header.classList.add("is-scrolled");
-        else header.classList.remove("is-scrolled");
-      };
-      syncScroll();
-      window.addEventListener("scroll", syncScroll, { passive: true });
+  /* ----------------------------------------------- Day / Night theme switch */
+  function initThemeSwitch() {
+    var btns = $$("[data-theme-toggle]");
+    if (!btns.length || !XL.theme) return;
+    function syncAttrs() {
+      var isLight = XL.theme.get() === "light";
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(isLight));
+        b.setAttribute("aria-label", isLight ? "Switch to Night theme" : "Switch to Day theme");
+        b.setAttribute("title", isLight ? "Switch to Night theme" : "Switch to Day theme");
+      });
     }
+    syncAttrs();
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        XL.theme.set(XL.theme.get() === "dark" ? "light" : "dark");
+      });
+    });
+  }
 
-    // Highlight active route in primary nav
+  /* --------------------------------------------------- header menus & drawer */
+  function initNavigation() {
     var normPath = location.pathname.replace(/\/+$/, "") || "/";
-    document.querySelectorAll(".nav-primary a[href]").forEach(function (a) {
+    $$(".nav-primary a[href]").forEach(function (a) {
       var target = a.getAttribute("href").replace(/\/+$/, "") || "/";
       if (target === normPath) a.setAttribute("aria-current", "page");
     });
 
-    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-dropdown]"));
+    var triggers = $$("[data-dropdown]");
     function closeAll(except) {
       triggers.forEach(function (btn) {
         if (btn === except) return;
@@ -118,15 +139,14 @@
         } else {
           btn.setAttribute("aria-expanded", "true");
           menu.hidden = false;
-          // Force reflow so transition animates reliably after hidden=false
           void menu.offsetWidth;
           menu.classList.add("is-open");
         }
       });
     });
 
-    var toggle = document.getElementById("nav-toggle");
-    var drawer = document.getElementById("nav-drawer");
+    var toggle = $("#nav-toggle");
+    var drawer = $("#nav-drawer");
     function closeDrawer() {
       if (!toggle || !drawer) return;
       toggle.setAttribute("aria-expanded", "false");
@@ -148,29 +168,190 @@
         toggle.setAttribute("aria-expanded", open ? "false" : "true");
         drawer.hidden = open;
       });
-      drawer.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", closeDrawer);
+      $$("a", drawer).forEach(function (a) { a.addEventListener("click", closeDrawer); });
+    }
+  }
+
+  /* --------------------------------------- rAF scroll engine & parallax tilt */
+  function initScrollEffects() {
+    var header = $(".site-header");
+    var progress = $("#scroll-progress");
+    var pItems = $$("[data-parallax]");
+    var pw = $("[data-pw]");
+    var dock = $("#funnel-dock");
+    var dockClose = $("[data-funnel-close]");
+    var pricingEl = $("#pricing-summary");
+    var ctaEl = $(".cta-gate");
+    var dockDismissed = false;
+    try { dockDismissed = sessionStorage.getItem("xl.dock.dismissed") === "1"; } catch (e) { /* ignore */ }
+
+    if (dockClose && dock) {
+      dockClose.addEventListener("click", function () {
+        dockDismissed = true;
+        dock.setAttribute("data-visible", "false");
+        try { sessionStorage.setItem("xl.dock.dismissed", "1"); } catch (e) { /* ignore */ }
       });
     }
+
+    var hideTargetsInView = false;
+    if ("IntersectionObserver" in window && dock && (pricingEl || ctaEl)) {
+      var visSet = new Set();
+      var dockIo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) visSet.add(e.target); else visSet.delete(e.target);
+        });
+        hideTargetsInView = visSet.size > 0;
+        update();
+      }, { threshold: 0.05 });
+      if (pricingEl) dockIo.observe(pricingEl);
+      if (ctaEl) dockIo.observe(ctaEl);
+    }
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || 800;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      if (header) {
+        if (sy > 12) header.classList.add("is-scrolled");
+        else header.classList.remove("is-scrolled");
+      }
+      if (progress) {
+        progress.style.setProperty("--scroll-p", Math.min(1, Math.max(0, sy / maxScroll)).toFixed(4));
+      }
+      if (dock) {
+        var showDock = !dockDismissed && sy > 560 && !hideTargetsInView;
+        dock.setAttribute("data-visible", showDock ? "true" : "false");
+      }
+      if (reduce.matches) return;
+
+      for (var i = 0; i < pItems.length; i++) {
+        var item = pItems[i];
+        var rect = item.getBoundingClientRect();
+        if (rect.bottom < -vh * 0.5 || rect.top > vh * 1.5) continue;
+        var speed = parseFloat(item.getAttribute("data-parallax")) || 0.08;
+        var offset = (rect.top + rect.height / 2 - vh / 2) * speed;
+        item.style.transform = "translate3d(0," + Math.round(offset) + "px,0)";
+      }
+      if (pw) {
+        var pRect = pw.getBoundingClientRect();
+        var rel = Math.max(0, Math.min(1, (pRect.top - vh * 0.18) / (vh * 0.72)));
+        pw.style.setProperty("--pw-tilt", (rel * 4.5).toFixed(2) + "deg");
+      }
+    }
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    update();
+  }
+
+  /* --------------------------------------------- 3-pane Product Window (.pw) */
+  var PW_STEPS = [
+    { k: "user", t: "The checkout page 500s on submit. Find it, fix it, and show me it works.", page: "blank", hold: 1500 },
+    { k: "think", t: "Reproduce first inside workspace-write sandbox.", hold: 1100 },
+    { k: "tool", l: "Browser", t: "open localhost:3000/checkout \u00b7 click \u201cPay\u201d", page: "failing", hold: 1500 },
+    { k: "tool", l: "Bash", t: "pnpm test checkout \u2192 1 failed \u00b7 total is NaN", hold: 1400 },
+    { k: "tool", l: "Edit", t: "src/checkout/total.ts  +4 \u22122 (approval: allowed-once)", hold: 1300 },
+    { k: "tool", l: "Bash", t: "pnpm test checkout \u2192 12 passed", hold: 1300 },
+    { k: "tool", l: "Browser", t: "reload \u00b7 click \u201cPay\u201d \u00b7 order confirmed", page: "passing", hold: 1500 },
+    { k: "answer", t: "Fixed. Missing quantity defaulted to NaN; tests 12/12 passing, Order #1042 confirmed, and SessionEvent JSONL checkpoint saved.", hold: 4200 }
+  ];
+
+  function initProductWindow() {
+    var root = $("[data-pw]");
+    if (!root) return;
+    var log = $(".pw-log", root), page = $(".page", root), status = $("[data-pw-status]", root);
+    var i = 0, timer = 0, visible = false;
+
+    function setPage(s) {
+      page.setAttribute("data-state", s);
+      var tot = $(".tot", page), ban = $(".banner", page), url = $("[data-pw-url]", root);
+      if (s === "blank") { url.textContent = "about:blank"; return; }
+      url.textContent = "localhost:3000/checkout";
+      tot.textContent = s === "failing" ? "NaN" : "$48.00";
+      ban.textContent = s === "failing" ? "500 \u00b7 Internal Server Error" : "Order #1042 confirmed";
+    }
+    function render(st) {
+      var n;
+      if (st.k === "user") n = el("div", "msg-user", st.t);
+      else if (st.k === "answer") n = el("div", "msg-answer", st.t);
+      else {
+        n = el("div", "msg-step");
+        var b = el("b", st.k === "think" ? "" : "k", st.k === "think" ? "Think" : st.l);
+        n.appendChild(b); n.appendChild(el("span", "", st.t));
+      }
+      log.appendChild(n);
+      while (log.children.length > 6) log.removeChild(log.firstChild);
+      if (st.page) setPage(st.page);
+      if (status) status.textContent = st.k === "answer" ? "done" : "working";
+    }
+    function tick() {
+      timer = 0;
+      if (!visible || document.hidden) return;
+      if (i === 0) { log.innerHTML = ""; setPage("blank"); }
+      var st = PW_STEPS[i]; render(st);
+      i = (i + 1) % PW_STEPS.length;
+      timer = setTimeout(tick, st.hold);
+    }
+    if (reduce.matches || !("IntersectionObserver" in window)) {
+      log.innerHTML = "";
+      PW_STEPS.forEach(render);
+      setPage("passing");
+      return;
+    }
+    PW_STEPS.slice(0, 3).forEach(render);
+    i = 3;
+    var io = new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible && !timer) timer = setTimeout(tick, 650);
+    }, { threshold: 0.15 });
+    io.observe(root);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && visible && !timer) timer = setTimeout(tick, 400);
+    });
+  }
+
+  /* ------------------------------------------ 3-Stage Optical Prism Switcher */
+  function initArchStage() {
+    var stage = $(".arch-stage");
+    if (!stage) return;
+    var tabs = $$("[data-arch-stage]", stage);
+    var readout = $("#arch-readout");
+    var READOUTS = {
+      "1": "01 // UNHARNESSED AUTONOMY: Retry storms, prompt injections, and unbounded subagents leak spend without workspace fences.",
+      "2": "02 // XLAUNCH CONTROL PLANE: Landlock/ACL sandboxes, sk-cp-... budgets, and pre-stream 429 failover intercept every call.",
+      "3": "03 // VERIFIED OUTPUT: Append-only SessionEvent JSONL logs and micro-dollar CSV statements delivered with zero blind spots."
+    };
+    function select(n) {
+      stage.setAttribute("data-stage", n);
+      tabs.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-arch-stage") === n ? "true" : "false");
+      });
+      if (readout && READOUTS[n]) readout.textContent = READOUTS[n];
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () { select(b.getAttribute("data-arch-stage")); });
+    });
   }
 
   /* --------------------------------------------------------- session toggles */
   function initSessionState() {
     var signedIn = Boolean(XL.session && XL.session.get());
-    document.querySelectorAll("[data-when-signed-out]").forEach(function (el) { el.hidden = signedIn; });
-    document.querySelectorAll("[data-when-signed-in]").forEach(function (el) { el.hidden = !signedIn; });
+    $$("[data-when-signed-out]").forEach(function (elNode) { elNode.hidden = signedIn; });
+    $$("[data-when-signed-in]").forEach(function (elNode) { elNode.hidden = !signedIn; });
   }
 
   /* ----------------------------------------- sliding indicator WAI-ARIA tabs */
   function initTabs() {
-    document.querySelectorAll("[data-tabset]").forEach(function (root) {
-      var bar = root.querySelector("[role='tablist']");
-      var tabs = Array.prototype.slice.call(root.querySelectorAll("[role='tab']"));
-      var panels = Array.prototype.slice.call(root.querySelectorAll("[role='tabpanel']"));
+    $$("[data-tabset]").forEach(function (root) {
+      var bar = $("[role='tablist']", root);
+      var tabs = $$("[role='tab']", root);
+      var panels = $$("[role='tabpanel']", root);
       var kind = root.getAttribute("data-tabset") || "";
       if (!bar || !tabs.length) return;
 
-      var indicator = bar.querySelector(".tab-indicator");
+      var indicator = $(".tab-indicator", bar);
       if (!indicator) {
         indicator = document.createElement("span");
         indicator.className = "tab-indicator";
@@ -180,7 +361,6 @@
 
       function positionIndicator(activeTab) {
         if (!activeTab || !indicator) return;
-        // If tabs wrap onto multiple rows on small screens, fall back cleanly
         var firstTop = tabs[0].offsetTop;
         var wrapped = tabs.some(function (t) { return Math.abs(t.offsetTop - firstTop) > 4; });
         if (wrapped) {
@@ -243,57 +423,55 @@
 
   /* --------------------------------------------------- scroll reveal observer */
   function initReveals() {
-    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+    var nodes = $$("[data-reveal]");
     if (!nodes.length) return;
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !("IntersectionObserver" in window)) {
-      nodes.forEach(function (el) { el.classList.add("is-visible"); });
+    if (reduce.matches || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("is-visible", "is-in"); });
       return;
     }
 
-    // Assign bounded sibling stagger index
-    nodes.forEach(function (el) {
-      if (!el.parentElement) return;
-      var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
+    nodes.forEach(function (node) {
+      if (!node.parentElement) return;
+      var siblings = Array.prototype.slice.call(node.parentElement.children).filter(function (c) {
         return c.hasAttribute("data-reveal");
       });
-      var idx = siblings.indexOf(el);
-      if (idx > 0) el.style.setProperty("--stagger", String(Math.min(idx, 3)));
+      var idx = siblings.indexOf(node);
+      if (idx > 0) node.style.setProperty("--stagger", String(Math.min(idx, 3)));
     });
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add("is-visible", "is-in");
           io.unobserve(entry.target);
         }
       });
     }, { rootMargin: "0px 0px -32px 0px", threshold: 0.05 });
 
-    nodes.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top < (window.innerHeight || 900) * 0.96) el.classList.add("is-visible");
-      else io.observe(el);
+    nodes.forEach(function (node) {
+      var rect = node.getBoundingClientRect();
+      if (rect.top < (window.innerHeight || 900) * 0.96) node.classList.add("is-visible", "is-in");
+      else io.observe(node);
     });
   }
 
   /* ------------------------------------------------------ card pointer sheen */
   function initPointerSheen() {
-    if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
-    document.querySelectorAll(".card").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = Math.round(((e.clientX - r.left) / Math.max(1, r.width)) * 100);
-        var y = Math.round(((e.clientY - r.top) / Math.max(1, r.height)) * 100);
-        card.style.setProperty("--mx", x + "%");
-        card.style.setProperty("--my", y + "%");
-      }, { passive: true });
-    });
+    if (reduce.matches || (window.matchMedia && window.matchMedia("(hover: none)").matches)) return;
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target && e.target.closest ? e.target.closest(".card, .panel") : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = Math.round(((e.clientX - r.left) / Math.max(1, r.width)) * 100);
+      var y = Math.round(((e.clientY - r.top) / Math.max(1, r.height)) * 100);
+      card.style.setProperty("--mx", x + "%");
+      card.style.setProperty("--my", y + "%");
+    }, { passive: true });
   }
 
   /* ------------------------------------------------------------ copy buttons */
   function bindCopy(scope) {
-    (scope || document).querySelectorAll("[data-copy]").forEach(function (btn) {
+    $$("[data-copy]", scope || document).forEach(function (btn) {
       if (btn.getAttribute("data-copy-bound") === "1") return;
       btn.setAttribute("data-copy-bound", "1");
       btn.addEventListener("click", function () {
@@ -326,24 +504,15 @@
   /* --------------------------------------------- install & download hydrate */
   function initDownloads() {
     if (XL.installCommand) {
-      document.querySelectorAll("[data-install-cmd]").forEach(function (el) {
-        el.textContent = XL.installCommand;
-      });
-      document.querySelectorAll("[data-install-copy]").forEach(function (el) {
-        el.setAttribute("data-copy", XL.installCommand);
-      });
-      document.querySelectorAll("[data-install-box]").forEach(function (el) { el.hidden = false; });
+      $$("[data-install-cmd]").forEach(function (node) { node.textContent = XL.installCommand; });
+      $$("[data-install-copy]").forEach(function (node) { node.setAttribute("data-copy", XL.installCommand); });
+      $$("[data-install-box]").forEach(function (node) { node.hidden = false; });
     }
     var dl = XL.downloads || {};
-    var map = {
-      macos: dl.macos,
-      macosIntel: dl.macosIntel,
-      windows: dl.windows,
-      linux: dl.linux
-    };
+    var map = { macos: dl.macos, macosIntel: dl.macosIntel, windows: dl.windows, linux: dl.linux };
     Object.keys(map).forEach(function (platform) {
       var href = map[platform];
-      document.querySelectorAll("[data-download-link='" + platform + "']").forEach(function (a) {
+      $$("[data-download-link='" + platform + "']").forEach(function (a) {
         if (href) {
           a.setAttribute("href", href);
           a.removeAttribute("aria-disabled");
@@ -355,12 +524,12 @@
 
   /* ------------------------------------------------ live footer status pill */
   function initFooterStatus() {
-    var el = document.querySelector("[data-footer-status]");
-    if (!el || !XL.gatewayUrl) return;
+    var statusEl = $("[data-footer-status]");
+    if (!statusEl || !XL.gatewayUrl) return;
     try {
       var cached = JSON.parse(sessionStorage.getItem(STATUS_CACHE_KEY) || "null");
       if (cached && Date.now() - cached.ts < 60000) {
-        el.textContent = cached.ok ? "All systems operational" : "System status";
+        statusEl.textContent = cached.ok ? "All systems operational" : "System status";
         return;
       }
     } catch (e) { /* ignore */ }
@@ -368,7 +537,7 @@
     fetch(XL.gatewayUrl + "/livez")
       .then(function (r) {
         var ok = r.ok;
-        el.textContent = ok ? "All systems operational" : "System status";
+        statusEl.textContent = ok ? "All systems operational" : "System status";
         try { sessionStorage.setItem(STATUS_CACHE_KEY, JSON.stringify({ ok: ok, ts: Date.now() })); } catch (e) { /* ignore */ }
       })
       .catch(function () { /* keep static fallback label */ });
@@ -376,11 +545,11 @@
 
   /* -------------------------------------------------- CTA & page analytics */
   function initTracking() {
-    document.querySelectorAll("[data-track-cta]").forEach(function (el) {
-      el.addEventListener("click", function () {
+    $$("[data-track-cta]").forEach(function (node) {
+      node.addEventListener("click", function () {
         safeTrack("cta_clicked", {
-          ctaLocation: el.getAttribute("data-track-cta"),
-          integrationType: el.getAttribute("data-integration") || undefined
+          ctaLocation: node.getAttribute("data-track-cta"),
+          integrationType: node.getAttribute("data-integration") || undefined
         });
       });
     });
@@ -391,11 +560,15 @@
 
   function initYear() {
     var yr = String(new Date().getFullYear());
-    document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = yr; });
+    $$("[data-year]").forEach(function (node) { node.textContent = yr; });
   }
 
   function boot() {
+    initThemeSwitch();
     initNavigation();
+    initScrollEffects();
+    initProductWindow();
+    initArchStage();
     initSessionState();
     initTabs();
     initReveals();

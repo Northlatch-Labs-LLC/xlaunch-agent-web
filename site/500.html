@@ -5,33 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Service unavailable (500) — Xlaunch</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0a0f0c">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <a class="brand" href="/" aria-label="Xlaunch home"><img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch"><img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/status">Check status</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to Day theme" title="Switch Day / Night theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <a class="btn btn-primary cta-shimmer btn-sm" href="/status">Check status</a>
     </div>
   </div>
 </header>
-<main id="main" class="auth-wrap bg-grid-surface">
+<main id="main" class="auth-wrap">
   <div class="stage-bezel" style="width:100%;max-width:576px">
     <div class="auth-card" style="max-width:100%;text-align:center;justify-items:center">
       <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>HTTP 500</span>
-      <h1 style="font-size:1.75rem">Unexpected service error</h1>
-      <p class="muted">We could not complete your request right now. Check live Gateway health on the status page or contact our team if the issue persists.</p>
+      <h1 style="font-size:2rem">Unexpected service error</h1>
+      <p class="muted">We could not complete your request right now. Check live Gateway health on the status page or contact our team.</p>
       <div class="actions actions--center" style="margin-top:8px">
-        <a class="btn btn-primary" href="/status">View system status</a>
+        <a class="btn btn-primary cta-shimmer" href="/status">View system status</a>
         <a class="btn btn-secondary" href="/">Return home</a>
         <a class="btn btn-tertiary" href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>
       </div>
