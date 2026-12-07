@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/product">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,9 +23,28 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span>
+            </a>
+            <a href="/product/harness">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span>
+            </a>
+            <a href="/product/deploy">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
       </ul>
@@ -30,54 +53,120 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group">
+      <h4>Product</h4>
+      <a href="/product/gateway">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></a>
+      <a href="/product/harness">Agent Harness <span class="status status-beta">Beta</span></a>
+      <a href="/product/deploy">Deploy <span class="status status-planned">Planned</span></a>
+      <a href="/pricing">Pricing</a>
+      <a href="/enterprise">Enterprise evaluation</a>
+    </div>
+    <div class="nav-drawer-group">
+      <h4>Developers &amp; Trust</h4>
+      <a href="/models">Models</a>
+      <a href="/status">System status</a>
+      <a href="/security">Security architecture</a>
+      <a href="/contact-sales">Book a technical demo</a>
+      <a href="/signin" data-when-signed-out>Sign in</a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero page-hero--center bg-grid-surface">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Product</span></nav>
-      <p class="eyebrow">Product suite</p>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Product suite</span>
       <h1>One control plane, clear availability at every layer</h1>
-      <p class="lead">Every Xlaunch product carries an explicit release status so your team knows what runs in production today and what remains in Beta or Planned development.</p>
+      <p class="lead">Every Xlaunch module carries an explicit release status so engineering teams know what runs in production today versus what remains in Beta or Planned development.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/signup?intent=gateway">Start building on Gateway</a>
+        <a class="btn btn-secondary" href="/contact-sales">Book technical evaluation</a>
+      </div>
     </div>
   </section>
 
   <section class="section section-subtle">
-    <div class="wrap grid-3">
-      <article class="card">
-        <div class="card-head">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Modular adoption</span>
+        <h2>Adopt inference control now, add supervised execution locally</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></div>
+            <span class="status status-live" data-product-badge="gateway"><i aria-hidden="true"></i>Live</span>
+          </div>
           <h2>Gateway</h2>
-          <span class="status status-live" data-product-badge="gateway"><i aria-hidden="true"></i>Live</span>
-        </div>
-        <p class="muted">Hosted multi-model proxy supporting OpenAI, Anthropic, Gemini, Ollama, and MCP with scoped keys, token budgets, model allowlists, failover, and CSV audit exports.</p>
-        <a class="btn btn-primary" href="/product/gateway" style="margin-top:auto">Explore Gateway</a>
-      </article>
-      <article class="card">
-        <div class="card-head">
+          <p class="muted">Hosted multi-model proxy supporting OpenAI, Anthropic, Gemini, Ollama, and MCP with scoped keys, token budgets, model allowlists, failover, and CSV audit exports.</p>
+          <div class="mini-telemetry">16+ providers · 99+ models · pre-stream 429 failover</div>
+          <a class="btn btn-primary" href="/product/gateway" style="margin-top:auto">Explore Gateway</a>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></div>
+            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+          </div>
           <h2>Agent Harness</h2>
-          <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
-        </div>
-        <p class="muted">Local execution harness with 21 tools, Landlock/ACL workspace boundaries, fail-closed human approvals, and replayable JSONL logs.</p>
-        <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Harness</a>
-      </article>
-      <article class="card">
-        <div class="card-head">
+          <p class="muted">Local execution harness with 21 tools, Landlock/ACL workspace boundaries, fail-closed human approvals, sensitive-read fences, and replayable JSONL logs.</p>
+          <div class="mini-telemetry">macOS DMG + cross-platform Node CLI</div>
+          <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Harness</a>
+        </article>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+            <span class="status status-planned" data-product-badge="deploy"><i aria-hidden="true"></i>Planned</span>
+          </div>
           <h2>Deploy</h2>
-          <span class="status status-planned" data-product-badge="deploy"><i aria-hidden="true"></i>Planned</span>
-        </div>
-        <p class="muted">Hosted scheduled agent runners with secrets management and concurrency controls. Currently scoped with design partners rather than generally available.</p>
-        <a class="btn btn-tertiary" href="/product/deploy" style="margin-top:auto;border:1px solid var(--color-border)">View Deploy status</a>
-      </article>
+          <p class="muted">Hosted scheduled agent runners with encrypted secrets injection and concurrency caps. Scoped explicitly with design partners rather than advertised as GA.</p>
+          <div class="mini-telemetry">Design-partner scoping via /contact-sales</div>
+          <a class="btn btn-secondary" href="/product/deploy" style="margin-top:auto">View Deploy status</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Capabilities matrix</span>
+        <h2>Clear boundaries across every module</h2>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="spec" aria-label="Xlaunch product capabilities matrix">
+          <thead><tr><th>Capability</th><th>Gateway</th><th>Agent Harness</th><th>Deploy</th></tr></thead>
+          <tbody>
+            <tr><td>Release status</td><td><span class="status status-live"><i aria-hidden="true"></i>Live</span></td><td><span class="status status-beta">Beta · 0.3.0-beta.5</span></td><td><span class="status status-planned">Planned</span></td></tr>
+            <tr><td>Execution runtime</td><td>Hosted HTTPS (`gateway.xlaunch.work`) or Docker</td><td>Developer Mac / Linux / Windows host</td><td>Managed cloud runners (Planned)</td></tr>
+            <tr><td>Primary safety controls</td><td>`sk-cp-...` caps, workspace caps, `allowed_models`, pre-stream failover</td><td>Landlock / ACL sandboxes, fail-closed approvals, read fences</td><td>Per-runner concurrency &amp; secret isolation (Planned)</td></tr>
+            <tr><td>Audit &amp; evidence</td><td>Micro-dollar ledger + RFC-4180 CSV + payment receipts</td><td>Append-only local `SessionEvent` JSONL logs</td><td>Centralized run trace linked to Gateway ledger</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/security">Security</a> · <a href="/contact-sales">Contact sales</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/product-status.js" defer></script>

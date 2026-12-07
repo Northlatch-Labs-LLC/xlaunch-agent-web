@@ -7,6 +7,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -21,20 +24,22 @@
     </div>
   </div>
 </header>
-<main id="main" class="auth-wrap">
-  <div class="auth-card" style="max-width:560px">
-    <p class="eyebrow">HTTP 500</p>
-    <h1 style="font-size:1.75rem">Unexpected service error</h1>
-    <p class="muted">We could not complete your request right now. Check live Gateway health on the status page or contact our team if the issue persists.</p>
-    <div class="actions" style="margin-top:8px">
-      <a class="btn btn-primary" href="/status">View system status</a>
-      <a class="btn btn-secondary" href="/">Return home</a>
-      <a class="btn btn-tertiary" href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>
+<main id="main" class="auth-wrap bg-grid-surface">
+  <div class="stage-bezel" style="width:100%;max-width:576px">
+    <div class="auth-card" style="max-width:100%;text-align:center;justify-items:center">
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>HTTP 500</span>
+      <h1 style="font-size:1.75rem">Unexpected service error</h1>
+      <p class="muted">We could not complete your request right now. Check live Gateway health on the status page or contact our team if the issue persists.</p>
+      <div class="actions actions--center" style="margin-top:8px">
+        <a class="btn btn-primary" href="/status">View system status</a>
+        <a class="btn btn-secondary" href="/">Return home</a>
+        <a class="btn btn-tertiary" href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>
+      </div>
     </div>
   </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap foot-legal">
+  <div class="wrap foot-legal" style="margin-top:0;padding-top:0;border-top:0">
     <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
     <span><a href="/security">Security</a> · <a href="/contact-sales">Contact sales</a></span>
   </div>

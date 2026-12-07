@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/enterprise">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,8 +23,17 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span><span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span></a>
+            <a href="/product/harness"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span><span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span></a>
+            <a href="/product/deploy"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span></a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
@@ -29,71 +42,120 @@
     <div class="nav-cta">
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="#evaluation-form">Book evaluation</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a></div>
+    <div class="nav-drawer-group"><h4>Enterprise &amp; Trust</h4><a href="/enterprise">Enterprise evaluation</a><a href="/security">Security architecture</a><a href="/contact-sales">Contact sales</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <!-- 1. Production-control value proposition -->
-  <section class="page-hero">
-    <div class="wrap">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Enterprise</span></nav>
-      <p class="eyebrow">Enterprise technical evaluation</p>
-      <h1>Evaluate production agent controls on a real workload before committing</h1>
-      <p class="lead">Xlaunch helps engineering organizations enforce scoped model access, workspace boundaries, spending caps, failover behavior, and replayable records—backed by a structured pilot instead of vague sales promises.</p>
+  <section class="page-hero page-hero--split bg-grid-surface">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Enterprise</span></nav>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Enterprise technical evaluation</span>
+        <h1>Evaluate production agent controls on a real workload before committing</h1>
+        <p class="lead">Xlaunch helps engineering organizations enforce scoped model access, workspace boundaries, spend caps, failover behavior, and replayable records—backed by written technical criteria instead of vague sales decks.</p>
+        <div class="actions" style="margin-top:4px">
+          <a class="btn btn-primary" href="#evaluation-form">Request technical evaluation</a>
+          <a class="btn btn-secondary" href="/security">Inspect security architecture</a>
+        </div>
+      </div>
+
+      <div class="stage-bezel" data-reveal>
+        <div class="dark-frame" aria-label="Enterprise pilot evaluation scorecard preview">
+          <div class="dark-frame-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>pilot-scorecard.json</span></span>
+            <span class="status status-live">8 written gates</span>
+          </div>
+          <div class="dark-frame-body">
+            <div class="console-card">
+              <span class="console-label">Gate 01 · Workload &amp; Spend Enforcement</span>
+              <div class="console-meta">Verify 429 client_profile_cap_reached &amp; account_cap_reached before upstream calls</div>
+            </div>
+            <div class="console-card">
+              <span class="console-label">Gate 02 · Fault Injection &amp; Latency Separation</span>
+              <div class="console-meta">Trigger pre-stream 429 rotation; measure Gateway overhead separately from upstream TTFB</div>
+            </div>
+            <div class="console-card">
+              <span class="console-label">Gate 03 · Procurement &amp; Legal Handoff</span>
+              <div class="console-meta">CSV ledger export, countersigned DPA, and manual pilot invoice upon gate pass</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 2 & 3. Deployment model + Security & governance -->
   <section class="section section-subtle">
-    <div class="wrap grid-2">
-      <article class="card">
-        <p class="eyebrow">Deployment &amp; integration</p>
-        <h2>Hosted Gateway or single-container Docker</h2>
-        <p class="muted">Integrate any OpenAI, Anthropic, Gemini, Ollama, or MCP client in minutes against <code>gateway.xlaunch.work</code>, or run the self-contained Gateway Docker image inside your own network with your own upstream provider keys.</p>
-        <p class="small muted">Local execution runs inside Xlaunch Agent Harness (<code>Beta · v0.3.0-beta.5</code>) on developer workstations or CI hosts with Landlock/ACL sandboxes.</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Security &amp; governance</p>
-        <h2>Available today vs scoped in pilot</h2>
-        <ul class="check-list small">
-          <li><strong>Available today:</strong> Scoped <code>sk-cp-...</code> keys, per-key <code>allowed_models</code>, shared workspace caps, <code>AES-256-GCM</code> provider key encryption, metadata-only request logging, CSV ledger export, and HTTPS low-balance webhooks.</li>
-          <li><strong>Scoped during enterprise evaluations:</strong> SSO/SAML, SCIM, multi-role RBAC, regional pinning, and formal support SLAs are built against validated customer contracts rather than claimed before ready.</li>
-        </ul>
-        <a class="card-link" href="/security">Inspect full security documentation &rarr;</a>
-      </article>
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Available now vs. Scoped in pilot</span>
+        <h2>Deployment options and implemented governance controls</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
+          <h3>Hosted Gateway or single-container Docker</h3>
+          <p class="muted">Integrate any OpenAI, Anthropic, Gemini, Ollama, or MCP client in minutes against <code>gateway.xlaunch.work</code>, or run the self-contained Gateway Docker image inside your own network with your own upstream provider keys.</p>
+          <p class="small muted">Local execution runs inside Xlaunch Agent Harness (<code>Beta · v0.3.0-beta.5</code>) on developer workstations or CI hosts with Landlock/ACL sandboxes.</p>
+        </article>
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Implemented vs. pilot-scoped controls</h3>
+          <ul class="check-list small">
+            <li><strong>Available today:</strong> Scoped <code>sk-cp-...</code> keys, per-key <code>allowed_models</code>, shared workspace caps, <code>AES-256-GCM</code> provider key encryption, metadata-only request logging, CSV ledger export, and HTTPS low-balance webhooks.</li>
+            <li><strong>Scoped during enterprise evaluations:</strong> SSO/SAML, SCIM, multi-role RBAC, regional pinning, and formal support SLAs are scoped against validated customer contracts rather than claimed before ready.</li>
+          </ul>
+          <a class="card-link" href="/security">Inspect full security documentation <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- 4, 5, 6. Reliability, Financial controls, Support -->
   <section class="section section-white">
-    <div class="wrap grid-3">
-      <article class="card card-subtle">
-        <h3>4. Reliability &amp; failover semantics</h3>
-        <p class="small muted">Pre-stream upstream <code>429</code> and <code>5xx</code> errors automatically fail over across healthy provider keys before headers flush. Committed streams never silently replay mid-turn, and <code>Idempotency-Key</code> protects non-streaming retries.</p>
-      </article>
-      <article class="card card-subtle">
-        <h3>5. Usage attribution &amp; financial controls</h3>
-        <p class="small muted">Every request logs exact micro-dollar charge and upstream cost. Finance teams export RFC-4180 CSV statements and per-order payment receipts without waiting for end-of-month reconstruction.</p>
-      </article>
-      <article class="card card-subtle">
-        <h3>6. Support &amp; incident model</h3>
-        <p class="small muted">Security reports to <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> carry a 2-business-day acknowledgment target and 30-day remediation goal for high/critical findings. Pilot customers get a direct technical workshop channel; no fabricated 99.99% SLA is advertised.</p>
-      </article>
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Operational foundations</span>
+        <h2>Reliability, financial controls, and direct engineering support</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+          <h3>Reliability &amp; failover semantics</h3>
+          <p class="small muted">Pre-stream upstream <code>429</code> and <code>5xx</code> errors automatically fail over across healthy provider keys before headers flush. Committed streams never silently replay mid-turn, and <code>Idempotency-Key</code> protects non-streaming retries.</p>
+        </article>
+        <article class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3>Usage attribution &amp; CSV exports</h3>
+          <p class="small muted">Every request logs exact micro-dollar charge and upstream cost. Finance teams export RFC-4180 CSV statements and per-order payment receipts without manual spreadsheet reconstruction.</p>
+        </article>
+        <article class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Direct support &amp; incident targets</h3>
+          <p class="small muted">Security reports to <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> carry a 2-business-day acknowledgment target and 30-day remediation goal for high/critical findings. Pilot teams get direct engineering workshops.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- 7 & 8. Evaluation process & Evidence policy -->
   <section class="section section-subtle">
     <div class="wrap split-aside">
       <div>
-        <p class="eyebrow">7. Evaluation process</p>
-        <h2>Written pilot success criteria</h2>
-        <p class="muted" style="margin-top:8px">Every scoped pilot runs against explicit technical gates agreed upfront:</p>
-        <ol class="steps-list" style="margin-top:20px">
+        <div class="section-head section-head--left">
+          <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Evaluation process</span>
+          <h2>Written pilot success criteria</h2>
+          <p class="lead">Every scoped pilot runs against explicit technical gates agreed upfront:</p>
+        </div>
+        <ol class="steps-list">
           <li><span class="n">1</span><div>Integrate one real workload behind scoped Gateway credentials.</div></li>
-          <li><span class="n">2</span><div>Verify per-key and workspace-wide budget enforcement (`429` before upstream spend).</div></li>
-          <li><span class="n">3</span><div>Test defined provider-failure scenarios (`429` / timeout failover).</div></li>
+          <li><span class="n">2</span><div>Verify per-key and workspace-wide budget enforcement (<code>429</code> before upstream spend).</div></li>
+          <li><span class="n">3</span><div>Test defined provider-failure scenarios (<code>429</code> / timeout failover).</div></li>
           <li><span class="n">4</span><div>Measure Gateway proxy latency separately from upstream model latency.</div></li>
           <li><span class="n">5</span><div>Inspect request rows and JSONL agent-run replay records.</div></li>
           <li><span class="n">6</span><div>Produce a factual cost and reliability report from observed telemetry.</div></li>
@@ -101,26 +163,26 @@
           <li><span class="n">8</span><div>Agree on rollout requirements and commercial terms only if gates pass.</div></li>
         </ol>
       </div>
-      <div class="card">
-        <p class="eyebrow">8. Customer evidence policy</p>
+      <div class="card" data-reveal>
+        <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <p class="eyebrow">Customer evidence policy</p>
         <h3>Zero invented case studies</h3>
         <p class="small muted">Northlatch Labs LLC does not publish anonymous "Fortune 500" logos or synthetic ROI calculators. Published case studies will appear once participating pilot organizations approve measured baseline-vs-post-rollout architectures.</p>
-        <a class="card-link" href="/product/gateway#failover-test">Inspect reproducible integration tests &rarr;</a>
+        <a class="card-link" href="/product/gateway#failover-test">Inspect reproducible integration tests <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 9. Technical evaluation form -->
   <section class="section section-white" id="evaluation-form">
-    <div class="wrap" style="max-width:760px">
-      <div class="section-head">
-        <p class="eyebrow">9. Start an evaluation</p>
+    <div class="wrap" style="max-width:780px">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Start an evaluation</span>
         <h2>Book a technical evaluation</h2>
         <p class="lead">Share your workload and constraints. Submissions go directly to our engineering intake queue and return a tracked reference ID.</p>
       </div>
       <div id="eval-error-summary" class="notice bad" role="alert" hidden style="margin-bottom:16px"></div>
       <div id="eval-success" class="notice good" role="status" hidden style="margin-bottom:16px"></div>
-      <form id="eval-form" class="card form-grid" novalidate data-eval-form>
+      <form id="eval-form" class="card card-static form-grid" novalidate data-eval-form>
         <div class="grid-2">
           <div class="field">
             <label for="ev-name">Name *</label>
@@ -174,9 +236,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/security">Security</a> · <a href="/pricing">Pricing</a> · <a href="/contact-sales">Contact sales</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/enterprise.js" defer></script>

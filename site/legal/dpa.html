@@ -8,6 +8,9 @@
 <link rel="canonical" href="https://xlaunch.work/legal/dpa">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -30,56 +33,74 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Legal</h4><a href="/legal/privacy">Privacy notice</a><a href="/legal/terms">Terms of service</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></div>
+    <div class="nav-drawer-group"><h4>Product &amp; Trust</h4><a href="/security">Security architecture</a><a href="/product/gateway">Gateway</a><a href="/pricing">Pricing</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap" style="max-width:860px">
+  <section class="page-hero page-hero--center bg-grid-surface">
+    <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Data Processing Addendum</span></nav>
-      <p class="eyebrow">Legal · Effective December 7, 2026</p>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Effective December 7, 2026</span>
       <h1>Data Processing Addendum (DPA)</h1>
       <p class="lead">Summary of data-processing roles, technical controls, and customer export/deletion rights between Customer and Northlatch Labs LLC.</p>
     </div>
   </section>
 
-  <section class="section section-white">
-    <div class="wrap prose" style="max-width:860px">
-      <h2>1. Roles and scope</h2>
-      <p>When Customer routes API traffic through hosted Xlaunch Gateway, Customer acts as Data Controller (or processor on behalf of its end users) for any personal data included in API payloads, and Northlatch Labs LLC acts as Data Processor solely to proxy requests, enforce policies, and meter billing.</p>
+  <section class="section section-subtle">
+    <div class="wrap" style="max-width:880px">
+      <div class="card card-static prose" style="max-width:100%" data-reveal>
+        <h2 style="margin-top:0">1. Roles and scope</h2>
+        <p>When Customer routes API traffic through hosted Xlaunch Gateway, Customer acts as Data Controller (or processor on behalf of its end users) for any personal data included in API payloads, and Northlatch Labs LLC acts as Data Processor solely to proxy requests, enforce policies, and meter billing.</p>
 
-      <h2>2. Prompt &amp; payload handling</h2>
-      <ul>
-        <li>Gateway streams request and response payloads in memory over TLS between the client and the selected upstream provider.</li>
-        <li>Gateway does <strong>not</strong> write prompt text or model completions to its billing database (<code>customer_usage</code> stores metadata only: timestamp, key ID, model, token counts, cost/charge micros, latency, status).</li>
-        <li>Xlaunch Agent Harness runs locally on customer hardware; local JSONL transcripts remain on customer disk.</li>
-      </ul>
+        <h2>2. Prompt &amp; payload handling</h2>
+        <ul>
+          <li>Gateway streams request and response payloads in memory over TLS between the client and the selected upstream provider.</li>
+          <li>Gateway does <strong>not</strong> write prompt text or model completions to its billing database (<code>customer_usage</code> stores metadata only: timestamp, key ID, model, token counts, cost/charge micros, latency, status).</li>
+          <li>Xlaunch Agent Harness runs locally on customer hardware; local JSONL transcripts remain on customer disk.</li>
+        </ul>
 
-      <h2>3. Technical and organizational security controls</h2>
-      <ul>
-        <li>Upstream provider API credentials stored on Gateway are encrypted at rest with <code>AES-256-GCM</code>.</li>
-        <li>Customer API keys are hashed (<code>SHA-256</code>) before storage; plaintext secrets are returned once upon creation.</li>
-        <li>External ingress runs over HTTPS/TLS with explicit HSTS and security headers.</li>
-        <li>We do not claim third-party SOC 2 or ISO 27001 certification; enterprise buyers can review our architecture directly on <a href="/security">/security</a> and our source/CI hygiene practices during pilot evaluation.</li>
-      </ul>
+        <h2>3. Technical and organizational security controls</h2>
+        <ul>
+          <li>Upstream provider API credentials stored on Gateway are encrypted at rest with <code>AES-256-GCM</code>.</li>
+          <li>Customer API keys are hashed (<code>SHA-256</code>) before storage; plaintext secrets are returned once upon creation.</li>
+          <li>External ingress runs over HTTPS/TLS with explicit HSTS and security headers.</li>
+          <li>We do not claim third-party SOC 2 or ISO 27001 certification; enterprise buyers can review our architecture directly on <a href="/security">/security</a> and our source/CI hygiene practices during pilot evaluation.</li>
+        </ul>
 
-      <h2>4. Subprocessors</h2>
-      <p>Customer authorizes Northlatch Labs LLC to engage the infrastructure, payment, and selected inference subprocessors listed at <a href="/legal/subprocessors">/legal/subprocessors</a>.</p>
+        <h2>4. Subprocessors</h2>
+        <p>Customer authorizes Northlatch Labs LLC to engage the infrastructure, payment, and selected inference subprocessors listed at <a href="/legal/subprocessors">/legal/subprocessors</a>.</p>
 
-      <h2>5. Security incidents &amp; cooperation</h2>
-      <p>Northlatch Labs LLC acknowledges reported vulnerabilities within 2 business days via <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> and notifies affected workspace administrators without undue delay upon confirming a security breach affecting customer account credentials or stored keys.</p>
+        <h2>5. Security incidents &amp; cooperation</h2>
+        <p>Northlatch Labs LLC acknowledges reported vulnerabilities within 2 business days via <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> and notifies affected workspace administrators without undue delay upon confirming a security breach affecting customer account credentials or stored keys.</p>
 
-      <h2>6. Data export, deletion &amp; countersigned DPA</h2>
-      <p>Customers may export full request ledgers via RFC-4180 CSV from <a href="/account">/account</a> and request workspace erasure at <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>. Teams requiring a countersigned PDF DPA (including SCCs where applicable) for a paid pilot can request execution through <a href="/contact-sales">/contact-sales</a>.</p>
+        <h2>6. Data export, deletion &amp; countersigned DPA</h2>
+        <p>Customers may export full request ledgers via RFC-4180 CSV from <a href="/account">/account</a> and request workspace erasure at <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>. Teams requiring a countersigned PDF DPA (including SCCs where applicable) for a paid pilot can request execution through <a href="/contact-sales">/contact-sales</a>.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/legal/acceptable-use">Acceptable Use</a></span>
-    <span><a href="/security">Security architecture</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/enterprise.js" defer></script>

@@ -33,44 +33,53 @@
     <div class="nav-cta">
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/contact-sales">Talk to sales</a>
       <a class="btn btn-outline btn-sm" href="/signin">Sign in</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/pricing">Pricing</a><a href="/security">Security</a></div>
+    <div class="nav-drawer-group"><h4>Account</h4><a href="/signin">Sign in</a><a href="/contact-sales">Talk to sales</a></div>
   </div>
 </header>
 
-<main id="main" class="auth-wrap">
-  <div class="auth-card">
-    <div>
-      <p class="eyebrow">Start building</p>
-      <h1 style="font-size:1.75rem;margin-top:6px">Create your workspace account</h1>
-      <p class="small muted" style="margin-top:8px">One account for Gateway API keys, $5 starter credit after email verification, budget caps, and Agent Harness setup. No card required.</p>
+<main id="main" class="auth-wrap bg-grid-surface">
+  <div class="stage-bezel" style="width:100%;max-width:476px">
+    <div class="auth-card">
+      <div>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Start building</span>
+        <h1 style="font-size:1.75rem;margin-top:10px">Create your workspace account</h1>
+        <p class="small muted" style="margin-top:8px">One account for Gateway API keys, $5 starter credit after email verification, budget caps, and Agent Harness setup. No card required.</p>
+      </div>
+
+      <p class="notice warn" id="auth-unconfigured" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
+      <p class="notice good" id="auth-success" role="status" hidden></p>
+
+      <form class="form" id="auth-form" novalidate>
+        <label class="field">
+          <span>Work email</span>
+          <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input class="input" id="password" type="password" required autocomplete="new-password" aria-describedby="password-rule">
+          <span class="hint" id="password-rule">At least 10 characters.</span>
+        </label>
+        <p class="notice bad" id="auth-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Create account</button>
+      </form>
+
+      <p class="small muted">By creating an account you agree to our <a href="/legal/terms">Terms</a>, <a href="/legal/privacy">Privacy Notice</a>, and <a href="/legal/acceptable-use">Acceptable Use Policy</a>.</p>
+      <p class="swap">Already have an account? <a id="auth-swap" href="/signin">Sign in</a></p>
     </div>
-
-    <p class="notice warn" id="auth-unconfigured" hidden>Accounts are not connected on this build yet, so signing in cannot work here.</p>
-    <p class="notice good" id="auth-success" role="status" hidden></p>
-
-    <form class="form" id="auth-form" novalidate>
-      <label class="field">
-        <span>Work email</span>
-        <input class="input" id="email" type="email" required autocomplete="email" placeholder="you@company.com">
-      </label>
-      <label class="field">
-        <span>Password</span>
-        <input class="input" id="password" type="password" required autocomplete="new-password" aria-describedby="password-rule">
-        <span class="hint" id="password-rule">At least 10 characters.</span>
-      </label>
-      <p class="notice bad" id="auth-error" role="alert" hidden></p>
-      <button class="btn btn-primary btn-block" id="auth-submit" type="submit" disabled>Create account</button>
-    </form>
-
-    <p class="small muted">By creating an account you agree to our <a href="/legal/terms">Terms</a>, <a href="/legal/privacy">Privacy Notice</a>, and <a href="/legal/acceptable-use">Acceptable Use Policy</a>.</p>
-    <p class="swap">Already have an account? <a id="auth-swap" href="/signin">Sign in</a></p>
   </div>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
+  <div class="wrap foot-legal" style="margin-top:0;padding-top:0;border-top:0">
     <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/security">Security</a></span>
-    <span><a href="/status">System status</a></span>
+    <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>System status</span></a>
   </div>
 </footer>
 

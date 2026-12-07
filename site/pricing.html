@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/pricing">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,9 +23,17 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span><span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span></a>
+            <a href="/product/harness"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span><span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span></a>
+            <a href="/product/deploy"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span></a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
@@ -31,17 +43,24 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/contact-sales" data-track-cta="pricing_nav_sales">Talk to sales</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out data-track-cta="pricing_nav_start">Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a></div>
+    <div class="nav-drawer-group"><h4>Developers &amp; Trust</h4><a href="/models">Models</a><a href="/status">System status</a><a href="/security">Security architecture</a><a href="/contact-sales">Book evaluation</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero page-hero--center bg-grid-surface">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Pricing</span></nav>
-      <p class="eyebrow">Transparent pricing</p>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Transparent pricing</span>
       <h1>Pay for routed usage. Add team governance when ready.</h1>
-      <p class="lead">No mandatory per-seat fee for individual developers. Separate your token inference charges from optional workspace governance, pilot onboarding, or self-hosted support.</p>
+      <p class="lead">No mandatory per-seat fee for individual developers. Separate token inference charges from optional workspace governance, pilot onboarding, or self-hosted support.</p>
     </div>
   </section>
 
@@ -49,8 +68,12 @@
   <section class="section section-subtle">
     <div class="wrap">
       <div class="grid-4">
-        <article class="card">
-          <div class="card-head"><h3>Developer</h3><span class="status status-live">Live</span></div>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <span class="status status-live"><i aria-hidden="true"></i>Live</span>
+          </div>
+          <h3>Developer</h3>
           <p class="small muted">Start and verify one workload before adding credit.</p>
           <p class="balance num" style="font-size:2rem">$0 <span class="small muted" style="font-weight:400">platform</span></p>
           <ul class="check-list small">
@@ -62,21 +85,29 @@
           <a class="btn btn-primary btn-block" href="/signup?intent=gateway" style="margin-top:auto" data-track-cta="pricing_dev_start">Start building</a>
         </article>
 
-        <article class="card">
-          <div class="card-head"><h3>Builder Top-Up</h3><span class="status status-live">Live</span></div>
-          <p class="small muted">One-time non-expiring balance for ongoing individual workloads.</p>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+            <span class="status status-live"><i aria-hidden="true"></i>Live</span>
+          </div>
+          <h3>Builder Top-Up</h3>
+          <p class="small muted">One-time non-expiring balance for ongoing workloads.</p>
           <p class="balance num" style="font-size:2rem">$25 <span class="small muted" style="font-weight:400">credit pack</span></p>
           <ul class="check-list small">
             <li>100% applied to Gateway token balance</li>
             <li>Balance does not expire</li>
-            <li>NOWPayments (300+ coins) or direct SUI/USDC</li>
+            <li>NOWPayments (300+ coins) or SUI/USDC</li>
             <li>Downloadable payment receipt</li>
           </ul>
           <a class="btn btn-secondary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" style="margin-top:auto" data-track-cta="pricing_builder_pack">Top up $25</a>
         </article>
 
-        <article class="card">
-          <div class="card-head"><h3>Scale Top-Up</h3><span class="status status-live">Live</span></div>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg></div>
+            <span class="status status-live"><i aria-hidden="true"></i>Live</span>
+          </div>
+          <h3>Scale Top-Up</h3>
           <p class="small muted">Larger non-expiring credit balance for high-volume keys.</p>
           <p class="balance num" style="font-size:2rem">$100 <span class="small muted" style="font-weight:400">credit pack</span></p>
           <ul class="check-list small">
@@ -88,15 +119,19 @@
           <a class="btn btn-secondary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" style="margin-top:auto" data-track-cta="pricing_scale_pack">Top up $100</a>
         </article>
 
-        <article class="card">
-          <div class="card-head"><h3>Team Pilot</h3><span class="status status-beta" data-product-badge="teamPilot">Pilot</span></div>
-          <p class="small muted">For engineering teams running production agents with written pilot goals.</p>
-          <p class="balance num" style="font-size:2rem">$149 <span class="small muted" style="font-weight:400">/ ws / mo + usage</span></p>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+            <span class="status status-beta" data-product-badge="teamPilot">Pilot</span>
+          </div>
+          <h3>Team Pilot</h3>
+          <p class="small muted">For engineering teams with written production pilot gates.</p>
+          <p class="balance num" style="font-size:2rem">$149 <span class="small muted" style="font-weight:400">/ ws / mo</span></p>
           <ul class="check-list small">
             <li>Shared workspace cap across all keys</li>
-            <li>Per-model cost-plus usage ledger (1.4&times; upstream)</li>
+            <li>Cost-plus usage ledger (1.4&times; upstream)</li>
             <li>Concierge onboarding &amp; failure testing</li>
-            <li>Custom invoicing &amp; pilot report</li>
+            <li>Manual invoicing &amp; pilot report</li>
           </ul>
           <a class="btn btn-primary btn-block" href="/contact-sales" style="margin-top:auto" data-track-cta="pricing_team_pilot">Talk to sales</a>
         </article>
@@ -107,24 +142,24 @@
   <!-- Usage & Cost Model -->
   <section class="section section-white" id="usage-model">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How billing is calculated</p>
-        <h2>Usage pricing, token classes, and platform charges</h2>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>How billing is calculated</span>
+        <h2>Usage pricing, token classes, and payment methods</h2>
       </div>
       <div class="grid-2">
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
           <h3>Current default vs cost-plus model pricing</h3>
           <p class="small muted">Gateway currently operates in <strong>flat mode</strong> by default at <code>$2.00 / 1M</code> combined input + output tokens across standard catalog models, while recording per-request upstream provider cost (<code>usd_micros_cost</code>) on every request row.</p>
-          <p class="small muted"><strong>Per-model cost-plus (1.4&times; mode):</strong> Frontier and reasoning models carry materially different upstream input, output, and cached-input rates (for example <code>$3.00 / $15.00</code> per 1M input/output tokens vs <code>$0.039 / $0.18</code> on lightweight models). In cost-plus mode, input tokens bill at upstream &times; <code>1.4</code>, output tokens bill at upstream output &times; <code>1.4</code>, and cached input tokens bill at <code>10%</code> of the marked-up input rate.</p>
-          <p class="small muted">Flat-rate routes may carry rate limits or model-catalog caps as upstream pricing changes; Team Pilot accounts can elect per-model cost-plus billing for full frontier catalog coverage.</p>
+          <p class="small muted"><strong>Per-model cost-plus (1.4&times; mode):</strong> In cost-plus mode, uncached input tokens bill at upstream &times; <code>1.4</code>, output tokens bill at upstream output &times; <code>1.4</code>, and cached input tokens bill at <code>10%</code> of the marked-up input rate.</p>
         </div>
-        <div class="card card-subtle">
-          <h3>Payment methods, receipts, expiration &amp; refunds</h3>
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg></div>
+          <h3>Payments, expiration, receipts &amp; refunds</h3>
           <ul class="check-list small">
-            <li><strong>Payment methods:</strong> Hosted crypto checkout via NOWPayments (300+ coins including USDC on Base/Ethereum, USDT, BTC, ETH, SOL, SUI) and direct verified wallet deposits (SUI &amp; Base/Ethereum USDC). Self-serve card checkout is not currently offered; Team Pilot &amp; enterprise pilots support manual invoicing.</li>
+            <li><strong>Payment methods:</strong> Hosted crypto checkout via NOWPayments (300+ coins) and direct verified wallet deposits (SUI &amp; Base/Ethereum USDC). Self-serve card checkout is not currently offered; Team Pilot supports manual invoicing.</li>
             <li><strong>Credit expiration:</strong> Purchased credit balances do not expire while your account remains active.</li>
-            <li><strong>Refunds &amp; cancellations:</strong> Unused prepaid balances from documented billing errors or unconsumed pilot deposits can be reviewed via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>; consumed token usage is non-refundable. Optional pilot agreements cancel at period end with no hidden penalty.</li>
-            <li><strong>Receipts &amp; taxes:</strong> Download per-order payment receipts from <a href="/account">Account</a> (JSON or printable HTML) and full micro-dollar statements via <code>GET /customer-api/ledger.csv</code>. Customer-side tax/VAT obligations depend on jurisdiction and are itemized on manual pilot invoices.</li>
+            <li><strong>Refunds &amp; receipts:</strong> Download per-order payment receipts from <a href="/account">Account</a> and CSV statements via <code>/customer-api/ledger.csv</code>. Billing errors can be reviewed via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</li>
           </ul>
         </div>
       </div>
@@ -134,12 +169,12 @@
   <!-- Real-logic Pricing Calculator -->
   <section class="section section-subtle" id="calculator">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Cost estimator</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Cost estimator</span>
         <h2>Estimate monthly spend with real pricing logic</h2>
         <p class="lead">Compare current default flat-rate billing ($2/1M combined tokens) against per-model cost-plus (1.4&times; upstream with 10% cached input rate).</p>
       </div>
-      <div class="card">
+      <div class="card card-static" data-reveal>
         <div class="grid-4">
           <div class="field">
             <label for="pc-model">Model tier (representative upstream)</label>
@@ -152,17 +187,32 @@
           <div class="field">
             <label for="pc-in">Monthly input tokens (millions)</label>
             <input id="pc-in" type="number" min="0" step="1" value="10">
+            <input id="pc-in-range" class="range-slider" type="range" min="0" max="200" step="1" value="10" aria-label="Monthly input tokens slider">
           </div>
           <div class="field">
             <label for="pc-out">Monthly output tokens (millions)</label>
             <input id="pc-out" type="number" min="0" step="1" value="3">
+            <input id="pc-out-range" class="range-slider" type="range" min="0" max="100" step="1" value="3" aria-label="Monthly output tokens slider">
           </div>
           <div class="field">
             <label for="pc-cache">Cached input share (%)</label>
             <input id="pc-cache" type="number" min="0" max="100" step="5" value="20">
+            <input id="pc-cache-range" class="range-slider" type="range" min="0" max="100" step="5" value="20" aria-label="Cached input share slider">
           </div>
         </div>
-        <div class="grid-3" style="margin-top:12px">
+
+        <div class="calc-meter-wrap">
+          <div class="calc-bar-row">
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem"><span>Flat $2 / 1M combined</span><strong class="num" id="pc-flat-bar-val">$26.00</strong></div>
+            <div class="calc-bar-track"><div class="calc-bar-fill" id="pc-flat-bar" style="width:100%"></div></div>
+          </div>
+          <div class="calc-bar-row">
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem"><span>Cost-plus (1.4&times; upstream, 10% cached input)</span><strong class="num" id="pc-markup-bar-val">$16.97</strong></div>
+            <div class="calc-bar-track"><div class="calc-bar-fill calc-bar-fill--brand" id="pc-markup-bar" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:8px">
           <div class="card card-subtle">
             <span class="small faint">Current flat rate ($2/1M combined)</span>
             <strong class="num" id="pc-flat-out" style="font-size:1.5rem">$26.00 / mo</strong>
@@ -171,7 +221,7 @@
           <div class="card card-subtle">
             <span class="small faint">Cost-plus (1.4&times; upstream, 10% cache)</span>
             <strong class="num" id="pc-markup-out" style="font-size:1.5rem">$16.97 / mo</strong>
-            <span class="small muted" id="pc-upstream-note">Upstream baseline: $12.12 · Platform margin: $4.85</span>
+            <span class="small muted" id="pc-upstream-note">Upstream baseline: $12.12 · Platform fee (0.4&times;): $4.85</span>
           </div>
           <div class="card card-subtle">
             <span class="small faint">Suggested cap &amp; plan</span>
@@ -186,10 +236,11 @@
   <!-- Comparison Table -->
   <section class="section section-white">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Plan comparison</h2>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Feature comparison</span>
+        <h2>Compare plans across capabilities</h2>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" data-reveal>
         <table class="spec" aria-label="Pricing plan comparison">
           <thead><tr><th>Capability</th><th>Developer ($0)</th><th>Credit Packs ($25 / $100)</th><th>Team Pilot ($149/ws/mo)</th><th>Enterprise Evaluation</th></tr></thead>
           <tbody>
@@ -208,13 +259,16 @@
   <!-- Pricing FAQ -->
   <section class="section section-subtle">
     <div class="wrap">
-      <div class="section-head"><h2>Pricing FAQ</h2></div>
-      <div class="faq-list">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>FAQ</span>
+        <h2>Pricing questions answered plainly</h2>
+      </div>
+      <div class="faq-list" data-reveal>
         <details open><summary>Can we use our own provider keys (BYOK) or self-host?</summary><p>Yes — Gateway can be deployed via its single-container Docker image using your own provider API keys. Hosted BYOK vaulting for multi-tenant cloud accounts is scoped during Team Pilot / Enterprise evaluations.</p></details>
         <details><summary>Do we have to buy a monthly subscription?</summary><p>No. Individual builders and top-up accounts pay zero recurring platform or seat fees. Team Pilot ($149/workspace/month) is optional for organizations that want pilot onboarding, cost-plus frontier access, and manual invoicing.</p></details>
         <details><summary>How do we pay if our procurement team cannot use crypto?</summary><p>Public self-serve top-ups use NOWPayments and direct SUI/USDC wallets. Teams needing traditional invoice procurement can <a href="/contact-sales">book a technical evaluation</a> for manual invoicing on Team Pilot and Enterprise pilots.</p></details>
       </div>
-      <div class="actions">
+      <div class="actions actions--center">
         <a class="btn btn-primary" href="/signup?intent=gateway">Start building</a>
         <a class="btn btn-secondary" href="/contact-sales">Talk to sales</a>
       </div>
@@ -223,9 +277,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/security">Security</a> · <a href="/legal/terms">Terms</a> · <a href="/contact-sales">Contact sales</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/product-status.js" defer></script>

@@ -33,7 +33,13 @@
     <div class="nav-cta">
       <span class="small faint hide-mobile" id="who"></span>
       <button class="btn btn-outline btn-sm" id="signout" type="button">Sign out</button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Workspace</h4><a href="/account">Account overview</a><a href="/product/gateway">Gateway</a><a href="/pricing">Pricing</a><a href="/security">Security</a><a href="/contact-sales">Book pilot</a></div>
   </div>
 </header>
 
@@ -122,9 +128,9 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
+  <div class="wrap foot-legal" style="margin-top:0;padding-top:0;border-top:0">
     <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/security">Security</a></span>
-    <span><a href="/status">System status</a></span>
+    <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
   </div>
 </footer>
 

@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/security">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,8 +23,17 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span><span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span></a>
+            <a href="/product/harness"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span><span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span></a>
+            <a href="/product/deploy"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span></a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Security</a></li>
@@ -31,72 +44,106 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/contact-sales">Talk to sales</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product &amp; Trust</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/security">Security architecture</a><a href="/status">System status</a><a href="/legal/subprocessors">Subprocessors</a></div>
+    <div class="nav-drawer-group"><h4>Legal &amp; Sales</h4><a href="/legal/dpa">DPA</a><a href="/legal/privacy">Privacy notice</a><a href="/contact-sales">Book evaluation</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Security</span></nav>
-      <p class="eyebrow">Trust &amp; procurement documentation</p>
-      <h1>Security architecture and data handling</h1>
-      <p class="lead">Plain facts about how Xlaunch Gateway and Agent Harness handle prompts, keys, caches, backups, and security reports. No third-party certification badges are displayed because none are claimed.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/status">View live Gateway status</a>
-        <a class="btn btn-secondary" href="/contact-sales">Plan a technical evaluation</a>
+  <section class="page-hero page-hero--split bg-grid-surface">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Security</span></nav>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Trust &amp; procurement documentation</span>
+        <h1>Security architecture and data handling</h1>
+        <p class="lead">Plain facts about how Xlaunch Gateway and Agent Harness handle prompts, keys, caches, backups, and security reports. No third-party certification badges are displayed because none are claimed.</p>
+        <div class="actions" style="margin-top:4px">
+          <a class="btn btn-primary" href="/status">View live Gateway status</a>
+          <a class="btn btn-secondary" href="/contact-sales">Plan a technical evaluation</a>
+        </div>
+      </div>
+
+      <div class="stage-bezel" data-reveal>
+        <div class="dark-frame" aria-label="Cryptographic & isolation posture summary">
+          <div class="dark-frame-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>security-posture.json</span></span>
+            <span class="status status-live"><i aria-hidden="true"></i>Audited 2026-10-21</span>
+          </div>
+          <div class="dark-frame-body">
+            <div class="console-card">
+              <span class="console-label">Secrets &amp; Key Cryptography</span>
+              <div class="console-meta">AES-256-GCM provider vault · SHA-256 + HMAC customer tokens · HMAC-SHA512 IPN</div>
+            </div>
+            <div class="console-card">
+              <span class="console-label">Payload Minimization</span>
+              <div class="console-meta">Metadata-only SQLite ledger (tokens, cost, status) — prompt bodies omitted</div>
+            </div>
+            <div class="console-card">
+              <span class="console-label">Security Contact</span>
+              <div class="console-meta">security@northlatchlabs.com · 2-day ack target · 30-day high/critical fix goal</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Data-Flow Diagram -->
+  <!-- Animated Data-Flow Diagram -->
   <section class="section section-subtle">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Architecture</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Architecture</span>
         <h2>Data flow and trust boundaries</h2>
         <p class="lead">Prompts stream through Gateway to upstream providers; analytics records token counts and costs, never raw prompt/completion bodies by default. Local Harness sessions stay on your host machine.</p>
       </div>
-      <figure class="card" style="padding:20px">
-        <svg viewBox="0 0 980 260" width="980" height="260" role="img" aria-label="Xlaunch data-flow diagram from developer client or local Harness over TLS to Xlaunch Gateway, storing metadata in SQLite and forwarding inference to upstream LLM providers." style="width:100%;height:auto">
-          <rect x="12" y="34" width="220" height="190" rx="10" fill="#F8FAFC" stroke="#D0D5DD" stroke-width="1.5"/>
-          <text x="28" y="64" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">1. CUSTOMER HOST</text>
-          <text x="28" y="90" fill="#101828" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">SDK / IDE / Harness</text>
-          <text x="28" y="114" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Landlock / ACL workspace</text>
-          <text x="28" y="134" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">~/.xlaunch JSONL logs (local)</text>
-          <text x="28" y="154" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Bearer sk-cp-… scoped key</text>
+      <div class="stage-bezel" data-reveal>
+        <figure class="card card-static" style="padding:20px;box-shadow:none;border-color:transparent">
+          <svg viewBox="0 0 980 260" width="980" height="260" role="img" aria-label="Xlaunch data-flow diagram from developer client or local Harness over TLS to Xlaunch Gateway, storing metadata in SQLite and forwarding inference to upstream LLM providers." style="width:100%;height:auto">
+            <rect x="12" y="34" width="220" height="190" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="28" y="64" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">1. CUSTOMER HOST</text>
+            <text x="28" y="90" fill="#0F172A" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">SDK / IDE / Harness</text>
+            <text x="28" y="114" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Landlock / ACL workspace</text>
+            <text x="28" y="134" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">~/.xlaunch JSONL logs (local)</text>
+            <text x="28" y="154" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Bearer sk-cp-… scoped key</text>
 
-          <line x1="232" y1="128" x2="310" y2="128" stroke="#0B6B4F" stroke-width="2"/>
-          <polygon points="310,128 300,122 300,134" fill="#0B6B4F"/>
-          <text x="248" y="116" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11">TLS</text>
+            <line class="svg-flow-line" x1="232" y1="128" x2="310" y2="128" stroke="#0B6B4F" stroke-width="2.2"/>
+            <polygon points="310,128 300,122 300,134" fill="#0B6B4F"/>
+            <text x="248" y="116" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TLS</text>
 
-          <rect x="312" y="20" width="356" height="220" rx="10" fill="#0B1220" stroke="#1E293B" stroke-width="1.5"/>
-          <text x="332" y="48" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11" font-weight="700">2. XLAUNCH GATEWAY</text>
-          <text x="332" y="74" fill="#F8FAFC" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">Auth, Budgets &amp; Failover Router</text>
-          <text x="332" y="98" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• SHA-256 + HMAC timing-safe key lookup</text>
-          <text x="332" y="118" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• Per-key allowlist + account cap enforcement</text>
-          <text x="332" y="138" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• AES-256-GCM encrypted upstream keys</text>
-          <rect x="332" y="156" width="316" height="68" rx="8" fill="#111C2E" stroke="#334155"/>
-          <text x="346" y="180" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11">SQLite Store (Metadata &amp; Ledger)</text>
-          <text x="346" y="200" fill="#CBD5E1" font-family="Geist Sans, sans-serif" font-size="11.5">Tokens, model, latency, cost — no prompt bodies</text>
+            <rect x="312" y="20" width="356" height="220" rx="10" fill="#0B1220" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="332" y="48" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11" font-weight="700">2. XLAUNCH GATEWAY</text>
+            <text x="332" y="74" fill="#F8FAFC" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">Auth, Budgets &amp; Failover Router</text>
+            <text x="332" y="98" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• SHA-256 + HMAC timing-safe key lookup</text>
+            <text x="332" y="118" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• Per-key allowlist + account cap enforcement</text>
+            <text x="332" y="138" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="12">• AES-256-GCM encrypted upstream keys</text>
+            <rect x="332" y="156" width="316" height="68" rx="8" fill="#111C2E" stroke="#334155"/>
+            <text x="346" y="180" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11">SQLite Store (Metadata &amp; Ledger)</text>
+            <text x="346" y="200" fill="#CBD5E1" font-family="Geist Sans, sans-serif" font-size="11.5">Tokens, model, latency, cost — no prompt bodies</text>
 
-          <line x1="668" y1="128" x2="746" y2="128" stroke="#0B6B4F" stroke-width="2"/>
-          <polygon points="746,128 736,122 736,134" fill="#0B6B4F"/>
-          <text x="684" y="116" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11">TLS</text>
+            <line class="svg-flow-line" x1="668" y1="128" x2="746" y2="128" stroke="#0B6B4F" stroke-width="2.2"/>
+            <polygon points="746,128 736,122 736,134" fill="#0B6B4F"/>
+            <text x="684" y="116" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="600">TLS</text>
 
-          <rect x="748" y="34" width="220" height="190" rx="10" fill="#F8FAFC" stroke="#D0D5DD" stroke-width="1.5"/>
-          <text x="764" y="64" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">3. UPSTREAM MODELS</text>
-          <text x="764" y="90" fill="#101828" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">Configured Providers</text>
-          <text x="764" y="114" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Filtered by key allowlist</text>
-          <text x="764" y="134" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Pre-stream failover on 429</text>
-          <text x="764" y="154" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">No mid-stream replay</text>
-        </svg>
-      </figure>
+            <rect x="748" y="34" width="220" height="190" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="764" y="64" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">3. UPSTREAM MODELS</text>
+            <text x="764" y="90" fill="#0F172A" font-family="Geist Sans, sans-serif" font-size="15" font-weight="600">Configured Providers</text>
+            <text x="764" y="114" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Filtered by key allowlist</text>
+            <text x="764" y="134" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">Pre-stream failover on 429</text>
+            <text x="764" y="154" fill="#475467" font-family="Geist Sans, sans-serif" font-size="12">No mid-stream replay</text>
+          </svg>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- Live Operational Status Snippet -->
-  <section class="section section-white" style="padding:48px 0">
+  <section class="section section-white" style="padding:52px 0">
     <div class="wrap">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap">
         <h2 style="font-size:1.5rem">Live Gateway status</h2>
@@ -109,76 +156,43 @@
   <!-- All 14 Procurement Security Q&As -->
   <section class="section section-subtle" id="audit-trail">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Procurement &amp; security questionnaire</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Procurement &amp; security questionnaire</span>
         <h2>Fourteen security questions answered plainly</h2>
       </div>
       <div class="grid-2">
-        <article class="card">
-          <h3>1. What data enters Xlaunch?</h3>
-          <p class="small muted">API inference requests (model, messages, tool schemas, parameters) sent to Gateway, account registration email, signed wallet ownership challenges or NOWPayments order metadata, and optional evaluation form details.</p>
-        </article>
-        <article class="card">
-          <h3>2. What is stored, and for how long?</h3>
-          <p class="small muted">Gateway stores account records, hashed credentials, encrypted provider keys, billing ledger rows (append-only for accounting), and request metadata pruned automatically by <code>REQUEST_ANALYTICS_RETENTION_DAYS</code> and <code>REQUEST_ANALYTICS_MAX_ROWS</code>.</p>
-        </article>
-        <article class="card">
-          <h3>3. Are prompts or responses logged by default?</h3>
-          <p class="small muted"><strong>No.</strong> Gateway’s <code>requests</code> analytics table records timestamp, platform, model ID, input/output token counts, latency, HTTP status, and micro-dollar charge/cost — not prompt or completion text. Caller IP/UA logging can also be disabled via <code>REQUEST_ANALYTICS_LOG_CLIENT=false</code>.</p>
-        </article>
-        <article class="card">
-          <h3>4. How does caching work?</h3>
-          <p class="small muted">Response caching and prompt compression are operator-configured features with explicit bypass headers. Truncated answers (<code>finish_reason: "length"</code>) are never cached or stored in idempotency replay.</p>
-        </article>
-        <article class="card">
-          <h3>5. Is cached data isolated between customers?</h3>
-          <p class="small muted">Customer accounts, API keys, ledger rows, NOWPayments invoices, and usage caps are strictly scoped by <code>customer_id</code> on every SQL query. For workloads requiring isolated in-memory response caches or zero cross-request caching, deploy the self-hosted Gateway container or disable response caching.</p>
-        </article>
-        <article class="card">
-          <h3>6. How are provider credentials protected?</h3>
-          <p class="small muted">Upstream provider keys are encrypted at rest with <code>AES-256-GCM</code> under <code>ENCRYPTION_KEY</code>. Local Agent Harness stores credentials in an owner-only file (<code>0600</code>) separate from settings and masks secret shapes in telemetry utilities.</p>
-        </article>
-        <article class="card">
-          <h3>7. Which subprocessors are used?</h3>
-          <p class="small muted">Northlatch Gateway infrastructure, Vercel (static <code>xlaunch.work</code> hosting), NOWPayments.io (when funding via hosted crypto checkout), Resend/SMTP (transactional verification mail), and configured upstream LLM providers. See the complete <a href="/legal/subprocessors">Subprocessors list</a>.</p>
-        </article>
-        <article class="card">
-          <h3>8. What encryption is used?</h3>
-          <p class="small muted">TLS 1.2+ in transit across <code>xlaunch.work</code> and <code>gateway.xlaunch.work</code>; <code>AES-256-GCM</code> for stored provider keys and key displays; <code>SHA-256</code> + <code>HMAC-SHA256</code> constant-time comparison for API keys; <code>HMAC-SHA512</code> verification for NOWPayments webhooks.</p>
-        </article>
-        <article class="card">
-          <h3>9. How are access and administrative actions controlled?</h3>
-          <p class="small muted">Customer sessions (<code>/customer-api/*</code>) are strictly isolated from operator admin routes (<code>/api/*</code>). Sensitive admin key-export endpoints require password re-verification with brute-force lockout, and public deployments can disable <code>/api/*</code> entirely via <code>DISABLE_ADMIN_SURFACE=true</code>.</p>
-        </article>
-        <article class="card">
-          <h3>10. How can a customer export or delete data?</h3>
-          <p class="small muted">Customers export their full statement anytime via <code>GET /customer-api/ledger.csv</code> or <a href="/account">Account</a>, revoke API keys or wallets immediately, and request full account deletion (which cascades keys, sessions, and challenges while preserving unmatched financial records as required) via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p>
-        </article>
-        <article class="card">
-          <h3>11. How are incidents communicated?</h3>
-          <p class="small muted">Live health and upstream readiness are published continuously on <a href="/status">/status</a> (backed by <code>/livez</code> and <code>/readyz</code>). Pilot and enterprise customers receive direct incident updates on their evaluation channel.</p>
-        </article>
-        <article class="card">
-          <h3>12. How can vulnerabilities be reported?</h3>
-          <p class="small muted">Email <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> with affected version/commit and reproduction details. Target response: acknowledgment within <strong>2 business days</strong> and fix/mitigation for high/critical findings within <strong>30 days</strong>.</p>
-        </article>
-        <article class="card">
-          <h3>13. What backup and recovery commitments exist?</h3>
-          <p class="small muted">Production deploys on GridFrames run an automated pre-swap SQLite volume tarball snapshot (<code>deploy-gridframes.sh</code>) with automatic rollback if post-deploy health, CORS, or customer-count gates fail. Custom RPO/RTO targets are scoped per contract.</p>
-        </article>
-        <article class="card">
-          <h3>14. Which deployment options and certifications apply?</h3>
-          <p class="small muted">Available today: multi-tenant hosted Cloud (<code>gateway.xlaunch.work</code>) or single-container self-hosted Docker Compose on Ubuntu/Linux. <strong>Certification status:</strong> Xlaunch completed an internal four-lane security audit on 2026-10-21 and runs continuous <code>npm audit</code> + CodeQL CI gates; we do <strong>not</strong> hold SOC 2 or ISO 27001 certifications today.</p>
-        </article>
+        <article class="card" data-reveal><div class="card-head"><h3>1. What data enters Xlaunch?</h3><span class="status">01</span></div><p class="small muted">API inference requests (model, messages, tool schemas, parameters) sent to Gateway, account registration email, signed wallet ownership challenges or NOWPayments order metadata, and optional evaluation form details.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>2. What is stored, and for how long?</h3><span class="status">02</span></div><p class="small muted">Gateway stores account records, hashed credentials, encrypted provider keys, billing ledger rows (append-only for accounting), and request metadata pruned automatically by <code>REQUEST_ANALYTICS_RETENTION_DAYS</code> and <code>REQUEST_ANALYTICS_MAX_ROWS</code>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>3. Are prompts or responses logged by default?</h3><span class="status">03</span></div><p class="small muted"><strong>No.</strong> Gateway’s <code>requests</code> analytics table records timestamp, platform, model ID, input/output token counts, latency, HTTP status, and micro-dollar charge/cost — not prompt or completion text. Caller IP/UA logging can also be disabled via <code>REQUEST_ANALYTICS_LOG_CLIENT=false</code>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>4. How does caching work?</h3><span class="status">04</span></div><p class="small muted">Response caching and prompt compression are operator-configured features with explicit bypass headers. Truncated answers (<code>finish_reason: "length"</code>) are never cached or stored in idempotency replay.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>5. Is cached data isolated between customers?</h3><span class="status">05</span></div><p class="small muted">Customer accounts, API keys, ledger rows, NOWPayments invoices, and usage caps are strictly scoped by <code>customer_id</code> on every SQL query. For workloads requiring isolated in-memory response caches or zero cross-request caching, deploy the self-hosted Gateway container or disable response caching.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>6. How are provider credentials protected?</h3><span class="status">06</span></div><p class="small muted">Upstream provider keys are encrypted at rest with <code>AES-256-GCM</code> under <code>ENCRYPTION_KEY</code>. Local Agent Harness stores credentials in an owner-only file (<code>0600</code>) separate from settings and masks secret shapes in telemetry utilities.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>7. Which subprocessors are used?</h3><span class="status">07</span></div><p class="small muted">Northlatch Gateway infrastructure, Vercel (static <code>xlaunch.work</code> hosting), NOWPayments.io (when funding via hosted crypto checkout), Resend/SMTP (transactional verification mail), and configured upstream LLM providers. See the complete <a href="/legal/subprocessors">Subprocessors list</a>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>8. What encryption is used?</h3><span class="status">08</span></div><p class="small muted">TLS 1.2+ in transit across <code>xlaunch.work</code> and <code>gateway.xlaunch.work</code>; <code>AES-256-GCM</code> for stored provider keys and key displays; <code>SHA-256</code> + <code>HMAC-SHA256</code> constant-time comparison for API keys; <code>HMAC-SHA512</code> verification for NOWPayments webhooks.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>9. How are access and administrative actions controlled?</h3><span class="status">09</span></div><p class="small muted">Customer sessions (<code>/customer-api/*</code>) are strictly isolated from operator admin routes (<code>/api/*</code>). Sensitive admin key-export endpoints require password re-verification with brute-force lockout, and public deployments can disable <code>/api/*</code> entirely via <code>DISABLE_ADMIN_SURFACE=true</code>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>10. How can a customer export or delete data?</h3><span class="status">10</span></div><p class="small muted">Customers export their full statement anytime via <code>GET /customer-api/ledger.csv</code> or <a href="/account">Account</a>, revoke API keys or wallets immediately, and request full account deletion (cascading keys, sessions, and challenges while preserving unmatched financial records as required) via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>11. How are incidents communicated?</h3><span class="status">11</span></div><p class="small muted">Live health and upstream readiness are published continuously on <a href="/status">/status</a> (backed by <code>/livez</code> and <code>/readyz</code>). Pilot and enterprise customers receive direct incident updates on their evaluation channel.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>12. How can vulnerabilities be reported?</h3><span class="status">12</span></div><p class="small muted">Email <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> with affected version/commit and reproduction details. Target response: acknowledgment within <strong>2 business days</strong> and fix/mitigation for high/critical findings within <strong>30 days</strong>.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>13. What backup and recovery commitments exist?</h3><span class="status">13</span></div><p class="small muted">Production deploys on GridFrames run an automated pre-swap SQLite volume tarball snapshot (<code>deploy-gridframes.sh</code>) with automatic rollback if post-deploy health, CORS, or customer-count gates fail. Custom RPO/RTO targets are scoped per contract.</p></article>
+        <article class="card" data-reveal><div class="card-head"><h3>14. Which deployment options and certifications apply?</h3><span class="status">14</span></div><p class="small muted">Available today: multi-tenant hosted Cloud (<code>gateway.xlaunch.work</code>) or single-container self-hosted Docker Compose on Ubuntu/Linux. <strong>Certification status:</strong> Xlaunch completed an internal four-lane security audit on 2026-10-21 and runs continuous <code>npm audit</code> + CodeQL CI gates; we do <strong>not</strong> hold SOC 2 or ISO 27001 certifications today.</p></article>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/status">Status</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/legal/dpa">DPA</a> · <a href="/legal/privacy">Privacy</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/enterprise.js" defer></script>

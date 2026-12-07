@@ -39,16 +39,25 @@
           </button>
           <div class="nav-menu" id="menu-product" hidden>
             <a href="/product/gateway">
-              <span class="menu-title">Gateway <span class="status status-live">Live</span></span>
-              <span class="menu-desc">Multi-model routing, budgets, and failover API</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span>
+                <span class="menu-desc">Multi-model routing, budgets, and failover API</span>
+              </span>
             </a>
             <a href="/product/harness">
-              <span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span>
-              <span class="menu-desc">Sandboxed local execution with approvals and replay</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span>
+                <span class="menu-desc">Sandboxed local execution with approvals and replay</span>
+              </span>
             </a>
             <a href="/product/deploy">
-              <span class="menu-title">Deploy <span class="status status-planned">Planned</span></span>
-              <span class="menu-desc">Hosted scheduled runners and availability roadmap</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Deploy <span class="status status-planned">Planned</span></span>
+                <span class="menu-desc">Hosted scheduled runners and availability roadmap</span>
+              </span>
             </a>
           </div>
         </li>
@@ -59,16 +68,25 @@
           </button>
           <div class="nav-menu" id="menu-solutions" hidden>
             <a href="/#solutions">
-              <span class="menu-title">Engineering teams</span>
-              <span class="menu-desc">Repair and verify code with bounded workspaces</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5 5 2 2 5-5a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Engineering teams</span>
+                <span class="menu-desc">Repair and verify code with bounded workspaces</span>
+              </span>
             </a>
             <a href="/enterprise">
-              <span class="menu-title">AI product teams</span>
-              <span class="menu-desc">Control application inference, failover, and cost</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">AI product teams</span>
+                <span class="menu-desc">Control application inference, failover, and cost</span>
+              </span>
             </a>
             <a href="/product/harness#workflow-research">
-              <span class="menu-title">Agencies &amp; operations</span>
-              <span class="menu-desc">Operate recurring workflows with audit records</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Agencies &amp; operations</span>
+                <span class="menu-desc">Operate recurring workflows with audit records</span>
+              </span>
             </a>
           </div>
         </li>
@@ -79,24 +97,39 @@
           </button>
           <div class="nav-menu" id="menu-dev" hidden>
             <a href="/#quickstart">
-              <span class="menu-title">Quickstarts</span>
-              <span class="menu-desc">OpenAI, Anthropic, Claude Code, Cursor, Codex CLI</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Quickstarts</span>
+                <span class="menu-desc">OpenAI, Anthropic, Claude Code, Cursor, Codex CLI</span>
+              </span>
             </a>
             <a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">
-              <span class="menu-title">API reference</span>
-              <span class="menu-desc">OpenAPI specification on gateway.xlaunch.work</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h6M8 11h6"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">API reference</span>
+                <span class="menu-desc">OpenAPI specification on gateway.xlaunch.work</span>
+              </span>
             </a>
             <a href="/models">
-              <span class="menu-title">Models</span>
-              <span class="menu-desc">Live catalog, tool support, and context windows</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Models</span>
+                <span class="menu-desc">Live catalog, tool support, and context windows</span>
+              </span>
             </a>
             <a href="/changelog">
-              <span class="menu-title">Changelog</span>
-              <span class="menu-desc">Dated Gateway and Harness release history</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Changelog</span>
+                <span class="menu-desc">Dated Gateway and Harness release history</span>
+              </span>
             </a>
             <a href="/status">
-              <span class="menu-title">System status</span>
-              <span class="menu-desc">Live /livez and /readyz upstream monitoring</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">System status</span>
+                <span class="menu-desc">Live /livez and /readyz upstream monitoring</span>
+              </span>
             </a>
           </div>
         </li>
@@ -108,20 +141,32 @@
           </button>
           <div class="nav-menu" id="menu-trust" hidden>
             <a href="/security">
-              <span class="menu-title">Security architecture</span>
-              <span class="menu-desc">Data flow, encryption, logging, and controls</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Security architecture</span>
+                <span class="menu-desc">Data flow, encryption, logging, and controls</span>
+              </span>
             </a>
             <a href="/legal/subprocessors">
-              <span class="menu-title">Subprocessors</span>
-              <span class="menu-desc">Infrastructure, payment, and provider scope</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Subprocessors</span>
+                <span class="menu-desc">Infrastructure, payment, and provider scope</span>
+              </span>
             </a>
             <a href="/legal/dpa">
-              <span class="menu-title">Data processing addendum</span>
-              <span class="menu-desc">Data handling commitments and export rights</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Data processing addendum</span>
+                <span class="menu-desc">Data handling commitments and export rights</span>
+              </span>
             </a>
             <a href="/legal/privacy">
-              <span class="menu-title">Privacy &amp; legal</span>
-              <span class="menu-desc">Privacy notice, terms, and acceptable use</span>
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Privacy &amp; legal</span>
+                <span class="menu-desc">Privacy notice, terms, and acceptable use</span>
+              </span>
             </a>
           </div>
         </li>
@@ -141,7 +186,7 @@
   <div class="nav-drawer" id="nav-drawer" hidden>
     <div class="nav-drawer-group">
       <h4>Product</h4>
-      <a href="/product/gateway">Gateway <span class="status status-live">Live</span></a>
+      <a href="/product/gateway">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></a>
       <a href="/product/harness">Agent Harness <span class="status status-beta">Beta</span></a>
       <a href="/product/deploy">Deploy <span class="status status-planned">Planned</span></a>
       <a href="/pricing">Pricing</a>
@@ -162,123 +207,173 @@
 
 <main id="main">
 
-  <!-- Section 1: Hero -->
-  <section class="hero">
+  <!-- Section 1: Hero (Asymmetric Split + Interactive Control Plane Specimen) -->
+  <section class="hero bg-grid-surface">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div>
-          <p class="eyebrow">THE CONTROL PLANE FOR PRODUCTION AI AGENTS</p>
-          <h1>Put AI agents to work. Keep production under control.</h1>
+          <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>The Control Plane for Production AI Agents</span>
         </div>
+        <h1>Put AI agents to work. Keep production under control.</h1>
         <p class="lead">Xlaunch combines policy-controlled agent execution, multi-model routing, spending limits, failover, and replayable operational records—so your team can move from promising demos to dependable workloads.</p>
         <div class="actions" style="margin-top:4px">
-          <a class="btn btn-primary" href="/signup?intent=gateway" data-track-cta="hero_start_building">Start building</a>
+          <a class="btn btn-primary" href="/signup?intent=gateway" data-track-cta="hero_start_building">
+            Start building
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
           <a class="btn btn-secondary" href="/contact-sales" data-track-cta="hero_book_demo">Book a technical demo</a>
         </div>
-        <p class="hero-support">Start with $5 in Gateway credit after email verification. No card required.</p>
+        <div class="hero-support">
+          <span class="hero-support-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            $5 Gateway credit on verified email
+          </span>
+          <span class="hero-support-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            No card or mandatory seat fee
+          </span>
+        </div>
       </div>
 
-      <figure class="dark-frame" aria-label="Sanitized Xlaunch control plane interface showing workspace approval policy, key spend boundary, and replayable verification record.">
-        <div class="dark-frame-bar">
-          <span>xlaunch-control-plane · workspace: acme-api</span>
-          <span class="status status-live">Live controls</span>
-        </div>
-        <div class="dark-frame-body">
-          <img src="/img/command-console.webp" alt="Xlaunch Gateway and Harness execution console view" width="960" height="540" style="width:100%;height:auto;border-radius:8px;border:1px solid #1E293B">
-          <div class="callout-list">
-            <div class="callout-item">
-              <span class="callout-num">1</span>
-              <div>
-                <div class="callout-title">Workspace &amp; approval policy</div>
-                <div class="callout-meta">preset: workspace-write · approval: ask (fail-closed)</div>
-                <div class="callout-desc">Model tool calls cannot touch files outside the workspace or run unapproved side effects.</div>
+      <div class="stage-bezel" data-reveal>
+        <div class="dark-frame" aria-label="Interactive Xlaunch control plane console specimen">
+          <div class="dark-frame-bar">
+            <span class="win-title">
+              <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>xlaunch-control-plane · workspace: acme-api</span>
+            </span>
+            <span class="status status-live" data-hero-upstreams><i aria-hidden="true"></i>Live controls</span>
+          </div>
+          <div class="dark-frame-body">
+            <!-- Panel 1: Interactive Fail-Closed Approval Gate -->
+            <div class="console-card">
+              <div class="console-row">
+                <span class="console-label">1 · Workspace &amp; fail-closed gate</span>
+                <span class="status status-live" id="hero-approval-badge">allowed-once</span>
+              </div>
+              <div class="console-title"><code>tool/call</code> · <code>bash("npm test")</code> inside <code>workspace-write</code></div>
+              <div class="console-meta" id="hero-approval-meta">approval/decided: allowed-once · vitest 15/15 passed</div>
+              <div class="console-actions">
+                <button class="mini-btn is-active" type="button" data-hero-approve aria-pressed="true">Simulate: Allow once</button>
+                <button class="mini-btn mini-btn--danger" type="button" data-hero-deny aria-pressed="false">Simulate: Deny (fail-closed)</button>
               </div>
             </div>
-            <div class="callout-item">
-              <span class="callout-num">2</span>
-              <div>
-                <div class="callout-title">Scoped key &amp; budget boundary</div>
-                <div class="callout-meta">sk-cp-…8f1a · allowed: claude-* · cap: 5,000,000 tok/mo</div>
-                <div class="callout-desc">Hard stop returns 429 before upstream dispatch; shared workspace cap spans every team key.</div>
+
+            <!-- Panel 2: Key & Workspace Spend Boundary -->
+            <div class="console-card">
+              <div class="console-row">
+                <span class="console-label">2 · Scoped key &amp; monthly spend cap</span>
+                <span class="console-meta" id="hero-cap-label">3,251,800 / 5,000,000 tokens</span>
+              </div>
+              <div class="cap-meter" role="progressbar" aria-label="Monthly key token cap usage" aria-valuemin="0" aria-valuemax="5000000" aria-valuenow="3251800">
+                <div class="cap-meter-fill" id="hero-cap-fill" style="width:65%"></div>
+              </div>
+              <div class="console-row">
+                <span class="small" style="color:var(--color-dark-muted)">Key <code>sk-cp-…8f1a</code> · allowlist: <code>claude-*</code></span>
+                <span class="small" style="color:var(--color-dark-muted)">Stops with <code>429</code> before upstream dispatch</span>
               </div>
             </div>
-            <div class="callout-item">
-              <span class="callout-num">3</span>
-              <div>
-                <div class="callout-title">Replayable run &amp; ledger record</div>
-                <div class="callout-meta">approval/decided: allowed-once · vitest 15/15 passed · debit $0.0012</div>
-                <div class="callout-desc">Every request charge, failover attempt, and JSONL session event can be inspected and exported as CSV.</div>
+
+            <!-- Panel 3: Micro-Dollar Route & Checkpoint Trace -->
+            <div class="console-card">
+              <div class="console-row">
+                <span class="console-label">3 · Request trace &amp; CSV audit record</span>
+                <span class="status status-beta">JSONL + CSV</span>
               </div>
+              <div class="console-meta" id="hero-trace-meta">200 OK · 184ms · X-Routed-Via: claude-sonnet-4-5 · -$0.0036 · checkpoint #413</div>
             </div>
           </div>
         </div>
-      </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Section 2: Compatibility strip -->
+  <!-- Section 2: Protocol & Runtime Compatibility Chip Bar -->
   <section class="compat-strip" aria-label="Supported protocols and platforms">
     <div class="wrap compat-inner">
       <span class="compat-label">Compatible with</span>
-      <span>OpenAI-compatible APIs</span>
-      <span>·</span>
-      <span>Anthropic-compatible APIs</span>
-      <span>·</span>
-      <span>Gemini &amp; Ollama wire formats</span>
-      <span>·</span>
-      <span>MCP</span>
-      <span>·</span>
-      <span>ACP</span>
-      <span>·</span>
-      <span>macOS (Beta)</span>
-      <span>·</span>
-      <span>Windows &amp; Linux CLI (Beta)</span>
+      <span class="proto-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+        OpenAI Chat &amp; Responses
+      </span>
+      <span class="proto-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 19L12 4l8 15M7.5 13h9"/></svg>
+        Anthropic &amp; Claude Code
+      </span>
+      <span class="proto-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z"/></svg>
+        Gemini &amp; Ollama APIs
+      </span>
+      <span class="proto-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>
+        MCP &amp; ACP
+      </span>
+      <span class="proto-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+        macOS · Linux · Windows CLI (Beta)
+      </span>
     </div>
   </section>
 
-  <!-- Section 3: Problem and consequence -->
+  <!-- Section 3: Problem and Consequence (Centered Optical Header + Icon-Framed Bento) -->
   <section class="section section-white" id="problem">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Operational reality</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Operational reality</span>
         <h2>Autonomy is easy to demo. Difficult to operate.</h2>
         <p class="lead">Agent failures rarely look like ordinary chat errors. A run can repeat tool calls, exceed its budget, encounter a provider outage, or make changes that are difficult to reconstruct. Xlaunch makes execution bounded, observable, and reviewable.</p>
       </div>
       <div class="grid-3">
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
           <h3>Control execution</h3>
-          <p class="muted">Run agents inside defined workspace and permission boundaries, with approval policies for sensitive actions.</p>
-          <a class="card-link" href="/product/harness#boundaries">Inspect workspace boundaries &rarr;</a>
+          <p class="muted">Run agents inside defined workspace and permission boundaries, with fail-closed approval policies for sensitive commands and files.</p>
+          <div class="mini-telemetry">preset: workspace-write · enforcement: full</div>
+          <a class="card-link" href="/product/harness#boundaries">Inspect workspace boundaries <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
           <h3>Control spending</h3>
-          <p class="muted">Apply budgets and usage visibility at the appropriate key, workspace, or workload level.</p>
-          <a class="card-link" href="/product/gateway#budgets">Inspect budget enforcement &rarr;</a>
+          <p class="muted">Enforce per-key token caps, model allowlists, and shared workspace budgets before a single token reaches an upstream provider.</p>
+          <div class="mini-telemetry">429 client_profile_cap_reached · $0 leaked</div>
+          <a class="card-link" href="/product/gateway#budgets">Inspect budget enforcement <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </div>
           <h3>Preserve evidence</h3>
-          <p class="muted">Inspect requests, tool activity, tests, costs, and checkpoints instead of relying on a polished summary.</p>
-          <a class="card-link" href="/security#audit-trail">Inspect audit &amp; replay records &rarr;</a>
+          <p class="muted">Inspect micro-dollar request charges, upstream costs, tool activity, tests, and JSONL checkpoints instead of trusting a summary.</p>
+          <div class="mini-telemetry">SessionEvent JSONL + GET /ledger.csv</div>
+          <a class="card-link" href="/security#audit-trail">Inspect audit &amp; replay records <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Product demonstration -->
-  <section class="section section-dark" id="demonstrations">
+  <!-- Section 4: Dark Interactive Walkthrough Stage (Centered Header + Sliding Tabs + Live Simulations) -->
+  <section class="section section-dark bg-grid-dark" id="demonstrations">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Operational walkthroughs</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Operational walkthroughs</span>
         <h2>See what happened. Understand why. Intervene when it matters.</h2>
+        <p class="lead">Step through documented test scenarios directly in the browser to inspect fail-closed approvals, pre-stream failover, and micro-dollar exports.</p>
       </div>
 
       <div data-tabset="demo">
-        <div class="tabs-bar" role="tablist" aria-label="Product demonstrations">
-          <button class="tab-btn" type="button" role="tab" id="tab-demo-1" aria-controls="panel-demo-1" aria-selected="true" tabindex="0">Supervise a run</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-demo-2" aria-controls="panel-demo-2" aria-selected="false" tabindex="-1">Handle provider failure</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-demo-3" aria-controls="panel-demo-3" aria-selected="false" tabindex="-1">Review the evidence</button>
+        <div class="tabs-wrap-center">
+          <div class="tabs-bar" role="tablist" aria-label="Product demonstrations">
+            <button class="tab-btn" type="button" role="tab" id="tab-demo-1" aria-controls="panel-demo-1" aria-selected="true" tabindex="0">Supervise a run</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-demo-2" aria-controls="panel-demo-2" aria-selected="false" tabindex="-1">Handle provider failure</button>
+            <button class="tab-btn" type="button" role="tab" id="tab-demo-3" aria-controls="panel-demo-3" aria-selected="false" tabindex="-1">Review the evidence</button>
+          </div>
         </div>
 
+        <!-- Tab 1: Interactive JSONL Supervision Stepper -->
         <div class="tab-panel" id="panel-demo-1" role="tabpanel" aria-labelledby="tab-demo-1">
           <div class="grid-2">
             <div class="card">
@@ -286,20 +381,27 @@
                 <h3>Workspace boundary &amp; fail-closed approvals</h3>
                 <span class="status status-beta">Beta · v0.3.0-beta.5</span>
               </div>
-              <p class="muted">Before editing files or running shell commands outside a read-only preset, the Harness emits an <code>approval/asked</code> event and pauses until a human grants <code>allowed-once</code> or declines. Sensitive credential paths are fenced from reads unless explicitly permitted.</p>
-              <a class="card-link" href="/product/harness#how-supervision-works" style="color:var(--color-accent)">How this test works &rarr;</a>
+              <p class="muted">Before running shell commands or reading fenced paths, Agent Harness emits an <code>approval/asked</code> event and waits until a human grants <code>allowed-once</code> or denies. Step through the documented <code>SessionEvent</code> trace:</p>
+              <div class="console-actions">
+                <button class="mini-btn" type="button" data-sim-step="0" aria-pressed="false">1. Sandbox</button>
+                <button class="mini-btn" type="button" data-sim-step="1" aria-pressed="false">2. Intercept</button>
+                <button class="mini-btn is-active" type="button" data-sim-step="2" aria-pressed="true">3. Approve</button>
+                <button class="mini-btn" type="button" data-sim-step="3" aria-pressed="false">4. Verify</button>
+                <button class="mini-btn" type="button" id="sim-step-next">Next event &rarr;</button>
+              </div>
+              <p class="console-meta" id="sim-step-caption" style="margin-top:4px">Step 3/4: Reviewer inspects command and clicks Allow once (`allowed-once`).</p>
+              <a class="card-link" href="/product/harness#how-supervision-works" style="color:var(--color-accent-bright)">How supervision works <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>SessionEvent JSONL (documented format)</span><span>workspace: acme-checkout</span></div>
-              <pre>{"type":"sandbox/mode","preset":"workspace-write","enforcement":"full"}
-{"type":"tool/call","callId":"call_01","tool":"fs.edit","path":"src/total.ts"}
-{"type":"approval/asked","callId":"call_01","tool":"bash","cmd":"npm test"}
-{"type":"approval/decided","callId":"call_01","outcome":"allowed-once"}
-{"type":"tool/result","callId":"call_01","exitCode":0,"summary":"14/14 passed"}</pre>
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar"><span>SessionEvent JSONL (documented schema)</span><span>workspace: acme-checkout</span></div>
+                <pre class="code-lines"><span class="code-line" data-jsonl-line>{<span class="tok-prop">"type"</span>:<span class="tok-str">"sandbox/mode"</span>,<span class="tok-prop">"preset"</span>:<span class="tok-str">"workspace-write"</span>,<span class="tok-prop">"enforcement"</span>:<span class="tok-str">"full"</span>}</span><span class="code-line" data-jsonl-line>{<span class="tok-prop">"type"</span>:<span class="tok-str">"tool/call"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"tool"</span>:<span class="tok-str">"fs.edit"</span>,<span class="tok-prop">"path"</span>:<span class="tok-str">"src/total.ts"</span>}</span><span class="code-line" data-jsonl-line>{<span class="tok-prop">"type"</span>:<span class="tok-str">"approval/asked"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"tool"</span>:<span class="tok-str">"bash"</span>,<span class="tok-prop">"cmd"</span>:<span class="tok-str">"npm test"</span>}</span><span class="code-line is-highlighted" data-jsonl-line>{<span class="tok-prop">"type"</span>:<span class="tok-str">"approval/decided"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"outcome"</span>:<span class="tok-str">"allowed-once"</span>}</span><span class="code-line" data-jsonl-line>{<span class="tok-prop">"type"</span>:<span class="tok-str">"tool/result"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"exitCode"</span>:<span class="tok-num">0</span>,<span class="tok-prop">"summary"</span>:<span class="tok-str">"14/14 passed"</span>}</span></pre>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- Tab 2: Interactive 429 Failover & Mid-Stream Simulator -->
         <div class="tab-panel" id="panel-demo-2" role="tabpanel" aria-labelledby="tab-demo-2" hidden>
           <div class="grid-2">
             <div class="card">
@@ -307,20 +409,46 @@
                 <h3>Pre-stream failover on upstream 429</h3>
                 <span class="status status-live">Documented integration test</span>
               </div>
-              <p class="muted">This panel illustrates <code>failover.demo.test.ts</code> (a documented test scenario with stubbed upstream HTTP responses, not live production telemetry). When upstream key A returns <code>429</code> before headers flush, Gateway benches key A and completes the turn on healthy key B with <code>200 OK</code>.</p>
-              <a class="card-link" href="/product/gateway#failover-test" style="color:var(--color-accent)">How this test works &rarr;</a>
+              <p class="muted">Simulates <code>failover.demo.test.ts</code> (stubbed upstream responses, not live telemetry). Pre-stream <code>429</code>/<code>5xx</code> errors rotate transparently before bytes flush; mid-stream drops emit an explicit error instead of duplicating work.</p>
+              <div class="console-actions">
+                <button class="mini-btn is-active" type="button" id="sim-run-429">Simulate upstream 429</button>
+                <button class="mini-btn" type="button" id="sim-run-midstream">Test committed stream error</button>
+                <button class="mini-btn" type="button" id="sim-reset">Reset</button>
+              </div>
+              <a class="card-link" href="/product/gateway#failover-test" style="color:var(--color-accent-bright)">Inspect integration test details <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>failover.demo.test.ts trace</span><span>pre-stream boundary</span></div>
-              <pre>attempt=0 provider_key=key_a status=429 action=cooldown_and_retry
-attempt=1 provider_key=key_b status=200 action=commit_response
-response_header: X-Routed-Via: groq/llama-3.1-8b-instant
-response_header: X-Fallback-Attempts: 1
-assert: key_a tried before key_b; client received single 200 OK</pre>
+            <div class="stage-bezel">
+              <div class="dark-frame">
+                <div class="dark-frame-bar"><span>failover.demo.test.ts trace</span><span>pre-stream boundary</span></div>
+                <div class="dark-frame-body">
+                  <div class="sim-topology">
+                    <div class="sim-node" id="sim-node-router">
+                      <span class="console-label">Router</span>
+                      <strong style="color:#F8FAFC;font-size:0.875rem">Xlaunch Gateway</strong>
+                      <span class="small" style="color:var(--color-dark-muted)">Key pool cooldown</span>
+                    </div>
+                    <div class="sim-node" id="sim-node-keya">
+                      <span class="console-label">Upstream A</span>
+                      <strong style="color:#F8FAFC;font-size:0.875rem">provider_key=key_a</strong>
+                      <span class="status status-live" id="sim-keya-badge">Primary healthy</span>
+                    </div>
+                    <div class="sim-node" id="sim-node-keyb">
+                      <span class="console-label">Upstream B</span>
+                      <strong style="color:#F8FAFC;font-size:0.875rem">provider_key=key_b</strong>
+                      <span class="status status-beta" id="sim-keyb-badge">Standby</span>
+                    </div>
+                  </div>
+                  <div class="console-card" style="background:var(--color-dark-well)">
+                    <span class="console-label">Execution trace</span>
+                    <div class="console-meta" id="sim-failover-log">idle · Click "Simulate upstream 429" to replay failover.demo.test.ts trace</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- Tab 3: Interactive Micro-Dollar Ledger & CSV Export Toggle -->
         <div class="tab-panel" id="panel-demo-3" role="tabpanel" aria-labelledby="tab-demo-3" hidden>
           <div class="grid-2">
             <div class="card">
@@ -328,14 +456,38 @@ assert: key_a tried before key_b; client received single 200 OK</pre>
                 <h3>Per-request cost, route, and CSV ledger</h3>
                 <span class="status status-live">Live</span>
               </div>
-              <p class="muted">Every proxied request records token counts, <code>usd_micros_charged</code>, <code>usd_micros_cost</code>, model route, and HTTP outcome without storing prompt or completion bodies by default. Customers can export their statement directly via <code>GET /customer-api/ledger.csv</code>.</p>
-              <a class="card-link" href="/product/gateway#sample-ledger" style="color:var(--color-accent)">How this test works &rarr;</a>
+              <p class="muted">Every proxied turn records token counts, <code>usd_micros_charged</code>, <code>usd_micros_cost</code>, model route, and HTTP status without persisting prompt bodies. Export full history via <code>GET /customer-api/ledger.csv</code>.</p>
+              <div class="console-actions">
+                <button class="mini-btn is-active" type="button" id="ev-view-table">Structured ledger view</button>
+                <button class="mini-btn" type="button" id="ev-view-csv">RFC-4180 CSV export</button>
+              </div>
+              <a class="card-link" href="/product/gateway#sample-ledger" style="color:var(--color-accent-bright)">View sample billing statement <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>GET /customer-api/ledger.csv</span><span>RFC-4180 export</span></div>
-              <pre>id,created_at,kind,reason,input_tokens,output_tokens,usd_micros,signed_usd
+            <div class="stage-bezel">
+              <div class="code-panel" id="ev-panel-table">
+                <div class="code-panel-bar"><span>billing_ledger · metadata only</span><span>prompt_body: omitted</span></div>
+                <div class="dark-frame-body" style="padding:12px">
+                  <div class="console-card">
+                    <div class="console-row"><span class="console-meta">#412 · credit</span><span class="status status-live">+$25.000000</span></div>
+                    <div class="small" style="color:var(--color-dark-muted)">NOWPayments crypto top-up (USDCBASE) · 2026-12-07 19:40:12 UTC</div>
+                  </div>
+                  <div class="console-card">
+                    <div class="console-row"><span class="console-meta">#413 · debit (claude-sonnet-4-5)</span><span class="status status-beta">-$0.003600</span></div>
+                    <div class="small" style="color:var(--color-dark-muted)">1,420 in · 380 out · upstream_cost recorded · HTTP 200</div>
+                  </div>
+                </div>
+              </div>
+              <div class="code-panel" id="ev-panel-csv" hidden>
+                <div class="code-panel-bar">
+                  <span>GET /customer-api/ledger.csv</span>
+                  <button class="copy" type="button" data-copy="id,created_at,kind,reason,input_tokens,output_tokens,usd_micros,signed_usd
 412,2026-12-07 19:40:12,credit,NOWPayments crypto top-up (USDCBASE),0,0,25000000,25.000000
-413,2026-12-07 19:42:08,debit,inference,1420,380,3600,-0.003600</pre>
+413,2026-12-07 19:42:08,debit,inference,1420,380,3600,-0.003600"><span data-copy-label>Copy CSV</span></button>
+                </div>
+                <pre><span class="tok-cmt">id,created_at,kind,reason,input_tokens,output_tokens,usd_micros,signed_usd</span>
+<span class="tok-num">412</span>,2026-12-07 19:40:12,<span class="tok-str">credit</span>,NOWPayments crypto top-up (USDCBASE),<span class="tok-num">0</span>,<span class="tok-num">0</span>,<span class="tok-num">25000000</span>,<span class="tok-num">25.000000</span>
+<span class="tok-num">413</span>,2026-12-07 19:42:08,<span class="tok-str">debit</span>,inference,<span class="tok-num">1420</span>,<span class="tok-num">380</span>,<span class="tok-num">3600</span>,<span class="tok-num">-0.003600</span></pre>
+              </div>
             </div>
           </div>
         </div>
@@ -343,67 +495,119 @@ assert: key_a tried before key_b; client received single 200 OK</pre>
     </div>
   </section>
 
-  <!-- Section 5: Platform explanation -->
+  <!-- Section 5: Platform Architecture Ladder (Centered Header + Animated SVG Diagram + 3 Pillars) -->
   <section class="section section-subtle" id="platform">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Platform architecture</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Platform architecture</span>
         <h2>From first API request to controlled agent execution</h2>
+        <p class="lead">Adopt the live Gateway API in minutes with your existing SDKs, add the sandboxed local Harness where tool execution lives, and review our planned hosted runner roadmap separately.</p>
       </div>
+
+      <!-- Animated Control Plane Topology SVG -->
+      <div class="stage-bezel" style="margin-bottom:32px" data-reveal>
+        <div class="card card-static" style="padding:20px;box-shadow:none;border-color:transparent">
+          <svg viewBox="0 0 980 210" width="980" height="210" role="img" aria-label="Xlaunch Control Plane architecture diagram showing SDK and Harness requests flowing over TLS through Xlaunch Gateway policy checks, spend limits, and failover routing to upstream LLM providers." style="width:100%;height:auto">
+            <rect x="10" y="24" width="240" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="28" y="54" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">01 · WORKLOAD &amp; SANDBOX</text>
+            <text x="28" y="80" fill="#0F172A" font-family="Geist Sans, sans-serif" font-size="16" font-weight="650">SDKs &amp; Agent Harness</text>
+            <text x="28" y="106" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">OpenAI, Anthropic, Claude Code</text>
+            <text x="28" y="128" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">Landlock / ACL filesystem walls</text>
+            <text x="28" y="150" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">Local JSONL session checkpoints</text>
+
+            <line class="svg-flow-line" x1="250" y1="105" x2="342" y2="105" stroke="#0B6B4F" stroke-width="2.2"/>
+            <polygon points="344,105 334,99 334,111" fill="#0B6B4F"/>
+            <text x="266" y="92" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="600">sk-cp-…</text>
+
+            <rect x="346" y="12" width="318" height="186" rx="12" fill="#0B1220" stroke="#1E293B" stroke-width="1.5"/>
+            <text x="368" y="42" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11" font-weight="700">02 · XLAUNCH GATEWAY (LIVE)</text>
+            <text x="368" y="68" fill="#F8FAFC" font-family="Geist Sans, sans-serif" font-size="16" font-weight="650">Policy, Budgets &amp; Failover</text>
+            <rect x="368" y="84" width="274" height="38" rx="7" fill="#111C2E" stroke="#334155"/>
+            <text x="380" y="107" fill="#E2E8F0" font-family="Geist Mono, monospace" font-size="11.5">Allowlist &rarr; Key Cap &rarr; Workspace Cap</text>
+            <rect x="368" y="132" width="274" height="46" rx="7" fill="#111C2E" stroke="#334155"/>
+            <text x="380" y="152" fill="#6EE7B7" font-family="Geist Mono, monospace" font-size="11">Pre-stream failover · CSV ledger</text>
+            <text x="380" y="169" fill="#94A3B8" font-family="Geist Sans, sans-serif" font-size="11">No prompt bodies stored by default</text>
+
+            <line class="svg-flow-line" x1="664" y1="105" x2="754" y2="105" stroke="#0B6B4F" stroke-width="2.2"/>
+            <polygon points="756,105 746,99 746,111" fill="#0B6B4F"/>
+            <text x="688" y="92" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="600">AES-256</text>
+
+            <rect x="758" y="24" width="212" height="162" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <text x="774" y="54" fill="#0B6B4F" font-family="Geist Mono, monospace" font-size="11" font-weight="700">03 · UPSTREAM POOL</text>
+            <text x="774" y="80" fill="#0F172A" font-family="Geist Sans, sans-serif" font-size="16" font-weight="650">16+ Model Providers</text>
+            <text x="774" y="106" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">OpenAI, Anthropic, Gemini</text>
+            <text x="774" y="128" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">99+ catalog models routed</text>
+            <text x="774" y="150" fill="#475569" font-family="Geist Sans, sans-serif" font-size="12.5">Healthy key auto-rotation</text>
+          </svg>
+        </div>
+      </div>
+
       <div class="grid-3">
-        <article class="card">
-          <div class="card-head">
-            <h3>Gateway</h3>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg>
+            </div>
             <span class="status status-live" data-product-badge="gateway"><i aria-hidden="true"></i>Live</span>
           </div>
-          <p class="muted">Connect supported models and providers through one API, with routing, usage controls, and compatibility for existing development tools.</p>
+          <h3>Gateway</h3>
+          <p class="muted">Connect supported models and providers through one API, with scoped budgets, allowlists, failover, and full compatibility for existing dev tools.</p>
           <a class="btn btn-primary" href="/product/gateway" style="margin-top:auto">Explore Gateway</a>
         </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Harness</h3>
-            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg>
+            </div>
+            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta</span>
           </div>
-          <p class="muted">Give agents a real workspace, tools, checkpoints, and verification workflows while retaining human supervision.</p>
-          <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Harness</a>
+          <h3>Agent Harness</h3>
+          <p class="muted">Run coding and operational agents inside bounded local environments with 21 tools, fail-closed approvals, verification checks, and replayable records.</p>
+          <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Agent Harness</a>
         </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Deploy</h3>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </div>
             <span class="status status-planned" data-product-badge="deploy"><i aria-hidden="true"></i>Planned</span>
           </div>
-          <p class="muted">Run scheduled or remote workloads with explicit availability, infrastructure, and operational documentation.</p>
-          <a class="btn btn-tertiary" href="/product/deploy" style="margin-top:auto;border:1px solid var(--color-border)">View Deploy status</a>
+          <h3>Deploy</h3>
+          <p class="muted">Hosted scheduled agent runners with secrets management and concurrency limits. Not yet generally available; scoped only with pilot partners.</p>
+          <a class="btn btn-secondary" href="/product/deploy" style="margin-top:auto">View Deploy availability</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 6: Integration quickstart -->
+  <!-- Section 6: Developer Quickstart Workbench (Centered Header + Sliding 6-Tab IDE) -->
   <section class="section section-white" id="quickstart">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Integration guide</p>
-        <h2>Start with the code you already have</h2>
-        <p class="lead">Inspect prerequisites, key placement, expected responses, and error handling below before creating an account.</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Developer quickstart</span>
+        <h2>Connect your first client in minutes</h2>
+        <p class="lead">Switch base URL and API key without rewriting your agent logic. Verify keys from your <a href="/account">Account</a> page or CLI.</p>
       </div>
 
       <div data-tabset="quickstart">
-        <div class="tabs-bar" role="tablist" aria-label="SDK and tool quickstarts">
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-openai" aria-controls="qs-panel-openai" aria-selected="true" tabindex="0" data-integration="openai-sdk">OpenAI SDK</button>
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-anthropic" aria-controls="qs-panel-anthropic" aria-selected="false" tabindex="-1" data-integration="anthropic-sdk">Anthropic SDK</button>
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-claude" aria-controls="qs-panel-claude" aria-selected="false" tabindex="-1" data-integration="claude-code">Claude Code</button>
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-cursor" aria-controls="qs-panel-cursor" aria-selected="false" tabindex="-1" data-integration="cursor">Cursor</button>
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-codex" aria-controls="qs-panel-codex" aria-selected="false" tabindex="-1" data-integration="codex-cli">Codex CLI</button>
-          <button class="tab-btn" type="button" role="tab" id="qs-tab-curl" aria-controls="qs-panel-curl" aria-selected="false" tabindex="-1" data-integration="curl">cURL</button>
+        <div class="tabs-wrap-center">
+          <div class="tabs-bar" role="tablist" aria-label="SDK and tool quickstarts">
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-openai" aria-controls="qs-panel-openai" aria-selected="true" tabindex="0" data-integration="openai-sdk">OpenAI SDK</button>
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-anthropic" aria-controls="qs-panel-anthropic" aria-selected="false" tabindex="-1" data-integration="anthropic-sdk">Anthropic SDK</button>
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-claude" aria-controls="qs-panel-claude" aria-selected="false" tabindex="-1" data-integration="claude-code">Claude Code</button>
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-cursor" aria-controls="qs-panel-cursor" aria-selected="false" tabindex="-1" data-integration="cursor">Cursor</button>
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-codex" aria-controls="qs-panel-codex" aria-selected="false" tabindex="-1" data-integration="codex-cli">Codex CLI</button>
+            <button class="tab-btn" type="button" role="tab" id="qs-tab-curl" aria-controls="qs-panel-curl" aria-selected="false" tabindex="-1" data-integration="curl">cURL</button>
+          </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-openai" role="tabpanel" aria-labelledby="qs-tab-openai">
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>OpenAI Python SDK</span><button class="copy" type="button" data-integration="openai-sdk" data-copy="from openai import OpenAI
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>quickstart_openai.py</span></span>
+                  <button class="copy" type="button" data-integration="openai-sdk" data-copy="from openai import OpenAI
 
 client = OpenAI(
     base_url=&quot;https://gateway.xlaunch.work/v1&quot;,
@@ -414,34 +618,42 @@ resp = client.chat.completions.create(
     model=&quot;auto&quot;,
     messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply READY&quot;}],
 )
-print(resp.choices[0].message.content)"><span data-copy-label>Copy</span></button></div>
-              <pre>from openai import OpenAI
+print(resp.choices[0].message.content)"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-kw">from</span> openai <span class="tok-kw">import</span> OpenAI
 
-client = OpenAI(
-    base_url="https://gateway.xlaunch.work/v1",
-    api_key="sk-cp-YOUR_KEY",
+client = <span class="tok-fn">OpenAI</span>(
+    <span class="tok-prop">base_url</span>=<span class="tok-str">"https://gateway.xlaunch.work/v1"</span>,
+    <span class="tok-prop">api_key</span>=<span class="tok-str">"sk-cp-YOUR_KEY"</span>,
 )
 
-resp = client.chat.completions.create(
-    model="auto",
-    messages=[{"role": "user", "content": "Reply READY"}],
+resp = client.chat.completions.<span class="tok-fn">create</span>(
+    <span class="tok-prop">model</span>=<span class="tok-str">"auto"</span>,
+    <span class="tok-prop">messages</span>=[{<span class="tok-str">"role"</span>: <span class="tok-str">"user"</span>, <span class="tok-str">"content"</span>: <span class="tok-str">"Reply READY"</span>}],
 )
-print(resp.choices[0].message.content)</pre>
+<span class="tok-fn">print</span>(resp.choices[<span class="tok-num">0</span>].message.content)</pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
-              <p class="small muted"><strong>Prerequisites:</strong> Python <code>openai&gt;=1.0</code> and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>). Obtain keys in <a href="/account#ky-h">Account &rarr; API keys</a>.</p>
-              <p class="small muted"><strong>Expected response (200 OK):</strong> Standard <code>chat.completion</code> JSON with <code>usage</code> counts and <code>X-Routed-Via</code> header.</p>
-              <p class="small muted"><strong>Common errors:</strong> <code>401</code> invalid key · <code>402</code> balance exhausted · <code>403 model_not_allowed</code> key allowlist mismatch · <code>429</code> key or workspace token cap reached.</p>
-              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference &rarr;</a>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">HTTP 200 OK</span>
+              </div>
+              <p class="small muted"><strong>Prerequisites:</strong> Python <code>openai&gt;=1.0</code> and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>). Mint scoped keys in <a href="/account#ky-h">Account &rarr; API keys</a>.</p>
+              <p class="small muted"><strong>Expected response:</strong> Standard <code>chat.completion</code> JSON with <code>usage</code> counts and <code>X-Routed-Via</code> header.</p>
+              <div class="mini-telemetry">401 auth · 402 $0 credit · 403 allowlist · 429 cap reached</div>
+              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-anthropic" role="tabpanel" aria-labelledby="qs-tab-anthropic" hidden>
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>Anthropic Python SDK</span><button class="copy" type="button" data-integration="anthropic-sdk" data-copy="import anthropic
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>quickstart_anthropic.py</span></span>
+                  <button class="copy" type="button" data-integration="anthropic-sdk" data-copy="import anthropic
 
 client = anthropic.Anthropic(
     base_url=&quot;https://gateway.xlaunch.work&quot;,
@@ -453,109 +665,146 @@ msg = client.messages.create(
     max_tokens=128,
     messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply READY&quot;}],
 )
-print(msg.content[0].text)"><span data-copy-label>Copy</span></button></div>
-              <pre>import anthropic
+print(msg.content[0].text)"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-kw">import</span> anthropic
 
-client = anthropic.Anthropic(
-    base_url="https://gateway.xlaunch.work",
-    api_key="sk-cp-YOUR_KEY",
+client = anthropic.<span class="tok-fn">Anthropic</span>(
+    <span class="tok-prop">base_url</span>=<span class="tok-str">"https://gateway.xlaunch.work"</span>,
+    <span class="tok-prop">api_key</span>=<span class="tok-str">"sk-cp-YOUR_KEY"</span>,
 )
 
-msg = client.messages.create(
-    model="claude-sonnet-4-5",
-    max_tokens=128,
-    messages=[{"role": "user", "content": "Reply READY"}],
+msg = client.messages.<span class="tok-fn">create</span>(
+    <span class="tok-prop">model</span>=<span class="tok-str">"claude-sonnet-4-5"</span>,
+    <span class="tok-prop">max_tokens</span>=<span class="tok-num">128</span>,
+    <span class="tok-prop">messages</span>=[{<span class="tok-str">"role"</span>: <span class="tok-str">"user"</span>, <span class="tok-str">"content"</span>: <span class="tok-str">"Reply READY"</span>}],
 )
-print(msg.content[0].text)</pre>
+<span class="tok-fn">print</span>(msg.content[<span class="tok-num">0</span>].text)</pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
-              <p class="small muted"><strong>Prerequisites:</strong> Python <code>anthropic</code> SDK and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>). Omit <code>/v1</code> from <code>base_url</code> because the Anthropic SDK appends <code>/v1/messages</code>.</p>
-              <p class="small muted"><strong>Expected response (200 OK):</strong> Anthropic <code>message</code> object with <code>content[0].text</code> and <code>usage.input_tokens</code> / <code>output_tokens</code>.</p>
-              <p class="small muted"><strong>Common errors:</strong> <code>401 authentication_error</code> · <code>403 permission_error</code> if key allowlist restricts the model · <code>429 rate_limit_error</code> when spend cap triggers.</p>
-              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference &rarr;</a>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">/v1/messages</span>
+              </div>
+              <p class="small muted"><strong>Prerequisites:</strong> Python <code>anthropic</code> SDK and a verified <a href="/account">Account</a> key. Omit <code>/v1</code> from <code>base_url</code> because the Anthropic SDK appends <code>/v1/messages</code>.</p>
+              <p class="small muted"><strong>Expected response:</strong> Anthropic <code>message</code> object with <code>content[0].text</code> and <code>usage</code> breakdown.</p>
+              <div class="mini-telemetry">401 authentication_error · 403 allowlist · 429 cap_reached</div>
+              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-claude" role="tabpanel" aria-labelledby="qs-tab-claude" hidden>
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>Claude Code shell environment</span><button class="copy" type="button" data-integration="claude-code" data-copy="export ANTHROPIC_BASE_URL=&quot;https://gateway.xlaunch.work&quot;
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>zsh — claude-code</span></span>
+                  <button class="copy" type="button" data-integration="claude-code" data-copy="export ANTHROPIC_BASE_URL=&quot;https://gateway.xlaunch.work&quot;
 export ANTHROPIC_API_KEY=&quot;sk-cp-YOUR_KEY&quot;
-claude"><span data-copy-label>Copy</span></button></div>
-              <pre>export ANTHROPIC_BASE_URL="https://gateway.xlaunch.work"
-export ANTHROPIC_API_KEY="sk-cp-YOUR_KEY"
-claude</pre>
+claude"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-kw">export</span> <span class="tok-prop">ANTHROPIC_BASE_URL</span>=<span class="tok-str">"https://gateway.xlaunch.work"</span>
+<span class="tok-kw">export</span> <span class="tok-prop">ANTHROPIC_API_KEY</span>=<span class="tok-str">"sk-cp-YOUR_KEY"</span>
+<span class="tok-fn">claude</span></pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
-              <p class="small muted"><strong>Prerequisites:</strong> Claude Code installed locally and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>), optionally scoped with <code>claude-*</code> allowlist and a monthly token cap.</p>
-              <p class="small muted"><strong>Expected behavior:</strong> Claude Code calls <code>/v1/models</code>, <code>/v1/messages/count_tokens</code>, and <code>/v1/messages</code> with session affinity via <code>X-Claude-Code-Session-Id</code>.</p>
-              <p class="small muted"><strong>Common errors:</strong> <code>403</code> if key allowlist excludes <code>claude-*</code> or <code>auto</code>; <code>429</code> with <code>Retry-After</code> when cap is exhausted.</p>
-              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference &rarr;</a>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">Session affinity</span>
+              </div>
+              <p class="small muted"><strong>Prerequisites:</strong> Claude Code installed locally and a verified <a href="/account">Account</a> key, optionally scoped with a <code>claude-*</code> allowlist and monthly cap.</p>
+              <p class="small muted"><strong>Expected behavior:</strong> Claude Code calls <code>/v1/models</code>, <code>/v1/messages/count_tokens</code>, and <code>/v1/messages</code> using <code>X-Claude-Code-Session-Id</code>.</p>
+              <div class="mini-telemetry">403 if allowlist excludes target model · 429 + Retry-After</div>
+              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-cursor" role="tabpanel" aria-labelledby="qs-tab-cursor" hidden>
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>Cursor IDE Settings &rarr; Models</span><button class="copy" type="button" data-integration="cursor" data-copy="OpenAI Base URL: https://gateway.xlaunch.work/v1
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>Cursor Settings &rarr; Models</span></span>
+                  <button class="copy" type="button" data-integration="cursor" data-copy="OpenAI Base URL: https://gateway.xlaunch.work/v1
 API Key: sk-cp-YOUR_KEY
-Model: auto"><span data-copy-label>Copy</span></button></div>
-              <pre>OpenAI Base URL: https://gateway.xlaunch.work/v1
-API Key: sk-cp-YOUR_KEY
-Model: auto (or any ID from https://xlaunch.work/models)</pre>
+Model: auto"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-prop">OpenAI Base URL</span>: <span class="tok-str">https://gateway.xlaunch.work/v1</span>
+<span class="tok-prop">API Key</span>:         <span class="tok-str">sk-cp-YOUR_KEY</span>
+<span class="tok-prop">Model</span>:           <span class="tok-fn">auto</span> <span class="tok-cmt"># or any ID from /models</span></pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
-              <p class="small muted"><strong>Prerequisites:</strong> Cursor OpenAI API Key override enabled and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>).</p>
-              <p class="small muted"><strong>Expected behavior:</strong> Verify connection resolves catalog models from <code>GET /v1/models</code> and routes completions under your key budget.</p>
-              <p class="small muted"><strong>Common errors:</strong> Missing <code>/v1</code> suffix causes 404; restricted allowlist keys require an explicit model ID rather than <code>auto</code>.</p>
-              <a class="card-link" href="/models">Browse live model IDs &rarr;</a>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">/v1/models</span>
+              </div>
+              <p class="small muted"><strong>Prerequisites:</strong> Cursor OpenAI API Key override enabled and a verified <a href="/account">Account</a> key.</p>
+              <p class="small muted"><strong>Expected behavior:</strong> Verify connection resolves catalog models from <code>GET /v1/models</code> and meters completions under your key budget.</p>
+              <div class="mini-telemetry">Include /v1 suffix · set explicit ID for allowlist keys</div>
+              <a class="card-link" href="/models">Browse live model IDs <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-codex" role="tabpanel" aria-labelledby="qs-tab-codex" hidden>
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>Codex CLI (Responses API)</span><button class="copy" type="button" data-integration="codex-cli" data-copy="OPENAI_BASE_URL=&quot;https://gateway.xlaunch.work/v1&quot; \
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>zsh — codex CLI</span></span>
+                  <button class="copy" type="button" data-integration="codex-cli" data-copy="OPENAI_BASE_URL=&quot;https://gateway.xlaunch.work/v1&quot; \
 OPENAI_API_KEY=&quot;sk-cp-YOUR_KEY&quot; \
-codex"><span data-copy-label>Copy</span></button></div>
-              <pre>OPENAI_BASE_URL="https://gateway.xlaunch.work/v1" \
-OPENAI_API_KEY="sk-cp-YOUR_KEY" \
-codex</pre>
+codex"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-prop">OPENAI_BASE_URL</span>=<span class="tok-str">"https://gateway.xlaunch.work/v1"</span> \
+<span class="tok-prop">OPENAI_API_KEY</span>=<span class="tok-str">"sk-cp-YOUR_KEY"</span> \
+<span class="tok-fn">codex</span></pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">Responses API</span>
+              </div>
               <p class="small muted"><strong>Prerequisites:</strong> Codex CLI and a verified <a href="/account">Account</a> key (<code>sk-cp-...</code>).</p>
-              <p class="small muted"><strong>Expected behavior:</strong> Gateway implements OpenAI Responses API (<code>POST /v1/responses</code>) with tool-call translation and spend caps.</p>
-              <p class="small muted"><strong>Common errors:</strong> <code>422 no_computer_use_model</code> on unsupported computer-use items; <code>429</code> when cap triggers.</p>
-              <a class="card-link" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">OpenAPI specification &rarr;</a>
+              <p class="small muted"><strong>Expected behavior:</strong> Gateway implements OpenAI Responses API (<code>POST /v1/responses</code>) with tool translation and spend limits.</p>
+              <div class="mini-telemetry">422 no_computer_use_model · 429 cap_reached</div>
+              <a class="card-link" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">OpenAPI specification <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
 
         <div class="tab-panel" id="qs-panel-curl" role="tabpanel" aria-labelledby="qs-tab-curl" hidden>
           <div class="grid-2">
-            <div class="code-panel">
-              <div class="code-panel-bar"><span>cURL verification request</span><button class="copy" type="button" data-integration="curl" data-copy="curl -sS https://gateway.xlaunch.work/v1/chat/completions \
+            <div class="stage-bezel">
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>curl — smoke verification</span></span>
+                  <button class="copy" type="button" data-integration="curl" data-copy="curl -sS https://gateway.xlaunch.work/v1/chat/completions \
   -H &quot;Authorization: Bearer sk-cp-YOUR_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;model&quot;:&quot;auto&quot;,&quot;max_tokens&quot;:16,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Reply READY&quot;}]}'"><span data-copy-label>Copy</span></button></div>
-              <pre>curl -sS https://gateway.xlaunch.work/v1/chat/completions \
-  -H "Authorization: Bearer sk-cp-YOUR_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"auto","max_tokens":16,"messages":[{"role":"user","content":"Reply READY"}]}'</pre>
+  -d '{&quot;model&quot;:&quot;auto&quot;,&quot;max_tokens&quot;:16,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Reply READY&quot;}]}'"><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><span class="tok-fn">curl</span> -sS https://gateway.xlaunch.work/v1/chat/completions \
+  -H <span class="tok-str">"Authorization: Bearer sk-cp-YOUR_KEY"</span> \
+  -H <span class="tok-str">"Content-Type: application/json"</span> \
+  -d <span class="tok-str">'{"model":"auto","max_tokens":16,"messages":[{"role":"user","content":"Reply READY"}]}'</span></pre>
+              </div>
             </div>
             <div class="card card-subtle">
-              <h4>Prerequisites &amp; expected output</h4>
-              <p class="small muted"><strong>Prerequisites:</strong> Verified <a href="/account">Account</a> key (<code>sk-cp-...</code>). Pass <code>Idempotency-Key</code> header for safe non-streaming network retries.</p>
-              <p class="small muted"><strong>Expected response (200 OK):</strong> JSON completion plus <code>X-Request-ID</code> and <code>X-Routed-Via</code> headers.</p>
-              <p class="small muted"><strong>Common errors:</strong> <code>401</code> missing/bad Bearer token · <code>402</code> $0 balance · <code>429</code> budget reached.</p>
-              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference &rarr;</a>
+              <div class="card-head">
+                <h4>Prerequisites &amp; expected output</h4>
+                <span class="status status-live">Idempotent retries</span>
+              </div>
+              <p class="small muted"><strong>Prerequisites:</strong> Verified <a href="/account">Account</a> key. Attach <code>Idempotency-Key</code> on non-streaming retries to avoid duplicate upstream billing.</p>
+              <p class="small muted"><strong>Expected response:</strong> JSON completion with <code>X-Request-ID</code> and <code>X-Routed-Via</code> headers.</p>
+              <div class="mini-telemetry">401 invalid token · 402 $0 balance · 429 budget hit</div>
+              <a class="card-link" href="/product/gateway#errors">Error &amp; retry reference <span class="arr" aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
         </div>
@@ -563,44 +812,56 @@ codex</pre>
     </div>
   </section>
 
-  <!-- Section 7: Verification and proof -->
+  <!-- Section 7: Verification and Proof (Centered Header + Artifact Cards) -->
   <section class="section section-subtle" id="verification">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Verifiable artifacts</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Verifiable artifacts</span>
         <h2>Do not take the architecture diagram’s word for it</h2>
-        <p class="lead">Inspect the integration tests and sample records behind every operational claim. Latency or throughput benchmarks will only be published alongside test dates, sample sizes, regions, and reproduction steps.</p>
+        <p class="lead">Inspect the integration tests and sample records behind every operational claim. Throughput or latency figures are never published without date, sample size, and reproduction steps.</p>
       </div>
       <div class="grid-3">
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
           <h3>Run the published failover test</h3>
-          <p class="muted">Inspect <code>failover.demo.test.ts</code> and <code>budget-stop.demo.test.ts</code>—real HTTP integration tests proving pre-stream 429 failover and zero-upstream spend after cap exhaustion.</p>
-          <a class="card-link" href="/product/gateway#failover-test">Inspect test details &rarr;</a>
+          <p class="muted">Inspect <code>failover.demo.test.ts</code> and <code>budget-stop.demo.test.ts</code>—real HTTP tests verifying pre-stream 429 rotation and zero-upstream spend after cap exhaustion.</p>
+          <a class="card-link" href="/product/gateway#failover-test">Inspect test details <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15h16M4 11h16M4 7h16"/></svg>
+          </div>
           <h3>Inspect a sample request ledger</h3>
-          <p class="muted">Review exact micro-dollar credit/debit rows, <code>usd_micros_charged</code> vs <code>usd_micros_cost</code> accounting, and CSV export headers.</p>
-          <a class="card-link" href="/product/gateway#sample-ledger">View sample ledger &rarr;</a>
+          <p class="muted">Review exact micro-dollar credit/debit rows, <code>usd_micros_charged</code> vs <code>usd_micros_cost</code> accounting, and RFC-4180 CSV export headers.</p>
+          <a class="card-link" href="/product/gateway#sample-ledger">View sample ledger <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="6,4 20,12 6,20 6,4"/></svg>
+          </div>
           <h3>Replay a sample agent session</h3>
-          <p class="muted">Walk through a documented <code>SessionEvent</code> JSONL log showing sandbox preset, approval ask/decision, and test verification events.</p>
-          <a class="card-link" href="/product/harness#sample-session">Inspect session replay &rarr;</a>
+          <p class="muted">Walk through a documented <code>SessionEvent</code> JSONL log showing sandbox preset, approval request/outcome, and test verification events.</p>
+          <a class="card-link" href="/product/harness#sample-session">Inspect session replay <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 8: Enterprise readiness -->
+  <!-- Section 8: Enterprise Readiness (Centered Header + Governance Cards + Centered CTA) -->
   <section class="section section-white" id="enterprise-readiness">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Security &amp; operations</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Security &amp; operations</span>
         <h2>Built for the questions security, finance, and operations will ask</h2>
-        <p class="lead">Only implemented controls are listed below. Capabilities such as SSO/SAML, SCIM, and custom SLAs are scoped during technical evaluations rather than presented as live self-serve features.</p>
+        <p class="lead">Only implemented controls are listed below. Capabilities such as SSO/SAML, SCIM, and custom SLAs are scoped during technical evaluations rather than presented as self-serve toggles.</p>
       </div>
       <div class="grid-3">
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
           <h4>Access &amp; credential controls</h4>
           <ul class="check-list">
             <li>Scoped <code>sk-cp-...</code> credentials per key</li>
@@ -609,7 +870,10 @@ codex</pre>
             <li><code>AES-256-GCM</code> encrypted provider keys</li>
           </ul>
         </div>
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
           <h4>Financial &amp; execution limits</h4>
           <ul class="check-list">
             <li>Per-key and workspace-wide token caps</li>
@@ -618,7 +882,10 @@ codex</pre>
             <li>Fail-closed <code>allowed-once</code> / <code>never</code> approvals</li>
           </ul>
         </div>
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15l2 2 4-4"/></svg>
+          </div>
           <h4>Auditability &amp; deployment</h4>
           <ul class="check-list">
             <li>Metadata-only request log (no prompt bodies)</li>
@@ -628,80 +895,104 @@ codex</pre>
           </ul>
         </div>
       </div>
-      <div class="actions">
+      <div class="actions actions--center">
         <a class="btn btn-primary" href="/security">Review security architecture</a>
         <a class="btn btn-secondary" href="/enterprise">Plan a technical evaluation</a>
       </div>
     </div>
   </section>
 
-  <!-- Section 9: Use cases -->
+  <!-- Section 9: Use Cases (Centered Header + 3 Pipeline Cards) -->
   <section class="section section-subtle" id="solutions">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Production workflows</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Production workflows</span>
         <h2>Three workflows teams run first</h2>
       </div>
       <div class="grid-3">
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          </div>
           <h3>Repair and verify code</h3>
-          <p class="muted">Reproduce a failure, modify an isolated workspace, run tests, and present the resulting changes for review.</p>
-          <a class="card-link" href="/product/harness#workflow-code">Implementation guide &rarr;</a>
+          <p class="muted">Reproduce a failure, modify an isolated workspace, run tests under approval controls, and present verified diffs for human review.</p>
+          <div class="mini-telemetry">reproduce &rarr; patch &rarr; vitest &rarr; checkpoint</div>
+          <a class="card-link" href="/product/harness#workflow-code">Implementation guide <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
           <h3>Operate recurring research</h3>
-          <p class="muted">Run a defined research process on a schedule, preserve its sources and history, and report meaningful changes.</p>
-          <a class="card-link" href="/product/harness#workflow-research">Implementation guide &rarr;</a>
+          <p class="muted">Run a defined synthesis workflow on a schedule, preserve tool citations and checkpoints, and surface diffs without silent drift.</p>
+          <div class="mini-telemetry">collect &rarr; verify &rarr; cite &rarr; diff report</div>
+          <a class="card-link" href="/product/harness#workflow-research">Implementation guide <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="card">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          </div>
           <h3>Control application inference</h3>
-          <p class="muted">Route application requests through scoped keys, explicit budgets, documented failover behavior, and usage records.</p>
-          <a class="card-link" href="/product/gateway#workflow-inference">Implementation guide &rarr;</a>
+          <p class="muted">Route product LLM calls through environment-scoped keys, hard caps, deterministic pre-stream failover, and CSV cost statements.</p>
+          <div class="mini-telemetry">scope key &rarr; cap &rarr; failover &rarr; CSV export</div>
+          <a class="card-link" href="/product/gateway#workflow-inference">Implementation guide <span class="arr" aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 10: Pricing transition -->
+  <!-- Section 10: Commercial Model (Centered Header + 4 Pillars + Centered CTA) -->
   <section class="section section-white" id="pricing-summary">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Commercial model</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Commercial model</span>
         <h2>Start with usage. Add governance when your team needs it.</h2>
       </div>
       <div class="grid-4">
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
           <h4>Usage charges</h4>
           <p class="small muted">Pay strictly for tokens routed after your $5 email-verified starter credit, metered to the micro-dollar on an append-only ledger.</p>
         </div>
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </div>
           <h4>Optional platform plans</h4>
-          <p class="small muted">No seat tax for solo builders. Add Team Pilot ($149/workspace/mo) when you need shared budgets, cost-plus routing, and pilot onboarding.</p>
+          <p class="small muted">Zero seat tax for solo builders. Add Team Pilot ($149/workspace/mo) when you need shared budgets, cost-plus routing, and pilot onboarding.</p>
         </div>
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
           <h4>Enterprise evaluation</h4>
-          <p class="small muted">Scoped pilots with written technical success criteria, security review artifacts, and annual invoice agreements once validated.</p>
+          <p class="small muted">Scoped pilots with written technical success criteria, security review artifacts, and manual invoice agreements once validated.</p>
         </div>
-        <div class="card card-subtle">
+        <div class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+          </div>
           <h4>Infrastructure &amp; BYOK</h4>
-          <p class="small muted">Run the Gateway hosted on <code>gateway.xlaunch.work</code> or deploy the single-container Docker image against your own provider keys.</p>
+          <p class="small muted">Run hosted on <code>gateway.xlaunch.work</code> or deploy the single-container Docker image against your own upstream provider keys.</p>
         </div>
       </div>
-      <div class="actions">
+      <div class="actions actions--center">
         <a class="btn btn-primary" href="/pricing">Understand pricing</a>
       </div>
     </div>
   </section>
 
-  <!-- Section 11: Final conversion section -->
-  <section class="section section-dark">
+  <!-- Section 11: Final Centered Conversion Stage -->
+  <section class="section section-dark bg-grid-dark">
     <div class="wrap">
-      <div class="section-head" style="margin-bottom:24px">
-        <p class="eyebrow">Get started</p>
+      <div class="section-head" style="margin-bottom:28px" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Get started</span>
         <h2>Run your first controlled agent workload</h2>
-        <p class="lead">Connect an existing client, inspect the request and its cost, and evaluate the operational controls before committing to a broader rollout.</p>
+        <p class="lead">Connect an existing client, inspect the request and its cost, and validate every operational safeguard before rolling out broadly.</p>
       </div>
-      <div class="actions">
+      <div class="actions actions--center" style="margin-top:0">
         <a class="btn btn-primary" href="/signup?intent=gateway" data-track-cta="footer_start_building">Start building</a>
         <a class="btn btn-secondary" href="/contact-sales" data-track-cta="footer_book_evaluation">Book a technical evaluation</a>
       </div>
@@ -760,12 +1051,13 @@ codex</pre>
     </div>
     <div class="foot-legal">
       <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
-      <span><a href="/status">Live Gateway status</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
     </div>
   </div>
 </footer>
 
 <script src="/js/product-status.js" defer></script>
 <script src="/js/enterprise.js" defer></script>
+<script src="/js/workbench.js" defer></script>
 </body>
 </html>

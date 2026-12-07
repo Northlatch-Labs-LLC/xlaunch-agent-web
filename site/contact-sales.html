@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/contact-sales">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,26 +23,44 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span><span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span></a>
+            <a href="/product/harness"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span><span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span></a>
+            <a href="/product/deploy"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span></a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
       </ul>
     </nav>
     <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a></div>
+    <div class="nav-drawer-group"><h4>Enterprise &amp; Trust</h4><a href="/enterprise">Enterprise evaluation</a><a href="/security">Security architecture</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
+  <section class="page-hero page-hero--center bg-grid-surface">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact sales</span></nav>
-      <p class="eyebrow">Technical qualification &amp; evaluation</p>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Technical qualification &amp; evaluation</span>
       <h1>Book a technical evaluation</h1>
-      <p class="lead">Tell us what workload you want to control. After submission you receive a reference ID, next-step pilot checklist, and direct scheduling details.</p>
+      <p class="lead">Tell us what workload you want to control. After submission you receive a tracked reference ID (<code>EVAL-XXXX</code>), next-step pilot checklist, and direct scheduling details.</p>
     </div>
   </section>
 
@@ -47,7 +69,7 @@
       <div>
         <div id="eval-error-summary" class="notice bad" role="alert" hidden style="margin-bottom:16px"></div>
         <div id="eval-success" class="notice good" role="status" hidden style="margin-bottom:16px"></div>
-        <form id="eval-form" class="card form-grid" novalidate data-eval-form>
+        <form id="eval-form" class="card card-static form-grid" novalidate data-eval-form>
           <div class="grid-2">
             <div class="field">
               <label for="ev-name">Name *</label>
@@ -94,26 +116,37 @@
             <label for="ev-website">Website</label>
             <input id="ev-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <button class="btn btn-primary" type="submit" id="ev-submit">Submit evaluation request</button>
+          <button class="btn btn-primary" type="submit" id="ev-submit">Request technical evaluation</button>
         </form>
       </div>
 
-      <aside class="card">
-        <h3>What happens next</h3>
-        <ol class="steps-list">
-          <li><span class="n">1</span><div><strong>Qualification &amp; scheduling</strong><p class="small muted">Our team reviews your workload and confirms a 30-minute architecture call via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p></div></li>
-          <li><span class="n">2</span><div><strong>Scoped pilot</strong><p class="small muted">Integrate one real workload, verify budget caps &amp; failover tests, and inspect request/ledger records.</p></div></li>
-          <li><span class="n">3</span><div><strong>Security review</strong><p class="small muted">Review <a href="/security">Security Architecture</a>, <a href="/legal/subprocessors">Subprocessors</a>, and <a href="/legal/dpa">DPA</a> before expanding.</p></div></li>
+      <aside class="card" data-reveal>
+        <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>What happens after you submit</h3>
+        <ol class="steps-list" style="margin-top:8px">
+          <li><span class="n">1</span><div><strong>Immediate tracked confirmation</strong><p class="small muted">Gateway stores your submission and returns a deterministic <code>EVAL-XXXX</code> reference ID.</p></div></li>
+          <li><span class="n">2</span><div><strong>Technical workshop</strong><p class="small muted">We review model routing, workspace caps, and security boundaries for your actual workload.</p></div></li>
+          <li><span class="n">3</span><div><strong>Scoped paid pilot</strong><p class="small muted">Test budget stops, 429 failover, and CSV exports against written criteria—with manual invoicing available.</p></div></li>
         </ol>
+        <p class="small muted" style="margin-top:8px">Direct email: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a> · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a></p>
       </aside>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/enterprise">Enterprise</a> · <a href="/security">Security</a> · <a href="/legal/privacy">Privacy</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/enterprise.js" defer></script>

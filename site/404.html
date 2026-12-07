@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -18,26 +20,28 @@
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <div class="nav-cta">
-      <a class="btn btn-tertiary btn-sm" href="/status">System status</a>
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/status">System status</a>
       <a class="btn btn-primary btn-sm" href="/">Home</a>
     </div>
   </div>
 </header>
-<main id="main" class="auth-wrap">
-  <div class="auth-card" style="max-width:560px">
-    <p class="eyebrow">HTTP 404</p>
-    <h1 style="font-size:1.75rem">Page not found</h1>
-    <p class="muted">Nothing lives at this address. Check the URL or navigate to Gateway, Agent Harness, system status, or your workspace account.</p>
-    <div class="actions" style="margin-top:8px">
-      <a class="btn btn-primary" href="/">Return home</a>
-      <a class="btn btn-secondary" href="/product/gateway">Gateway</a>
-      <a class="btn btn-secondary" href="/account">Account</a>
-      <a class="btn btn-tertiary" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API docs</a>
+<main id="main" class="auth-wrap bg-grid-surface">
+  <div class="stage-bezel" style="width:100%;max-width:576px">
+    <div class="auth-card" style="max-width:100%;text-align:center;justify-items:center">
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>HTTP 404</span>
+      <h1 style="font-size:1.75rem">Page not found</h1>
+      <p class="muted">Nothing lives at this address. Check the URL or navigate to Gateway, Agent Harness, system status, or your workspace account.</p>
+      <div class="actions actions--center" style="margin-top:8px">
+        <a class="btn btn-primary" href="/">Return home</a>
+        <a class="btn btn-secondary" href="/product/gateway">Gateway</a>
+        <a class="btn btn-secondary" href="/account">Account</a>
+        <a class="btn btn-tertiary" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API docs</a>
+      </div>
     </div>
   </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap foot-legal">
+  <div class="wrap foot-legal" style="margin-top:0;padding-top:0;border-top:0">
     <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
     <span><a href="/status">System status</a> · <a href="/contact-sales">Contact sales</a></span>
   </div>

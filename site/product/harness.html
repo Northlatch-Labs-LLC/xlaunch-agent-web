@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://xlaunch.work/product/harness">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -19,9 +23,17 @@
     <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
     <nav aria-label="Primary">
       <ul class="nav-primary">
-        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
-        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/gateway"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span><span class="menu-body"><span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span><span class="menu-desc">Multi-model routing, budgets, and failover API</span></span></a>
+            <a href="/product/harness"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span><span class="menu-body"><span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span><span class="menu-desc">Sandboxed local execution with approvals and replay</span></span></a>
+            <a href="/product/deploy"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="menu-body"><span class="menu-title">Deploy <span class="status status-planned">Planned</span></span><span class="menu-desc">Hosted scheduled runners and availability roadmap</span></span></a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
         <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
         <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
@@ -31,52 +43,96 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=harness" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Product</h4><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a></div>
+    <div class="nav-drawer-group"><h4>Developers &amp; Trust</h4><a href="/models">Models</a><a href="/status">System status</a><a href="/security">Security architecture</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Agent Harness</span></nav>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-        <span class="eyebrow" style="margin:0">Xlaunch Agent Harness</span>
-        <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+  <section class="page-hero page-hero--split bg-grid-surface">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Agent Harness</span></nav>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Xlaunch Agent Harness</span>
+          <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+        </div>
+        <h1>Sandboxed local execution with human approvals and JSONL replay</h1>
+        <p class="lead">Run an engineering agent on your workstation or CI host with 21 tools, workspace-scoped sandboxes, fail-closed approvals, and append-only <code>SessionEvent</code> logs connected to your Gateway budgets.</p>
+        <div class="actions" style="margin-top:4px">
+          <a class="btn btn-primary" href="#downloads">Download or install CLI</a>
+          <a class="btn btn-secondary" href="/signup?intent=harness">Create Gateway key for Harness</a>
+        </div>
       </div>
-      <h1>Sandboxed local execution with human approvals and JSONL replay</h1>
-      <p class="lead">Run an engineering agent on your workstation or CI host with 21 tools, workspace-scoped sandboxes, fail-closed approvals, and append-only <code>SessionEvent</code> logs connected to your Gateway budgets.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#downloads">Download or install CLI</a>
-        <a class="btn btn-secondary" href="/signup?intent=harness">Create Gateway key for Harness</a>
+
+      <div class="stage-bezel" data-reveal>
+        <div class="dark-frame">
+          <div class="dark-frame-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>xlaunch harness · fs-sandbox</span></span>
+            <span class="status status-beta">v0.3.0-beta.5</span>
+          </div>
+          <div class="dark-frame-body">
+            <div class="console-card">
+              <span class="console-label">Workspace Boundary</span>
+              <div class="console-meta">Landlock (Linux) · ACL (Windows) · preset: workspace-write</div>
+            </div>
+            <div class="console-card">
+              <span class="console-label">Sensitive Read Fence</span>
+              <div class="console-meta">Credential-shaped paths blocked unless danger-full-access</div>
+            </div>
+            <div class="cline" style="border-color:var(--color-dark-border)">
+              <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@next</code></span>
+              <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@next"><span data-copy-label>Copy</span></button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section section-subtle" id="downloads">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Downloads &amp; CLI</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Downloads &amp; CLI</span>
         <h2>Platform availability (honest Beta status)</h2>
       </div>
       <div class="grid-3">
-        <article class="card">
-          <div class="card-head"><h3>macOS Desktop</h3><span class="status status-beta">Beta · 0.3.0-beta.5</span></div>
-          <p class="small muted">Signed macOS desktop app (`Xlaunch.app`) for Apple Silicon and Intel Macs running macOS 12+.</p>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></div>
+            <span class="status status-beta">Beta · 0.3.0-beta.5</span>
+          </div>
+          <h3>macOS Desktop</h3>
+          <p class="small muted">Signed macOS desktop app (<code>Xlaunch.app</code>) for Apple Silicon and Intel Macs running macOS 12+.</p>
           <div class="actions" style="margin-top:auto">
             <a class="btn btn-primary btn-sm" data-download-link="macos" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-arm64.dmg">Apple Silicon DMG</a>
             <a class="btn btn-secondary btn-sm" data-download-link="macosIntel" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-x64.dmg">Intel DMG</a>
           </div>
         </article>
-        <article class="card">
-          <div class="card-head"><h3>Node CLI &amp; Web UI</h3><span class="status status-beta">Beta · 0.3.0-beta.5</span></div>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 9l3 3-3 3M13 15h4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+            <span class="status status-beta">Beta · 0.3.0-beta.5</span>
+          </div>
+          <h3>Node CLI &amp; Web UI</h3>
           <p class="small muted">Runs on macOS, Linux, and Windows with Node.js 24+ (starts local UI on <code>127.0.0.1:3080</code> and ACP stdio server).</p>
           <div class="cline" style="margin-top:auto">
             <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@next</code></span>
             <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@next"><span data-copy-label>Copy</span></button>
           </div>
         </article>
-        <article class="card">
-          <div class="card-head"><h3>Windows &amp; Linux Desktop</h3><span class="status status-planned">Planned</span></div>
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <span class="status status-planned">Planned</span>
+          </div>
+          <h3>Windows &amp; Linux Desktop</h3>
           <p class="small muted">Standalone desktop installers (<code>.exe</code> / <code>AppImage</code>) are not published yet. Use the Node CLI package on Linux and Windows today.</p>
         </article>
       </div>
@@ -85,65 +141,87 @@
 
   <section class="section section-white" id="boundaries">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Trust boundaries</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Trust boundaries</span>
         <h2>Sandbox presets, sensitive-read fences, and honest limits</h2>
       </div>
       <div class="grid-2">
-        <article class="card card-subtle" id="how-supervision-works">
+        <article class="card card-subtle" id="how-supervision-works" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Fail-closed approval gates</h3>
           <p class="muted">Approvals resolve strictly to <code>allowed-once</code> or rejection; unavailable or broken prompt handlers never auto-approve. Per-session policy can be switched to <code>never</code> for deterministic denial without prompting.</p>
-          <p class="small muted">In `0.3.0-beta.5`, the <code>fs-sandbox</code> layer also blocks credential-shaped reads in every mode except explicit <code>danger-full-access</code>.</p>
+          <p class="small muted">In <code>0.3.0-beta.5</code>, the <code>fs-sandbox</code> layer also blocks credential-shaped reads in every mode except explicit <code>danger-full-access</code>.</p>
         </article>
-        <article class="card card-subtle">
+        <article class="card card-subtle" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
           <h3>OS sandbox enforcement (`full` vs `partial`)</h3>
-          <p class="muted">Linux uses Landlock and Windows uses ACLs under <code>read-only</code> and <code>workspace-write</code> presets. When older kernel ABIs or host limitations enforce only a subset of rules, Harness explicitly reports <code>partial</code> enforcement rather than claiming a full boundary.</p>
-          <p class="small muted">Files inside an approved <code>workspace-write</code> directory remain writable as configured; session logs stay plaintext JSONL under owner-only permissions (<code>0700</code> home, <code>0600</code> credentials).</p>
+          <p class="muted">Linux uses Landlock and Windows uses ACLs under <code>read-only</code> and <code>workspace-write</code> presets. When older kernel ABIs enforce only a subset of rules, Harness reports <code>partial</code> enforcement rather than claiming full isolation.</p>
+          <p class="small muted">Session logs remain plaintext JSONL under owner-only permissions (<code>0700</code> home, <code>0600</code> credentials).</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section section-dark" id="sample-session">
+  <section class="section section-dark bg-grid-dark" id="sample-session">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Replayable evidence</p>
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Replayable evidence</span>
         <h2>Sample SessionEvent JSONL record</h2>
         <p class="lead">Every run persists append-only typed events so teams can reconstruct approvals, mode switches, and tool outputs without trusting a post-hoc summary.</p>
       </div>
-      <div class="code-panel">
-        <div class="code-panel-bar"><span>~/.xlaunch/sessions/&lt;workspace&gt;/&lt;session-id&gt;.jsonl (documented schema)</span><span>append-only</span></div>
-        <pre>{"seq":1,"type":"permission/preset","preset":"workspace-write"}
-{"seq":2,"type":"sandbox/mode","mode":"workspace-write","enforcement":"full"}
-{"seq":3,"type":"approval/policy","policy":"ask"}
-{"seq":4,"type":"tool/call","callId":"call_01","tool":"fs.edit","args":{"path":"src/checkout.ts"}}
-{"seq":5,"type":"approval/asked","callId":"call_01","toolName":"bash","reason":"Run test suite after fix"}
-{"seq":6,"type":"approval/decided","callId":"call_01","outcome":"allowed-once"}
-{"seq":7,"type":"tool/result","callId":"call_01","exitCode":0,"stdoutTail":"15 passed (15)"}</pre>
+      <div class="stage-bezel" data-reveal>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>~/.xlaunch/sessions/&lt;workspace&gt;/&lt;session-id&gt;.jsonl</span></span>
+            <span>append-only</span>
+          </div>
+          <pre><span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">1</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"permission/preset"</span>,<span class="tok-prop">"preset"</span>:<span class="tok-str">"workspace-write"</span><span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">2</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"sandbox/mode"</span>,<span class="tok-prop">"mode"</span>:<span class="tok-str">"workspace-write"</span>,<span class="tok-prop">"enforcement"</span>:<span class="tok-str">"full"</span><span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">3</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"approval/policy"</span>,<span class="tok-prop">"policy"</span>:<span class="tok-str">"ask"</span><span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">4</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"tool/call"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"tool"</span>:<span class="tok-str">"fs.edit"</span>,<span class="tok-prop">"args"</span>:{<span class="tok-prop">"path"</span>:<span class="tok-str">"src/checkout.ts"</span>}<span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">5</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"approval/asked"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"toolName"</span>:<span class="tok-str">"bash"</span>,<span class="tok-prop">"reason"</span>:<span class="tok-str">"Run test suite after fix"</span><span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">6</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"approval/decided"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"outcome"</span>:<span class="tok-str">"allowed-once"</span><span class="tok-op">}</span>
+<span class="tok-op">{</span><span class="tok-prop">"seq"</span>:<span class="tok-num">7</span>,<span class="tok-prop">"type"</span>:<span class="tok-str">"tool/result"</span>,<span class="tok-prop">"callId"</span>:<span class="tok-str">"call_01"</span>,<span class="tok-prop">"exitCode"</span>:<span class="tok-num">0</span>,<span class="tok-prop">"stdoutTail"</span>:<span class="tok-str">"15 passed (15)"</span><span class="tok-op">}</span></pre>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section section-subtle" id="workflow-code">
-    <div class="wrap grid-2">
-      <article class="card">
-        <p class="eyebrow">Workflow 01</p>
-        <h3>Repair and verify code</h3>
-        <p class="muted">Launch Harness in a repository folder with <code>workspace-write</code>, let it reproduce a failing test, review the diff and approval prompt for test execution, and verify all tests pass before committing.</p>
-      </article>
-      <article class="card" id="workflow-research">
-        <p class="eyebrow">Workflow 02</p>
-        <h3>Operate recurring research</h3>
-        <p class="muted">Run bounded jobs with <code>read-only</code> workspace presets, preserve source fetches and tool transcripts in JSONL, and route all model turns through a capped Gateway key for predictable cost.</p>
-      </article>
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Workflows</span>
+        <h2>Two ways teams run Agent Harness locally</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <h3>Repair and verify code</h3>
+          <p class="muted">Launch Harness in a repository folder with <code>workspace-write</code>, let it reproduce a failing test, review the diff and approval prompt for test execution, and verify all tests pass before committing.</p>
+        </article>
+        <article class="card" id="workflow-research" data-reveal>
+          <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <h3>Operate recurring research</h3>
+          <p class="muted">Run bounded jobs with <code>read-only</code> workspace presets, preserve source fetches and tool transcripts in JSONL, and route all model turns through a capped Gateway key for predictable spend.</p>
+        </article>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
-    <span><a href="/">Home</a> · <a href="/product/gateway">Gateway</a> · <a href="/security">Security</a> · <a href="/changelog">Changelog</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/product-status.js" defer></script>

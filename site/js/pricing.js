@@ -1,15 +1,22 @@
-/* Real-logic pricing calculator for /pricing. */
+/* Real-logic pricing calculator with synced sliders & live cost bars for /pricing. */
 (function () {
   "use strict";
   var modelEl = document.getElementById("pc-model");
   var inEl = document.getElementById("pc-in");
   var outEl = document.getElementById("pc-out");
   var cacheEl = document.getElementById("pc-cache");
+  var inRange = document.getElementById("pc-in-range");
+  var outRange = document.getElementById("pc-out-range");
+  var cacheRange = document.getElementById("pc-cache-range");
   var flatOut = document.getElementById("pc-flat-out");
   var markupOut = document.getElementById("pc-markup-out");
   var upstreamNote = document.getElementById("pc-upstream-note");
   var recOut = document.getElementById("pc-rec-out");
   var capNote = document.getElementById("pc-cap-note");
+  var flatBar = document.getElementById("pc-flat-bar");
+  var markupBar = document.getElementById("pc-markup-bar");
+  var flatBarVal = document.getElementById("pc-flat-bar-val");
+  var markupBarVal = document.getElementById("pc-markup-bar-val");
   if (!modelEl || !inEl || !outEl || !cacheEl) return;
 
   var TIERS = {
@@ -24,6 +31,10 @@
     var outM = Math.max(0, Number(outEl.value) || 0);
     var cachePct = Math.min(100, Math.max(0, Number(cacheEl.value) || 0)) / 100;
 
+    if (inRange) inRange.value = String(Math.min(200, inM));
+    if (outRange) outRange.value = String(Math.min(100, outM));
+    if (cacheRange) cacheRange.value = String(Math.round(cachePct * 100));
+
     var flatCost = (inM + outM) * 2.0;
     var uncachedInM = inM * (1 - cachePct);
     var cachedInM = inM * cachePct;
@@ -36,6 +47,12 @@
     upstreamNote.textContent = "Upstream baseline: $" + upstreamCost.toFixed(2) + " \u00b7 Platform fee (0.4\u00d7): $" + (markupCost - upstreamCost).toFixed(2);
     capNote.textContent = "Suggested workspace cap: " + totalTokens.toLocaleString("en-US") + " tokens/mo";
 
+    var maxCost = Math.max(1, flatCost, markupCost);
+    if (flatBar) flatBar.style.width = (flatCost === 0 ? 0 : Math.max(4, Math.round((flatCost / maxCost) * 100))) + "%";
+    if (markupBar) markupBar.style.width = (markupCost === 0 ? 0 : Math.max(4, Math.round((markupCost / maxCost) * 100))) + "%";
+    if (flatBarVal) flatBarVal.textContent = "$" + flatCost.toFixed(2);
+    if (markupBarVal) markupBarVal.textContent = "$" + markupCost.toFixed(2);
+
     if (totalTokens === 0 || flatCost <= 5) {
       recOut.textContent = "Developer ($5 starter credit)";
     } else if (flatCost <= 25 && modelEl.value !== "frontier") {
@@ -46,6 +63,17 @@
       recOut.textContent = "Team Pilot ($149/ws/mo + cost-plus)";
     }
   }
+
+  function bindSync(numEl, rangeEl) {
+    if (!rangeEl) return;
+    rangeEl.addEventListener("input", function () {
+      numEl.value = rangeEl.value;
+      recompute();
+    });
+  }
+  bindSync(inEl, inRange);
+  bindSync(outEl, outRange);
+  bindSync(cacheEl, cacheRange);
 
   [modelEl, inEl, outEl, cacheEl].forEach(function (el) {
     el.addEventListener("input", recompute);

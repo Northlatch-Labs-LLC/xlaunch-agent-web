@@ -8,6 +8,9 @@
 <link rel="canonical" href="https://xlaunch.work/legal/terms">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
@@ -30,54 +33,72 @@
       <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
       <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group"><h4>Legal</h4><a href="/legal/privacy">Privacy notice</a><a href="/legal/terms">Terms of service</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></div>
+    <div class="nav-drawer-group"><h4>Product &amp; Trust</h4><a href="/security">Security architecture</a><a href="/product/gateway">Gateway</a><a href="/pricing">Pricing</a><a href="/signin" data-when-signed-out>Sign in</a></div>
   </div>
 </header>
 
 <main id="main">
-  <section class="page-hero">
-    <div class="wrap" style="max-width:860px">
+  <section class="page-hero page-hero--center bg-grid-surface">
+    <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Terms of Service</span></nav>
-      <p class="eyebrow">Legal · Effective December 7, 2026</p>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Effective December 7, 2026</span>
       <h1>Terms of Service</h1>
       <p class="lead">These Terms govern access to Xlaunch Gateway (<code>gateway.xlaunch.work</code>), the customer console (<code>xlaunch.work</code>), and the Xlaunch Agent Harness distribution provided by Northlatch Labs LLC.</p>
     </div>
   </section>
 
-  <section class="section section-white">
-    <div class="wrap prose" style="max-width:860px">
-      <h2>1. Service scope &amp; product status</h2>
-      <p>Gateway is offered in live production for prepaid API routing. Xlaunch Agent Harness is offered in public Beta (<code>v0.3.0-beta.5</code>) for local execution. Planned features labeled <em>Planned</em> on our product pages (including hosted Deploy) are informational and not active commercial commitments unless covered by a written enterprise agreement.</p>
+  <section class="section section-subtle">
+    <div class="wrap" style="max-width:880px">
+      <div class="card card-static prose" style="max-width:100%" data-reveal>
+        <h2 style="margin-top:0">1. Service scope &amp; product status</h2>
+        <p>Gateway is offered in live production for prepaid API routing. Xlaunch Agent Harness is offered in public Beta (<code>v0.3.0-beta.5</code>) for local execution. Features labeled <em>Planned</em> on our product pages (including hosted Deploy) are informational and not active commercial commitments unless covered by a written enterprise agreement.</p>
 
-      <h2>2. Accounts &amp; API credentials</h2>
-      <p>You are responsible for safeguarding your account password and any <code>sk-cp-...</code> API keys issued inside your workspace, as well as configuring per-key model allowlists, token spend caps, and workspace caps appropriate for your environment. Notify <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> immediately if you suspect credential compromise.</p>
+        <h2>2. Accounts &amp; API credentials</h2>
+        <p>You are responsible for safeguarding your account password and any <code>sk-cp-...</code> API keys issued inside your workspace, as well as configuring per-key model allowlists, token spend caps, and workspace caps appropriate for your environment. Notify <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> immediately if you suspect credential compromise.</p>
 
-      <h2>3. Billing, credits &amp; payment methods</h2>
-      <ul>
-        <li>Gateway operates on a prepaid credit balance tracked in micro-dollars (<code>1 USD = 1,000,000</code> micro-dollars). Requests exceeding your balance return HTTP <code>402</code>; requests exceeding configured caps return HTTP <code>429</code>.</li>
-        <li>Self-service credit purchases are funded via NOWPayments invoices (supported cryptocurrencies) or direct verified wallet transfers on Sui, Ethereum, or Base. Enterprise pilot accounts may arrange manual invoicing with Northlatch Labs LLC.</li>
-        <li>Prepaid inference credits consumed by delivered API responses are non-refundable. Unspent disputed charges caused by verified billing errors will be credited or refunded upon review at <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</li>
-      </ul>
+        <h2>3. Billing, credits &amp; payment methods</h2>
+        <ul>
+          <li>Gateway operates on a prepaid credit balance tracked in micro-dollars (<code>1 USD = 1,000,000</code> micro-dollars). Requests exceeding your balance return HTTP <code>402</code>; requests exceeding configured caps return HTTP <code>429</code>.</li>
+          <li>Self-service credit purchases are funded via NOWPayments invoices (supported cryptocurrencies) or direct verified wallet transfers on Sui, Ethereum, or Base. Enterprise pilot accounts may arrange manual invoicing with Northlatch Labs LLC.</li>
+          <li>Prepaid inference credits consumed by delivered API responses are non-refundable. Unspent disputed charges caused by verified billing errors will be credited or refunded upon review at <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</li>
+        </ul>
 
-      <h2>4. Acceptable use &amp; upstream compliance</h2>
-      <p>All traffic routed through Gateway must comply with our <a href="/legal/acceptable-use">Acceptable Use Policy</a> and applicable upstream model provider policies. We may suspend keys or workspaces generating abuse, unauthorized scanning, or excessive automated signups.</p>
+        <h2>4. Acceptable use &amp; upstream compliance</h2>
+        <p>All traffic routed through Gateway must comply with our <a href="/legal/acceptable-use">Acceptable Use Policy</a> and applicable upstream model provider policies. We may suspend keys or workspaces generating abuse, unauthorized scanning, or excessive automated signups.</p>
 
-      <h2>5. Intellectual property &amp; outputs</h2>
-      <p>You retain ownership of inputs you send through Gateway and outputs returned to you, subject to upstream provider terms. Northlatch Labs LLC retains rights in the Xlaunch software, platform trademarks, and operational telemetry.</p>
+        <h2>5. Intellectual property &amp; outputs</h2>
+        <p>You retain ownership of inputs you send through Gateway and outputs returned to you, subject to upstream provider terms. Northlatch Labs LLC retains rights in the Xlaunch software, platform trademarks, and operational telemetry.</p>
 
-      <h2>6. Availability, disclaimer &amp; liability</h2>
-      <p>Unless a separate signed enterprise agreement establishes custom service levels, Xlaunch self-service products are provided "as is" and "as available" without uptime guarantees or implied warranties. You can inspect live Gateway health at <a href="/status">/status</a>. To the maximum extent permitted by law, Northlatch Labs LLC's aggregate liability under self-service accounts is limited to the fees you paid to Northlatch Labs LLC in the three (3) months preceding the claim.</p>
+        <h2>6. Availability, disclaimer &amp; liability</h2>
+        <p>Unless a separate signed enterprise agreement establishes custom service levels, Xlaunch self-service products are provided "as is" and "as available" without uptime guarantees or implied warranties. You can inspect live Gateway health at <a href="/status">/status</a>. To the maximum extent permitted by law, Northlatch Labs LLC's aggregate liability under self-service accounts is limited to the fees you paid to Northlatch Labs LLC in the three (3) months preceding the claim.</p>
 
-      <h2>7. Changes &amp; termination</h2>
-      <p>You may stop using Gateway or request workspace closure at any time via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>. Material changes to these Terms or published pricing rates will carry a dated update notice.</p>
+        <h2>7. Changes &amp; termination</h2>
+        <p>You may stop using Gateway or request workspace closure at any time via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>. Material changes to these Terms or published pricing rates will carry a dated update notice.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot-legal">
-    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/dpa">DPA</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/legal/acceptable-use">Acceptable Use</a></span>
-    <span><a href="/security">Security architecture</a></span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · Security: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> · Sales: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a></span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
   </div>
 </footer>
 <script src="/js/enterprise.js" defer></script>
