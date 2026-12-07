@@ -169,7 +169,9 @@ code {
   padding: 2px 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-subtle);
+  overflow-wrap: anywhere;
 }
+pre code { overflow-wrap: normal; }
 
 .eyebrow {
   display: inline-block;
