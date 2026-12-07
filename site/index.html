@@ -494,7 +494,7 @@
       <div data-reveal>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <h3 style="font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.08">Hosted runners</h3>
-          <span class="status status-beta"><i aria-hidden="true"></i>Planned</span>
+          <span class="status status-planned"><i aria-hidden="true"></i>Planned</span>
         </div>
         <p class="muted" style="margin-top:16px;max-width:48ch">Xlaunch Deploy (hosted scheduled runners on your repos) is planned after Gateway and local Harness stabilize. Today, run the Harness locally and route inference through Gateway.</p>
         <ul class="ticks"><li>Local Harness (Beta) with 21 tools works today</li><li>Gateway budgets &amp; failover (Live) work today</li><li>Hosted Deploy runners open to pilot partners later</li></ul>
@@ -683,7 +683,8 @@ claude</pre>
         <ul class="ticks"><li>Shared budgets, model allowlists &amp; scoped keys per project</li><li>Role-based access and audit-log export</li><li>Failover and replay evidence for every tool call</li><li>Usage at cost-plus, not a flat rate — see the per-model ledger</li></ul>
       </article>
     </div>
-      <table class="spec" data-reveal aria-label="Plan comparison">
+    <div class="table-wrap" data-reveal>
+      <table class="spec" aria-label="Plan comparison">
         <thead><tr><th>What you get</th><th>Starter</th><th>Builder</th><th>Scale</th><th>Team Pilot</th></tr></thead>
         <tbody>
           <tr><td>Gateway credit</td><td>$5 on verify</td><td>$25 pack</td><td>$100 pack</td><td>Included, usage-billed</td></tr>
@@ -697,6 +698,7 @@ claude</pre>
           <tr><td>Support</td><td>Community</td><td>Community</td><td>Email</td><td>Priority, pilot onboarding</td></tr>
         </tbody>
       </table>
+    </div>
     <div class="panel" id="calc-panel" data-reveal style="margin-top:28px;background:var(--bg-sunken)">
       <div class="bd" style="padding:20px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">

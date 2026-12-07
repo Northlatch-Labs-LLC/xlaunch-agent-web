@@ -995,13 +995,14 @@ span.eyebrow { font: 700 var(--t-eyebrow)/1 var(--mono); letter-spacing: .14em; 
 .toc a.on { color: var(--text); }
 
 /* S4 — spec tables: real tables, sticky header, row hover. */
-.spec { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 24px; }
+.spec { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .spec th {
   position: sticky; top: 0; background: var(--bg); text-align: left;
   font: 700 .68rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
-  color: var(--text-faint); padding: .75rem 1rem; border-bottom: 1px solid var(--line-strong);
+  color: var(--text-faint); padding: .7rem .75rem; border-bottom: 1px solid var(--line-strong);
 }
-.spec td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec td { padding: .8rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .spec tbody tr { transition: background-color 160ms; }
 .spec tbody tr:hover { background: var(--bg-hover); }
 .spec td:first-child { color: var(--text); font-weight: 500; }
