@@ -91,24 +91,30 @@
         menu.hidden = open;
       });
     });
-    document.addEventListener("click", function () { closeAll(null); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeAll(null);
-    });
-
     var toggle = document.getElementById("nav-toggle");
     var drawer = document.getElementById("nav-drawer");
+    function closeDrawer() {
+      if (!toggle || !drawer) return;
+      toggle.setAttribute("aria-expanded", "false");
+      drawer.hidden = true;
+    }
+    document.addEventListener("click", function () { closeAll(null); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAll(null);
+        closeDrawer();
+      }
+    });
+
     if (toggle && drawer) {
-      toggle.addEventListener("click", function () {
+      toggle.addEventListener("click", function (e) {
+        e.stopPropagation();
         var open = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", open ? "false" : "true");
         drawer.hidden = open;
       });
       drawer.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          toggle.setAttribute("aria-expanded", "false");
-          drawer.hidden = true;
-        });
+        a.addEventListener("click", closeDrawer);
       });
     }
   }
