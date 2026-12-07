@@ -1007,5 +1007,9 @@ span.eyebrow { font: 700 var(--t-eyebrow)/1 var(--mono); letter-spacing: .14em; 
 .spec td:first-child { color: var(--text); font-weight: 500; }
 .spec .num { font-family: var(--mono); text-align: right; white-space: nowrap; }
 
-/* S3 — status badges unified with eyebrow type. */
-.status { font: 700 .62rem/1 var(--mono); letter-spacing: .12em; }
+/* S3 — product status badges: every product declares where it actually is. */
+.status { display: inline-flex; align-items: center; gap: .4em; margin-left: .6em; vertical-align: middle;
+  font: 700 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  padding: .35em .6em; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.status i { width: .5em; height: .5em; border-radius: 50%; background: currentColor; display: inline-block; }
+.status-live { color: #34d399; } .status-beta { color: #60a5fa; } .status-planned { color: #a78bfa; } .status-exp { color: #fbbf24; }
