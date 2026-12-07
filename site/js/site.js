@@ -397,10 +397,82 @@
     });
   }
 
+  /* ------------------------------------------- homepage quickstarts + calc */
+  function quickstarts() {
+    var box = $("[data-quickstart]");
+    if (!box) return;
+    var codeEl = $("#qs-code", box), copyEl = $("#qs-copy", box), labelEl = $("#qs-win-label", box);
+    var tabs = $$("[data-qs-tab]", box);
+    var SNIPPETS = {
+      claude: {
+        label: "quickstart — Claude Code",
+        code: "export ANTHROPIC_BASE_URL=\"https://gateway.xlaunch.work\"\nexport ANTHROPIC_API_KEY=\"sk-cp-...\"\nclaude"
+      },
+      cursor: {
+        label: "quickstart — Cursor IDE",
+        code: "OpenAI Base URL: https://gateway.xlaunch.work/v1\nAPI Key: sk-cp-...\nModel: auto (or any catalog model id)"
+      },
+      codex: {
+        label: "quickstart — Codex CLI",
+        code: "OPENAI_BASE_URL=\"https://gateway.xlaunch.work/v1\" \\\nOPENAI_API_KEY=\"sk-cp-...\" \\\ncodex"
+      },
+      openai: {
+        label: "quickstart — OpenAI Python SDK",
+        code: "from openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"https://gateway.xlaunch.work/v1\",\n    api_key=\"sk-cp-...\",\n)\nresp = client.chat.completions.create(\n    model=\"auto\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)"
+      },
+      anthropic: {
+        label: "quickstart — Anthropic Python SDK",
+        code: "import anthropic\n\nclient = anthropic.Anthropic(\n    base_url=\"https://gateway.xlaunch.work\",\n    api_key=\"sk-cp-...\",\n)\nmsg = client.messages.create(\n    model=\"claude-sonnet-4-5\",\n    max_tokens=256,\n    messages=[{\"role\": \"user\", \"content\": \"Hello\"}],\n)"
+      }
+    };
+    function select(key) {
+      var spec = SNIPPETS[key] || SNIPPETS.claude;
+      if (codeEl) codeEl.textContent = spec.code;
+      if (labelEl) labelEl.textContent = spec.label;
+      if (copyEl) copyEl.setAttribute("data-copy", spec.code);
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-qs-tab") === key;
+        t.classList.toggle("btn-primary", on);
+        t.classList.toggle("btn-quiet", !on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { select(t.getAttribute("data-qs-tab")); });
+    });
+    select("claude");
+  }
+
+  function budgetCalculator() {
+    var inEl = $("#calc-in-m"), outEl = $("#calc-out-m"), keysEl = $("#calc-keys"), outBox = $("#calc-output");
+    if (!inEl || !outEl || !keysEl || !outBox) return;
+    function recompute() {
+      var inM = Math.max(0, Number(inEl.value) || 0);
+      var outM = Math.max(0, Number(outEl.value) || 0);
+      var keys = Math.max(1, Math.floor(Number(keysEl.value) || 1));
+      var totalM = inM + outM;
+      var estUsd = totalM * 2;
+      var tokPerKey = Math.round((totalM * 1000000) / keys);
+      var rec = keys > 1 && estUsd >= 50
+        ? "Team Pilot ($149/workspace/mo + cost-plus usage) for shared account cap, allowlists & audit export"
+        : (estUsd <= 25 ? "Builder Credit Pack ($25 one-time)" : "Scale Credit Pack ($100 one-time)");
+      outBox.textContent = "";
+      outBox.appendChild(document.createTextNode("Estimated Gateway usage at $2/1M combined tokens (" + totalM.toLocaleString("en-US") + "M total): "));
+      var b = document.createElement("strong");
+      b.textContent = "$" + estUsd.toFixed(2) + "/mo";
+      outBox.appendChild(b);
+      outBox.appendChild(document.createTextNode(" (" + tokPerKey.toLocaleString("en-US") + " tokens/key cap suggested) \u00b7 Recommended: " + rec + "."));
+    }
+    inEl.addEventListener("input", recompute);
+    outEl.addEventListener("input", recompute);
+    keysEl.addEventListener("input", recompute);
+    recompute();
+  }
+
   function boot() {
     reveal(); headingReveal(); sectionIndex(); copyButtons(); nav(); installs(); plans();
     productWindow(); typed(); year();
-    scrollEffects(); spotlights(); scrollSpy(); archTabs();
+    scrollEffects(); spotlights(); scrollSpy(); archTabs(); quickstarts(); budgetCalculator();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

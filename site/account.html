@@ -22,7 +22,7 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
+    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="/security">security &amp; status</a><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
   </div>
 </header>
 <main id="main" class="acct">
@@ -37,25 +37,31 @@
         <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
       </div>
       <nav class="acct-jump" aria-label="Account sections">
+        <a href="#qs-h">Quickstart</a>
         <a href="#bal-h">Balance</a>
-        <a href="#card-h">Instant checkout</a>
+        <a href="#card-h">NOWPayments</a>
         <a href="#cr-h">Crypto wallets</a>
         <a href="#pl-h">Credit packs</a>
-        <a href="#hn-h">Harness setup</a>
         <a href="#ky-h">API keys</a>
+        <a href="#bg-h">Budget &amp; alerts</a>
+        <a href="#hn-h">Harness setup</a>
         <a href="#lg-h">Activity ledger</a>
       </nav>
     </div>
     <div id="verify-banner" style="margin-bottom:16px"></div>
     <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
     <div class="acct-grid">
+      <section class="panel tone-emerald" aria-labelledby="qs-h">
+        <header><div><p class="cmd"><span data-glyph="bolt"></span>$ xlaunch connect</p><h2 id="qs-h">Connect an agent &amp; send a live test</h2></div><span class="badge badge-ok">Interactive</span></header>
+        <div class="bd"><div id="quickstart"><p class="loading">Preparing quickstart</p></div></div>
+      </section>
       <div class="acct-grid two">
       <section class="panel tone-emerald" aria-labelledby="bal-h">
         <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch balance</p><h2 id="bal-h">Balance</h2></div></header>
         <div class="bd"><div id="balance"><p class="loading">Reading your balance</p></div></div>
       </section>
       <section class="panel tone-cyan" aria-labelledby="card-h">
-        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add</p><h2 id="card-h">Instant checkout</h2></div></header>
+        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add</p><h2 id="card-h">Instant checkout (NOWPayments)</h2></div></header>
         <div class="bd"><div id="cards"></div></div>
       </section>
       </div>
@@ -67,13 +73,31 @@
         <header><div><p class="cmd"><span data-glyph="tag"></span>$ xlaunch plan</p><h2 id="pl-h">Credit packs</h2></div></header>
         <div class="bd"><div id="plans"></div></div>
       </section>
+      <section class="panel" aria-labelledby="ky-h">
+        <header><div><p class="cmd"><span data-glyph="key"></span>$ xlaunch keys</p><h2 id="ky-h">API keys &amp; per-key limits</h2></div><code class="aside" id="keys-base"></code></header>
+        <div class="bd">
+          <div id="key-reveal"></div>
+          <div id="keys-list"></div>
+          <div class="row-form" style="margin-top:16px;flex-wrap:wrap">
+            <input class="input" id="new-key" maxlength="100" placeholder="key name, e.g. claude-code" aria-label="New key name">
+            <input class="input" id="new-key-cap" inputmode="numeric" placeholder="token cap (optional)" aria-label="Per-key token cap" style="max-width:190px">
+            <select class="input" id="new-key-period" aria-label="Token cap period" style="max-width:130px">
+              <option value="month">per month</option>
+              <option value="day">per day</option>
+              <option value="total">total</option>
+            </select>
+            <input class="input" id="new-key-models" maxlength="300" placeholder="allowed models (optional, e.g. claude-*, gpt-4.1*)" aria-label="Allowed model patterns">
+            <button class="btn btn-primary" id="mint" type="button" disabled>Create key</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="bg-h">
+        <header><div><p class="cmd"><span data-glyph="shield"></span>$ xlaunch budget</p><h2 id="bg-h">Workspace budget &amp; alerts</h2></div></header>
+        <div class="bd"><div id="budget"><p class="loading">Reading workspace budget</p></div></div>
+      </section>
       <section class="panel" aria-labelledby="hn-h">
         <header><div><p class="cmd"><span data-glyph="terminal"></span>$ xlaunch web</p><h2 id="hn-h">Your harness</h2></div></header>
         <div class="bd"><div id="harness"></div></div>
-      </section>
-      <section class="panel" aria-labelledby="ky-h">
-        <header><div><p class="cmd"><span data-glyph="key"></span>$ xlaunch keys</p><h2 id="ky-h">API keys</h2></div><code class="aside" id="keys-base"></code></header>
-        <div class="bd"><div id="key-reveal"></div><div id="keys-list"></div><div class="row-form" style="margin-top:16px"><input class="input" id="new-key" maxlength="100" placeholder="key name, e.g. laptop" aria-label="New key name"><button class="btn btn-primary" id="mint" type="button" disabled>Create key</button></div></div>
       </section>
       <section class="panel" id="lg-panel" aria-labelledby="lg-h">
         <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div><div class="panel-actions" id="ledger-actions"></div></header>

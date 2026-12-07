@@ -49,11 +49,12 @@
       <a href="#capabilities"><span>./</span>agent</a>
       <a href="#gateway"><span>./</span>gateway</a>
       <a href="#pricing"><span>./</span>pricing</a>
+      <a href="/security"><span>./</span>security</a>
       <a href="#faq"><span>./</span>faq</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-quiet btn-sm hide-sm" href="/signin" data-when-signed-out>sign in</a>
-      <a class="btn btn-primary btn-sm" href="/signup" data-when-signed-out>start free</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Get API key</a>
       <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>account</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu">
         <svg><use href="#i-menu"/></svg>
@@ -67,6 +68,7 @@
     <a href="#capabilities">./agent</a>
     <a href="#gateway">./gateway</a>
     <a href="#pricing">./pricing</a>
+    <a href="/security">./security</a>
     <a href="#faq">./faq</a>
     <a href="/signin" data-when-signed-out>sign in</a>
   </div>
@@ -82,7 +84,7 @@
     <div class="hero-grid">
       <div>
         <p class="pill"><span class="dot" aria-hidden="true"></span><span class="t"><b>$ xlaunch harness --status</b> &rarr; controlled velocity &middot; 21 tools &middot; 99+ models</span></p>
-        <h1 class="h-lines"><span><span>Ship AI agents without</span></span><span><span><em>runaway spend</em>or silent failures.<span class="caret" aria-hidden="true"></span></span></span></h1>
+        <h1 class="h-lines"><span><span>Ship AI agents without</span></span><span><span><em>runaway spend</em> or silent failures.<span class="caret" aria-hidden="true"></span></span></span></h1>
         <p class="lede">Xlaunch is the control plane for teams operating AI agents in production: sandboxed agent execution, per-key budgets, model failover, and replayable audit logs behind one OpenAI- and Anthropic-compatible gateway.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/signup?intent=gateway" data-cta="gateway"><svg><use href="#i-arrow"/></svg><span>Get Gateway API key</span></a>
@@ -484,20 +486,23 @@
         <div class="cline"><span class="p">$</span><code>xlaunch --version</code></div></div>
       <div class="step" data-reveal><div class="n">02</div><h3>Open the workspace</h3><p>The UI comes up on 127.0.0.1:3080. Pick a folder — that folder is what the agent may touch.</p>
         <div class="cline"><span class="p">$</span><code>xlaunch web</code></div></div>
-      <div class="step" data-reveal><div class="n">03</div><h3>Put it to work</h3><p>Work beside it locally, or hand it to Xlaunch Deploy and let it run on a schedule, on your own servers.</p>
-        <div class="cline"><span class="p">$</span><code>xl deploy</code></div></div>
+      <div class="step" data-reveal><div class="n">03</div><h3>Connect Gateway &amp; budgets</h3><p>Point Claude Code, Cursor, or any SDK at gateway.xlaunch.work with per-key budgets, model allowlists, and replayable logs.</p>
+        <div class="cline"><span class="p">$</span><code>ANTHROPIC_BASE_URL=https://gateway.xlaunch.work claude</code></div></div>
     </div>
 
     <div class="split">
       <div data-reveal>
-        <h3 style="font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.08">Actually, it's just this.</h3>
-        <p class="muted" style="margin-top:16px;max-width:48ch">Point Xlaunch at your agent file. That's the whole config. No YAML novels, no Kubernetes rabbit holes.</p>
-        <ul class="ticks"><li>Auto-detects Python or Node projects</li><li>Handles secrets, retries, and scaling</li><li>Gives you a live URL + dashboard</li></ul>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.08">Hosted runners</h3>
+          <span class="status status-beta"><i aria-hidden="true"></i>Planned</span>
+        </div>
+        <p class="muted" style="margin-top:16px;max-width:48ch">Xlaunch Deploy (hosted scheduled runners on your repos) is planned after Gateway and local Harness stabilize. Today, run the Harness locally and route inference through Gateway.</p>
+        <ul class="ticks"><li>Local Harness (Beta) with 21 tools works today</li><li>Gateway budgets &amp; failover (Live) work today</li><li>Hosted Deploy runners open to pilot partners later</li></ul>
       </div>
       <div class="term" data-reveal>
         <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>terminal</span></div>
         <div class="term-body">
-<div class="c">xl init my-agent</div><div class="ok">detected python 3.11 · openai · langchain</div><div class="ok">created xl.toml</div><div>&nbsp;</div><div class="c">xlaunch web</div><div class="ok">built runtime bundle (2.1s)</div><div class="ok">workspace ~/code/acme · preset workspace-write</div><div class="ok">live at http://127.0.0.1:3080</div><div>&nbsp;</div><div class="out">  everything is under control.</div>
+<div class="c">export ANTHROPIC_BASE_URL="https://gateway.xlaunch.work"</div><div class="c">export ANTHROPIC_API_KEY="sk-cp-…"</div><div>&nbsp;</div><div class="c">xlaunch web</div><div class="ok">workspace ~/code/acme · preset workspace-write</div><div class="ok">gateway failover + per-key budget active</div><div class="ok">live at http://127.0.0.1:3080</div><div>&nbsp;</div><div class="out">  replayable ledger &amp; audit trail ready.</div>
         </div>
       </div>
     </div>
@@ -516,10 +521,10 @@
     <div class="stack" data-reveal>
       <div><b>OpenAI</b><span>MODELS</span></div><div><b>Anthropic</b><span>MODELS</span></div><div><b>Gemini</b><span>MODELS</span></div><div><b>Hugging Face</b><span>MODELS</span></div>
       <div><b>Ollama</b><span>LOCAL MODELS</span></div><div><b>MCP</b><span>TOOLS</span></div><div><b>ACP</b><span>AGENTS</span></div><div><b>LangChain</b><span>AGENTS</span></div>
-      <div><b>LlamaIndex</b><span>AGENTS</span></div><div><b>CrewAI</b><span>AGENTS</span></div><div><b>LSP</b><span>CODE</span></div><div><b>Sui</b><span>CHAIN</span></div>
-      <div><b>git</b><span>VCS</span></div><div><b>GitHub Actions</b><span>CI/CD</span></div><div><b>Docker</b><span>CONTAINERS</span></div><div><b>Kubernetes</b><span>ORCHESTRATION</span></div>
-      <div><b>Traefik</b><span>PROXY</span></div><div><b>Postgres</b><span>DATA</span></div><div><b>Redis</b><span>QUEUE</span></div><div><b>Node.js</b><span>RUNTIME</span></div>
-      <div><b>Python</b><span>RUNTIME</span></div><div><b>TypeScript</b><span>LANGUAGE</span></div><div><b>macOS · Windows · Linux</b><span>DESKTOP</span></div><div><b>JSON-RPC</b><span>PROTOCOL</span></div>
+      <div><b>LlamaIndex</b><span>AGENTS</span></div><div><b>CrewAI</b><span>AGENTS</span></div><div><b>LSP</b><span>CODE</span></div><div><b>Claude Code</b><span>CODING AGENT</span></div>
+      <div><b>Cursor</b><span>IDE</span></div><div><b>Codex CLI</b><span>CLI AGENT</span></div><div><b>git</b><span>VCS</span></div><div><b>GitHub Actions</b><span>CI/CD</span></div>
+      <div><b>Docker</b><span>CONTAINERS</span></div><div><b>Postgres</b><span>DATA</span></div><div><b>Node.js</b><span>RUNTIME</span></div><div><b>Python</b><span>RUNTIME</span></div>
+      <div><b>TypeScript</b><span>LANGUAGE</span></div><div><b>macOS · Windows · Linux</b><span>DESKTOP</span></div><div><b>JSON-RPC</b><span>PROTOCOL</span></div><div><b>NOWPayments</b><span>SETTLEMENT</span></div>
     </div>
     <div class="term term-narrow" style="margin-top:32px" data-reveal>
       <div class="term-body" style="min-height:0"><div class="c">xl doctor</div><div class="out">checking runtime…</div><div class="out">checking model providers…</div><div class="ok">all systems nominal</div><div class="out">exit code 0</div></div>
@@ -547,10 +552,23 @@
         <figure class="streamfig">
           <div class="stream" data-stream="OpenAI,Anthropic,Gemini,Ollama,+12 more" role="img" aria-label="Diagram: requests leave your code, pass through gateway.xlaunch.work and are routed to OpenAI, Anthropic, Gemini, Ollama and 12+ other providers."></div>
         </figure>
-        <div class="term code">
-          <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>gateway — 200 OK</span></div>
+        <div class="term code" data-quickstart>
+          <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span id="qs-win-label">quickstart — Claude Code</span></div>
           <div class="term-body">
-<div class="cm"># swap one line, keep your code</div><div><span class="k">from</span> openai <span class="k">import</span> OpenAI</div><div>client = OpenAI(base_url=<span class="s">"https://gateway.xlaunch.work/v1"</span>)</div><div>&nbsp;</div><div class="cm"># anthropic? same deal</div><div>client = anthropic.Anthropic(</div><div>    base_url=<span class="s">"https://gateway.xlaunch.work"</span>)</div><div>&nbsp;</div><div class="ok">openai · anthropic · gemini · local · mcp</div><div class="ok">multi-provider failover · 99+ live models · $2/1M tokens</div>
+            <div class="pill-group" role="tablist" aria-label="Gateway quickstarts" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px">
+              <button class="btn btn-sm btn-primary" type="button" data-qs-tab="claude" aria-selected="true">Claude Code</button>
+              <button class="btn btn-sm btn-quiet" type="button" data-qs-tab="cursor" aria-selected="false">Cursor</button>
+              <button class="btn btn-sm btn-quiet" type="button" data-qs-tab="codex" aria-selected="false">Codex CLI</button>
+              <button class="btn btn-sm btn-quiet" type="button" data-qs-tab="openai" aria-selected="false">OpenAI SDK</button>
+              <button class="btn btn-sm btn-quiet" type="button" data-qs-tab="anthropic" aria-selected="false">Anthropic SDK</button>
+            </div>
+            <pre id="qs-code" style="margin:0;white-space:pre-wrap;font:400 0.8125rem/1.55 var(--mono)">export ANTHROPIC_BASE_URL="https://gateway.xlaunch.work"
+export ANTHROPIC_API_KEY="sk-cp-..."
+claude</pre>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="ok">multi-provider failover · per-key budget · replayable audit log</span>
+              <button class="copy" type="button" id="qs-copy" data-copy="" aria-label="Copy quickstart snippet"><svg><use href="#i-copy"/></svg><span data-copy-label>copy</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -559,11 +577,11 @@
     <div class="section-cta-strip" data-reveal>
       <div>
         <h3>Acquire your API key on Xlaunch Gateway — pay strictly per token</h3>
-        <p>Start with $5 free credit on email verification, browse all 99+ live models, and fund non-expiring credits via 300+ coins or USDC/SUI.</p>
+        <p>Start with $5 free credit on email verification, test Claude Code or OpenAI/Anthropic SDKs in minutes, and fund via 300+ coins (NOWPayments) or direct SUI/USDC.</p>
       </div>
       <div class="actions" style="margin-top:0">
-        <a class="btn btn-primary" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg><span>Claim $5 Free on Gateway</span></a>
-        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">Explore Xlaunch Gateway</a>
+        <a class="btn btn-primary" href="/signup?intent=gateway"><svg><use href="#i-arrow"/></svg><span>Get Gateway API key</span></a>
+        <a class="btn btn-ghost" href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">Explore live catalog</a>
       </div>
     </div>
   </div>
@@ -630,7 +648,7 @@
       <p class="cmd"><span data-glyph="tag"></span>$ cat pricing.toml</p>
       <p class="eyebrow"><span class="n">11</span><span class="t">Pricing</span></p>
       <h2 class="h-lines"><span><span>Pay per token, at per-model cost-plus rates</span></span><span><span><span class="status status-live"><i aria-hidden="true"></i>Live</span></span></span></h2>
-      <p>Start free with $5 credit on email verify, then pay strictly per token routed on <a href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">gateway.xlaunch.work</a>. Fund anytime with 300+ coins via NOWPayments or direct SUI &amp; USDC — zero seat fees or subscriptions.</p>
+      <p>No forced subscription or seat tax — start with $5 credit on email verification, pay per token via NOWPayments (300+ coins) or direct SUI &amp; USDC, and add the optional <strong>Team Pilot ($149/workspace/month)</strong> when your engineering team needs shared governance and concierge onboarding.</p>
     </div>
     <div class="plans">
       <article class="card plan" data-reveal>
@@ -638,7 +656,7 @@
         <p class="small muted" style="margin-top:8px">Test any live model through Gateway or Harness before topping up.</p>
         <div class="price"><b>$0</b><span>to start</span></div>
         <p class="quota">$5 free Gateway credit on email verify</p>
-        <a class="btn btn-ghost btn-block" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener" data-plan="free">Claim $5 free credit</a>
+        <a class="btn btn-ghost btn-block" href="/signup?intent=gateway" data-plan="free">Claim $5 free credit</a>
         <ul class="ticks"><li>Full Harness with 21 tools included free</li><li>Unlimited local workspaces &amp; sessions</li><li>All 99+ live Gateway models &amp; 6 protocols</li><li>No card required · non-expiring balance</li></ul>
       </article>
       <article class="card plan pop" data-reveal>
@@ -679,6 +697,32 @@
           <tr><td>Support</td><td>Community</td><td>Community</td><td>Email</td><td>Priority, pilot onboarding</td></tr>
         </tbody>
       </table>
+    <div class="panel" id="calc-panel" data-reveal style="margin-top:28px;background:var(--bg-sunken)">
+      <div class="bd" style="padding:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <div>
+            <p class="cmd"><span data-glyph="hash"></span>$ xlaunch budget --estimate</p>
+            <h3 style="margin-top:4px">Monthly Token &amp; Budget Estimator</h3>
+          </div>
+          <span class="small faint">Transparent arithmetic · $2/1M flat or cost-plus Team Pilot</span>
+        </div>
+        <div class="row-form" style="margin-top:16px;flex-wrap:wrap">
+          <label class="small" style="display:grid;gap:6px;flex:1;min-width:170px">
+            <span>Monthly input tokens (millions)</span>
+            <input class="input" id="calc-in-m" type="number" min="0" step="1" value="10">
+          </label>
+          <label class="small" style="display:grid;gap:6px;flex:1;min-width:170px">
+            <span>Monthly output tokens (millions)</span>
+            <input class="input" id="calc-out-m" type="number" min="0" step="1" value="3">
+          </label>
+          <label class="small" style="display:grid;gap:6px;flex:1;min-width:170px">
+            <span>Active agent / engineer keys</span>
+            <input class="input" id="calc-keys" type="number" min="1" step="1" value="4">
+          </label>
+        </div>
+        <p class="small" id="calc-output" style="margin-top:14px">Estimated Gateway usage at $2/1M combined tokens: <strong>$26.00/mo</strong> (6,500,000 tokens/key cap suggested) · Recommended: Builder Credit Pack ($25) or Team Pilot for shared governance.</p>
+      </div>
+    </div>
     <p class="pay-row">Powered by <a href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">gateway.xlaunch.work</a> &nbsp;·&nbsp; NOWPayments (300+ coins) &nbsp;·&nbsp; Direct SUI &amp; USDC (Base &amp; Ethereum)</p>
   </div>
 </section>
@@ -716,9 +760,9 @@
         <h2 class="h-lines"><span><span>Put a harness around your agents</span></span></h2>
         <p class="muted" style="margin-top:16px">Start free with $5 Gateway credit, wire your first workspace, and ship verifiable agentic engineering in minutes.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://gateway.xlaunch.work/portal/signup" target="_blank" rel="noopener" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Claim $5 free on Gateway</span></a>
+          <a class="btn btn-primary" href="/signup?intent=gateway" data-when-signed-out><svg><use href="#i-arrow"/></svg><span>Get Gateway API key</span></a>
           <a class="btn btn-primary" href="/account" data-when-signed-in hidden><svg><use href="#i-arrow"/></svg><span>Open your account</span></a>
-          <a class="btn btn-ghost" href="https://gateway.xlaunch.work/" target="_blank" rel="noopener">Explore Xlaunch Gateway</a>
+          <a class="btn btn-ghost" href="/security">Security &amp; live status</a>
         </div>
       </div>
     </div>
@@ -728,7 +772,7 @@
 <aside class="funnel-dock" id="funnel-dock" data-visible="false" aria-label="Quick start">
   <span class="dock-dot" aria-hidden="true"></span>
   <span class="dock-txt"><b>Xlaunch Harness</b> · $5 free Gateway credit</span>
-  <a class="btn btn-primary btn-sm" href="/signup" data-when-signed-out>Start free</a>
+  <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Get API key</a>
   <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
   <button class="dock-close" type="button" data-funnel-close aria-label="Dismiss quick start bar">&times;</button>
 </aside>
@@ -742,11 +786,11 @@
     <div class="foot-grid">
       <div class="about">
         <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo logo-lg" data-logo="launch,work,agent"><img src="/svg/logo.svg" alt=""></span></a>
-        <p class="small muted" style="margin-top:16px">The production runtime for shipping AI agents — for creators, coders, writers, and automation.</p>
+        <p class="small muted" style="margin-top:16px">The control plane for engineering teams operating AI agents in production — sandboxed execution, scoped budgets, failover, and replayable audit logs.</p>
       </div>
       <div><h4>./PRODUCT</h4><nav aria-label="Product"><a href="#capabilities">capabilities</a><a href="#workbench">workbench</a><a href="#gateway">gateway</a><a href="#pricing">pricing</a><a href="#download">download</a></nav></div>
-      <div><h4>./ACCOUNT</h4><nav aria-label="Account"><a href="/signup">create account</a><a href="/signin">sign in</a><a href="/account">balance &amp; keys</a></nav></div>
-      <div><h4>./COMPANY</h4><nav aria-label="Company"><a href="https://xlaunch.work/">xlaunch.work</a><a href="#faq">faq</a></nav></div>
+      <div><h4>./ACCOUNT</h4><nav aria-label="Account"><a href="/signup?intent=gateway">create account</a><a href="/signin">sign in</a><a href="/account">balance &amp; keys</a></nav></div>
+      <div><h4>./TRUST</h4><nav aria-label="Trust"><a href="/security">security &amp; status</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><a href="#faq">faq</a></nav></div>
     </div>
     <div class="legal"><span>© <span data-year>2026</span> Northlatch Labs LLC</span><span>exit code 0</span></div>
   </div>

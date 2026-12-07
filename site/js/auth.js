@@ -9,7 +9,12 @@
 
   var params = new URLSearchParams(location.search);
   var next = params.get("next");
-  var dest = next && next.charAt(0) === "/" && next.charAt(1) !== "/" ? next : "/account";
+  var intent = params.get("intent");
+  var plan = params.get("plan");
+  var carry = "";
+  if (intent && !next) carry = "?intent=" + encodeURIComponent(intent);
+  else if (plan && !next) carry = "?plan=" + encodeURIComponent(plan);
+  var dest = next && next.charAt(0) === "/" && next.charAt(1) !== "/" ? next : ("/account" + carry);
 
   if (XL.session.get()) { location.replace(dest); return; }
 
@@ -18,7 +23,12 @@
       err = document.getElementById("auth-error"), okBox = document.getElementById("auth-success"),
       btn = document.getElementById("auth-submit"), swap = document.getElementById("auth-swap");
 
-  if (next && swap) swap.href = swap.getAttribute("href") + "?next=" + encodeURIComponent(next);
+  if (swap) {
+    var swapQuery = next
+      ? ("?next=" + encodeURIComponent(next))
+      : (intent ? ("?intent=" + encodeURIComponent(intent)) : (plan ? ("?plan=" + encodeURIComponent(plan)) : ""));
+    if (swapQuery) swap.href = swap.getAttribute("href") + swapQuery;
+  }
   if (!XL.accounts) document.getElementById("auth-unconfigured").hidden = false;
 
   function tooShort() { return creating && pass.value.length > 0 && pass.value.length < MIN; }
@@ -44,7 +54,10 @@
       }
       if (r.ok && creating && r.value && r.value.verificationRequired) {
         var addr = typeof r.value.email === "string" ? r.value.email : email.value.trim();
-        var signinHref = "/signin" + (next ? "?next=" + encodeURIComponent(next) : "");
+        var signinQuery = next
+          ? ("?next=" + encodeURIComponent(next))
+          : (intent ? ("?intent=" + encodeURIComponent(intent)) : (plan ? ("?plan=" + encodeURIComponent(plan)) : ""));
+        var signinHref = "/signin" + signinQuery;
         if (okBox) {
           okBox.innerHTML = "";
           okBox.appendChild(document.createTextNode("Account created for " + addr + ". Check your inbox and click the verification link to unlock your $5 starter credit and API keys, then "));

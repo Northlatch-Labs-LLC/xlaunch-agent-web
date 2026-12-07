@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security, Architecture &amp; Live Status — Xlaunch</title>
+<meta name="description" content="Live Xlaunch Gateway status, logging &amp; retention defaults, credential cryptography, failover idempotency semantics, subprocessors, and security contact.">
+<meta name="theme-color" content="#0a0f0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/xl.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav shell-top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/"><span>./</span>home</a>
+      <a href="/#gateway"><span>./</span>gateway</a>
+      <a href="/#pricing"><span>./</span>pricing</a>
+      <a href="/security"><span>./</span>security</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-quiet btn-sm hide-sm" href="/signin" data-when-signed-out>sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Get API key</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="acct">
+  <div class="wrap">
+    <div class="acct-banner">
+      <img class="acct-banner-bg" src="/img/optical-gate.webp" alt="" aria-hidden="true" />
+      <div class="acct-head">
+        <div>
+          <p class="cmd"><span data-glyph="shield"></span>$ xlaunch status --verify</p>
+          <h1>Security, Trust &amp; Live Status</h1>
+          <p class="small muted" style="margin-top:8px;max-width:62ch">Exact operational behavior implemented in Xlaunch Gateway and Harness — no unverified guarantees, no hidden telemetry.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
+      </div>
+    </div>
+
+    <div class="acct-grid">
+      <section class="panel tone-emerald" aria-labelledby="status-h">
+        <header>
+          <div><p class="cmd"><span data-glyph="bolt"></span>$ curl -s https://gateway.xlaunch.work/readyz</p><h2 id="status-h">Live Gateway Operational Status</h2></div>
+          <button class="btn btn-quiet btn-sm" id="status-refresh" type="button">Refresh</button>
+        </header>
+        <div class="bd"><div id="live-status"><p class="loading">Probing gateway.xlaunch.work /livez &amp; /readyz</p></div></div>
+      </section>
+
+      <div class="acct-grid two">
+        <section class="panel" aria-labelledby="log-h">
+          <header><div><p class="cmd"><span data-glyph="ledger"></span>$ cat logging-policy.md</p><h2 id="log-h">Prompt Logging &amp; Retention</h2></div></header>
+          <div class="bd">
+            <ul class="ticks">
+              <li><strong>Metadata-only request ledger:</strong> Gateway <code>requests</code> analytics stores timestamp, platform, model ID, token counts, latency, HTTP status, and micro-dollar charge/cost — <strong>not</strong> raw prompt or completion bodies.</li>
+              <li><strong>Client IP / UA opt-out:</strong> Setting <code>REQUEST_ANALYTICS_LOG_CLIENT=false</code> stores <code>NULL</code> for caller IP and User-Agent while keeping spend caps operational.</li>
+              <li><strong>Bounded retention:</strong> Analytics rows are pruned by <code>REQUEST_ANALYTICS_RETENTION_DAYS</code> and <code>REQUEST_ANALYTICS_MAX_ROWS</code>; customer billing ledger entries remain append-only for financial auditability.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="crypto-h">
+          <header><div><p class="cmd"><span data-glyph="key"></span>$ cat key-handling.md</p><h2 id="crypto-h">Credentials &amp; Payment Security</h2></div></header>
+          <div class="bd">
+            <ul class="ticks">
+              <li><strong>Customer API keys (<code>sk-cp-...</code>):</strong> Plaintext is shown once at creation; authentication verifies <code>SHA-256</code> digests with <code>HMAC-SHA256</code> constant-time comparison (<code>crypto.timingSafeEqual</code>).</li>
+              <li><strong>Encrypted secrets at rest:</strong> Stored provider keys and masked customer key copies are encrypted with <code>AES-256-GCM</code> under operator <code>ENCRYPTION_KEY</code>.</li>
+              <li><strong>Payment verification:</strong> NOWPayments IPN callbacks verify <code>HMAC-SHA512</code> over sorted JSON; direct SUI/EVM wallets require signed ownership challenges (<code>personal_sign</code> / Sui personal message) and settle idempotently via <code>UNIQUE(chain, tx_hash)</code>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="acct-grid two">
+        <section class="panel" aria-labelledby="failover-h">
+          <header><div><p class="cmd"><span data-glyph="fork"></span>$ cat failover-semantics.md</p><h2 id="failover-h">Failover &amp; Idempotency Semantics</h2></div></header>
+          <div class="bd">
+            <ul class="ticks">
+              <li><strong>Pre-stream failover:</strong> Upstream <code>429</code>, <code>5xx</code>, or pre-token connection failures automatically bench the failing key/route and retry the next healthy candidate before headers flush to your client.</li>
+              <li><strong>Mid-stream safety:</strong> Once response bytes commit to the client stream, Gateway never silently replays the turn behind your back — preventing duplicate tool calls or external side effects.</li>
+              <li><strong>Idempotency keys:</strong> Non-streaming requests carrying <code>Idempotency-Key</code> use fingerprint-checked claim storage (<code>idempotency_claims</code>) to return cached results safely on network retry.</li>
+              <li><strong>Cache &amp; compression controls:</strong> Response caching and prompt compression are operator-configured with explicit request bypass headers.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="subproc-h">
+          <header><div><p class="cmd"><span data-glyph="stack"></span>$ cat subprocessors.md</p><h2 id="subproc-h">Subprocessors &amp; Disclosure</h2></div></header>
+          <div class="bd">
+            <ul class="ticks">
+              <li><strong>Upstream model providers:</strong> Requests route only to configured providers in the catalog (and within any per-key <code>allowed_models</code> allowlist you set).</li>
+              <li><strong>NOWPayments.io:</strong> Hosted cryptocurrency invoicing and IPN settlement when you fund via NOWPayments (no card numbers are collected or stored by Xlaunch).</li>
+              <li><strong>Infrastructure:</strong> Vercel (static <code>xlaunch.work</code> site) and Northlatch Gateway hosting (<code>gateway.xlaunch.work</code>).</li>
+              <li><strong>Vulnerability disclosure:</strong> Report security issues directly to <a class="accent" href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/js/blocks.js" defer></script>
+<script src="/js/site.js" defer></script>
+<script src="/js/security.js" defer></script>
+</body>
+</html>
