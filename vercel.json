@@ -29,7 +29,11 @@
       ]
     },
     {
-      "source": "/(account|signin|signup)(\\.html)?$",
+      "source": "/(account|signin|signup)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+    },
+    {
+      "source": "/(account|signin|signup).html",
       "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
     },
     {
