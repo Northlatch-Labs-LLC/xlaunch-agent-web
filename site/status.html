@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System Status — Xlaunch Live Monitoring</title>
+<meta name="description" content="Real-time operational status for Xlaunch Gateway (/livez, /readyz, /customer-api/catalog) and static web delivery.">
+<link rel="canonical" href="https://xlaunch.work/status">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
+        <li class="nav-item"><a class="nav-link" href="/changelog">Changelog</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/status">Status</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>System status</span></nav>
+      <p class="eyebrow">Real-time health</p>
+      <h1>Xlaunch System Status</h1>
+      <p class="lead">Live browser probes directly against <code>https://gateway.xlaunch.work/livez</code>, <code>/readyz</code>, and <code>/customer-api/catalog</code>. Nothing here is cached or mocked.</p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap">
+      <div class="card">
+        <div class="card-head">
+          <h2>Gateway operational telemetry</h2>
+          <button class="btn btn-secondary btn-sm" id="status-refresh" type="button">Run probe now</button>
+        </div>
+        <div id="live-status"><p class="loading">Probing gateway.xlaunch.work…</p></div>
+        <div id="status-catalog" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <h3>Incident reporting &amp; maintenance</h3>
+        <p class="small muted">Report service disruptions to <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a> or security-related availability findings to <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/security">Security</a> · <a href="/changelog">Changelog</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/security.js" defer></script>
+<script src="/js/status.js" defer></script>
+</body>
+</html>

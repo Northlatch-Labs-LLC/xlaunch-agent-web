@@ -3,38 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your account — Xlaunch</title>
+<title>Workspace Account — Xlaunch</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0f0c">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/xl.css">
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav shell-top">
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    <div class="nav-cta"><a class="btn btn-quiet btn-sm hide-sm" href="/security">security &amp; status</a><a class="btn btn-quiet btn-sm hide-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">api docs</a><span class="small faint hide-sm" id="who"></span><button class="btn btn-ghost btn-sm" id="signout" type="button">sign out</button></div>
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API docs</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <span class="small faint hide-mobile" id="who"></span>
+      <button class="btn btn-outline btn-sm" id="signout" type="button">Sign out</button>
+    </div>
   </div>
 </header>
+
 <main id="main" class="acct">
   <div class="wrap">
     <div class="acct-banner">
-      <img class="acct-banner-bg" src="/img/optical-gate.webp" alt="" aria-hidden="true" />
       <div class="acct-head">
         <div>
-          <p class="cmd"><span data-glyph="user"></span>$ xlaunch account --status=live</p>
+          <p class="eyebrow">Control plane workspace</p>
           <h1>Your account</h1>
         </div>
-        <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-outline btn-sm" href="/contact-sales">Book pilot / invoicing</a>
+          <a class="btn btn-outline btn-sm" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Gateway API Docs &rarr;</a>
+        </div>
       </div>
       <nav class="acct-jump" aria-label="Account sections">
         <a href="#qs-h">Quickstart</a>
@@ -51,30 +65,30 @@
     <div id="verify-banner" style="margin-bottom:16px"></div>
     <div id="notice" aria-live="polite" style="margin-bottom:16px"></div>
     <div class="acct-grid">
-      <section class="panel tone-emerald" aria-labelledby="qs-h">
-        <header><div><p class="cmd"><span data-glyph="bolt"></span>$ xlaunch connect</p><h2 id="qs-h">Connect an agent &amp; send a live test</h2></div><span class="badge badge-ok">Interactive</span></header>
+      <section class="panel" aria-labelledby="qs-h">
+        <header><div><p class="cmd">$ xlaunch connect</p><h2 id="qs-h">Connect an agent &amp; send a live test</h2></div><span class="badge badge-ok">Interactive</span></header>
         <div class="bd"><div id="quickstart"><p class="loading">Preparing quickstart</p></div></div>
       </section>
       <div class="acct-grid two">
-      <section class="panel tone-emerald" aria-labelledby="bal-h">
-        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch balance</p><h2 id="bal-h">Balance</h2></div></header>
-        <div class="bd"><div id="balance"><p class="loading">Reading your balance</p></div></div>
-      </section>
-      <section class="panel tone-cyan" aria-labelledby="card-h">
-        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add</p><h2 id="card-h">Instant checkout (NOWPayments)</h2></div></header>
-        <div class="bd"><div id="cards"></div></div>
-      </section>
+        <section class="panel" aria-labelledby="bal-h">
+          <header><div><p class="cmd">$ xlaunch balance</p><h2 id="bal-h">Balance</h2></div></header>
+          <div class="bd"><div id="balance"><p class="loading">Reading your balance</p></div></div>
+        </section>
+        <section class="panel" aria-labelledby="card-h">
+          <header><div><p class="cmd">$ xlaunch credit add</p><h2 id="card-h">Instant checkout (NOWPayments)</h2></div></header>
+          <div class="bd"><div id="cards"></div></div>
+        </section>
       </div>
-      <section class="panel tone-violet" aria-labelledby="cr-h">
-        <header><div><p class="cmd"><span data-glyph="coin"></span>$ xlaunch credit add --crypto</p><h2 id="cr-h">Pay with crypto</h2></div></header>
+      <section class="panel" aria-labelledby="cr-h">
+        <header><div><p class="cmd">$ xlaunch credit add --crypto</p><h2 id="cr-h">Pay with crypto</h2></div></header>
         <div class="bd"><div id="crypto"><p class="loading">Reading payment routes</p></div></div>
       </section>
       <section class="panel" aria-labelledby="pl-h">
-        <header><div><p class="cmd"><span data-glyph="tag"></span>$ xlaunch plan</p><h2 id="pl-h">Credit packs</h2></div></header>
+        <header><div><p class="cmd">$ xlaunch plan</p><h2 id="pl-h">Credit packs</h2></div></header>
         <div class="bd"><div id="plans"></div></div>
       </section>
       <section class="panel" aria-labelledby="ky-h">
-        <header><div><p class="cmd"><span data-glyph="key"></span>$ xlaunch keys</p><h2 id="ky-h">API keys &amp; per-key limits</h2></div><code class="aside" id="keys-base"></code></header>
+        <header><div><p class="cmd">$ xlaunch keys</p><h2 id="ky-h">API keys &amp; per-key limits</h2></div><code class="aside" id="keys-base"></code></header>
         <div class="bd">
           <div id="key-reveal"></div>
           <div id="keys-list"></div>
@@ -92,22 +106,29 @@
         </div>
       </section>
       <section class="panel" aria-labelledby="bg-h">
-        <header><div><p class="cmd"><span data-glyph="shield"></span>$ xlaunch budget</p><h2 id="bg-h">Workspace budget &amp; alerts</h2></div></header>
+        <header><div><p class="cmd">$ xlaunch budget</p><h2 id="bg-h">Workspace budget &amp; alerts</h2></div></header>
         <div class="bd"><div id="budget"><p class="loading">Reading workspace budget</p></div></div>
       </section>
       <section class="panel" aria-labelledby="hn-h">
-        <header><div><p class="cmd"><span data-glyph="terminal"></span>$ xlaunch web</p><h2 id="hn-h">Your harness</h2></div></header>
+        <header><div><p class="cmd">$ xlaunch web</p><h2 id="hn-h">Your harness</h2></div></header>
         <div class="bd"><div id="harness"></div></div>
       </section>
       <section class="panel" id="lg-panel" aria-labelledby="lg-h">
-        <header><div><p class="cmd"><span data-glyph="ledger"></span>$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div><div class="panel-actions" id="ledger-actions"></div></header>
+        <header><div><p class="cmd">$ xlaunch ledger --tail 200</p><h2 id="lg-h">Activity</h2></div><div class="panel-actions" id="ledger-actions"></div></header>
         <div class="bd" id="ledger-bd"><div id="ledger"></div></div>
       </section>
     </div>
   </div>
 </main>
-<script src="/js/blocks.js" defer></script>
-<script src="/js/site.js" defer></script>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/security">Security</a></span>
+    <span><a href="/status">System status</a></span>
+  </div>
+</footer>
+
+<script src="/js/enterprise.js" defer></script>
 <script src="/js/api.js" defer></script>
 <script src="/js/account.js" defer></script>
 </body>

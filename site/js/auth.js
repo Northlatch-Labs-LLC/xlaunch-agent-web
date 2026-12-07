@@ -31,6 +31,10 @@
   }
   if (!XL.accounts) document.getElementById("auth-unconfigured").hidden = false;
 
+  if (creating && window.XLtrack) {
+    window.XLtrack("signup_started", { ctaLocation: intent || plan || "direct" });
+  }
+
   function tooShort() { return creating && pass.value.length > 0 && pass.value.length < MIN; }
   function sync() {
     var short = tooShort();
@@ -48,11 +52,17 @@
 
     (creating ? api.signUp : api.signIn)(email.value.trim(), pass.value).then(function (r) {
       if (r.ok && r.value && typeof r.value.token === "string") {
+        if (creating && window.XLtrack) {
+          window.XLtrack("signup_completed", { ctaLocation: intent || plan || "direct" });
+        }
         XL.session.set({ token: r.value.token, email: typeof r.value.email === "string" ? r.value.email : email.value.trim() });
         location.replace(dest);
         return;
       }
       if (r.ok && creating && r.value && r.value.verificationRequired) {
+        if (window.XLtrack) {
+          window.XLtrack("signup_completed", { ctaLocation: intent || plan || "direct" });
+        }
         var addr = typeof r.value.email === "string" ? r.value.email : email.value.trim();
         var signinQuery = next
           ? ("?next=" + encodeURIComponent(next))

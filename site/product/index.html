@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xlaunch Products — Gateway, Agent Harness &amp; Deploy</title>
+<meta name="description" content="Explore Xlaunch Gateway (Live), Xlaunch Agent Harness (Beta), and Xlaunch Deploy (Planned).">
+<link rel="canonical" href="https://xlaunch.work/product">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Product</span></nav>
+      <p class="eyebrow">Product suite</p>
+      <h1>One control plane, clear availability at every layer</h1>
+      <p class="lead">Every Xlaunch product carries an explicit release status so your team knows what runs in production today and what remains in Beta or Planned development.</p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap grid-3">
+      <article class="card">
+        <div class="card-head">
+          <h2>Gateway</h2>
+          <span class="status status-live" data-product-badge="gateway"><i aria-hidden="true"></i>Live</span>
+        </div>
+        <p class="muted">Hosted multi-model proxy supporting OpenAI, Anthropic, Gemini, Ollama, and MCP with scoped keys, token budgets, model allowlists, failover, and CSV audit exports.</p>
+        <a class="btn btn-primary" href="/product/gateway" style="margin-top:auto">Explore Gateway</a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Agent Harness</h2>
+          <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+        </div>
+        <p class="muted">Local execution harness with 21 tools, Landlock/ACL workspace boundaries, fail-closed human approvals, and replayable JSONL logs.</p>
+        <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Harness</a>
+      </article>
+      <article class="card">
+        <div class="card-head">
+          <h2>Deploy</h2>
+          <span class="status status-planned" data-product-badge="deploy"><i aria-hidden="true"></i>Planned</span>
+        </div>
+        <p class="muted">Hosted scheduled agent runners with secrets management and concurrency controls. Currently scoped with design partners rather than generally available.</p>
+        <a class="btn btn-tertiary" href="/product/deploy" style="margin-top:auto;border:1px solid var(--color-border)">View Deploy status</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/security">Security</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

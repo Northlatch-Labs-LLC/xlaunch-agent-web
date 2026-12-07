@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subprocessors Register — Xlaunch by Northlatch Labs LLC</title>
+<meta name="description" content="Current infrastructure, payment, email, and upstream model provider subprocessors used by Xlaunch.">
+<link rel="canonical" href="https://xlaunch.work/legal/subprocessors">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap" style="max-width:960px">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Subprocessors</span></nav>
+      <p class="eyebrow">Legal · Updated December 7, 2026</p>
+      <h1>Subprocessors Register</h1>
+      <p class="lead">Third-party infrastructure, payment, email, and model inference providers engaged when operating <code>xlaunch.work</code> and hosted <code>gateway.xlaunch.work</code>.</p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap" style="max-width:960px">
+      <h2>Infrastructure &amp; application services</h2>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor / Component</th>
+              <th>Role</th>
+              <th>Data processed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gridframes (VPS host)</strong></td>
+              <td>Hosted Gateway runtime &amp; SQLite database</td>
+              <td>Account auth hashes, API key hashes, encrypted upstream keys, usage metadata, evaluation leads</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong></td>
+              <td>Static web hosting &amp; edge CDN (<code>xlaunch.work</code>)</td>
+              <td>Static site assets &amp; standard HTTP request metadata (IP/TLS termination)</td>
+            </tr>
+            <tr>
+              <td><strong>Transactional email provider (Resend / SMTP)</strong></td>
+              <td>Account verification, password resets, evaluation receipts</td>
+              <td>Recipient email address, verification/reset links, evaluation summary notifications</td>
+            </tr>
+            <tr>
+              <td><strong>NOWPayments</strong></td>
+              <td>Cryptocurrency checkout &amp; IPN webhooks</td>
+              <td>Order ID, requested USD credit amount, selected coin, payment status</td>
+            </tr>
+            <tr>
+              <td><strong>Public RPC / Sui, Ethereum, Base nodes</strong></td>
+              <td>Direct wallet transfer verification</td>
+              <td>Public wallet address and submitted transaction hash (when customer uses direct wallet top-up)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:40px">Upstream inference providers (per customer model selection)</h2>
+      <p class="muted">When you send an inference request through hosted Gateway, payload data is routed only to the upstream provider(s) required for the model you choose (or constrained by your key's <code>allowed_models</code> rule and BYOK configuration).</p>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Applicable traffic</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Anthropic</strong></td>
+              <td>Claude model requests (<code>claude-*</code>)</td>
+              <td>Standard commercial API terms (zero training on API payloads)</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong></td>
+              <td>GPT / Codex / o-series requests</td>
+              <td>Standard commercial API terms</td>
+            </tr>
+            <tr>
+              <td><strong>Google (Gemini API)</strong></td>
+              <td>Gemini model requests (<code>gemini-*</code>)</td>
+              <td>Paid commercial Gemini API tier</td>
+            </tr>
+            <tr>
+              <td><strong>Customer-supplied BYOK endpoints</strong></td>
+              <td>Requests routed with customer-configured provider keys / local Ollama</td>
+              <td>Direct to customer's own endpoint or provider account</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:24px">Questions or change-notification requests: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/dpa">DPA</a> · <a href="/legal/acceptable-use">Acceptable Use</a></span>
+    <span><a href="/security">Security architecture</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

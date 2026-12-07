@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Evaluation — Xlaunch Control Plane for Production AI Agents</title>
+<meta name="description" content="Evaluate Xlaunch Gateway and Harness against written technical success criteria: budgets, failover testing, latency separation, and audit exports.">
+<link rel="canonical" href="https://xlaunch.work/enterprise">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#evaluation-form">Book evaluation</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Production-control value proposition -->
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Enterprise</span></nav>
+      <p class="eyebrow">Enterprise technical evaluation</p>
+      <h1>Evaluate production agent controls on a real workload before committing</h1>
+      <p class="lead">Xlaunch helps engineering organizations enforce scoped model access, workspace boundaries, spending caps, failover behavior, and replayable records—backed by a structured pilot instead of vague sales promises.</p>
+    </div>
+  </section>
+
+  <!-- 2 & 3. Deployment model + Security & governance -->
+  <section class="section section-subtle">
+    <div class="wrap grid-2">
+      <article class="card">
+        <p class="eyebrow">Deployment &amp; integration</p>
+        <h2>Hosted Gateway or single-container Docker</h2>
+        <p class="muted">Integrate any OpenAI, Anthropic, Gemini, Ollama, or MCP client in minutes against <code>gateway.xlaunch.work</code>, or run the self-contained Gateway Docker image inside your own network with your own upstream provider keys.</p>
+        <p class="small muted">Local execution runs inside Xlaunch Agent Harness (<code>Beta · v0.3.0-beta.5</code>) on developer workstations or CI hosts with Landlock/ACL sandboxes.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Security &amp; governance</p>
+        <h2>Available today vs scoped in pilot</h2>
+        <ul class="check-list small">
+          <li><strong>Available today:</strong> Scoped <code>sk-cp-...</code> keys, per-key <code>allowed_models</code>, shared workspace caps, <code>AES-256-GCM</code> provider key encryption, metadata-only request logging, CSV ledger export, and HTTPS low-balance webhooks.</li>
+          <li><strong>Scoped during enterprise evaluations:</strong> SSO/SAML, SCIM, multi-role RBAC, regional pinning, and formal support SLAs are built against validated customer contracts rather than claimed before ready.</li>
+        </ul>
+        <a class="card-link" href="/security">Inspect full security documentation &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4, 5, 6. Reliability, Financial controls, Support -->
+  <section class="section section-white">
+    <div class="wrap grid-3">
+      <article class="card card-subtle">
+        <h3>4. Reliability &amp; failover semantics</h3>
+        <p class="small muted">Pre-stream upstream <code>429</code> and <code>5xx</code> errors automatically fail over across healthy provider keys before headers flush. Committed streams never silently replay mid-turn, and <code>Idempotency-Key</code> protects non-streaming retries.</p>
+      </article>
+      <article class="card card-subtle">
+        <h3>5. Usage attribution &amp; financial controls</h3>
+        <p class="small muted">Every request logs exact micro-dollar charge and upstream cost. Finance teams export RFC-4180 CSV statements and per-order payment receipts without waiting for end-of-month reconstruction.</p>
+      </article>
+      <article class="card card-subtle">
+        <h3>6. Support &amp; incident model</h3>
+        <p class="small muted">Security reports to <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> carry a 2-business-day acknowledgment target and 30-day remediation goal for high/critical findings. Pilot customers get a direct technical workshop channel; no fabricated 99.99% SLA is advertised.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7 & 8. Evaluation process & Evidence policy -->
+  <section class="section section-subtle">
+    <div class="wrap split-aside">
+      <div>
+        <p class="eyebrow">7. Evaluation process</p>
+        <h2>Written pilot success criteria</h2>
+        <p class="muted" style="margin-top:8px">Every scoped pilot runs against explicit technical gates agreed upfront:</p>
+        <ol class="steps-list" style="margin-top:20px">
+          <li><span class="n">1</span><div>Integrate one real workload behind scoped Gateway credentials.</div></li>
+          <li><span class="n">2</span><div>Verify per-key and workspace-wide budget enforcement (`429` before upstream spend).</div></li>
+          <li><span class="n">3</span><div>Test defined provider-failure scenarios (`429` / timeout failover).</div></li>
+          <li><span class="n">4</span><div>Measure Gateway proxy latency separately from upstream model latency.</div></li>
+          <li><span class="n">5</span><div>Inspect request rows and JSONL agent-run replay records.</div></li>
+          <li><span class="n">6</span><div>Produce a factual cost and reliability report from observed telemetry.</div></li>
+          <li><span class="n">7</span><div>Document any security, SSO, or deployment blockers honestly.</div></li>
+          <li><span class="n">8</span><div>Agree on rollout requirements and commercial terms only if gates pass.</div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <p class="eyebrow">8. Customer evidence policy</p>
+        <h3>Zero invented case studies</h3>
+        <p class="small muted">Northlatch Labs LLC does not publish anonymous "Fortune 500" logos or synthetic ROI calculators. Published case studies will appear once participating pilot organizations approve measured baseline-vs-post-rollout architectures.</p>
+        <a class="card-link" href="/product/gateway#failover-test">Inspect reproducible integration tests &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Technical evaluation form -->
+  <section class="section section-white" id="evaluation-form">
+    <div class="wrap" style="max-width:760px">
+      <div class="section-head">
+        <p class="eyebrow">9. Start an evaluation</p>
+        <h2>Book a technical evaluation</h2>
+        <p class="lead">Share your workload and constraints. Submissions go directly to our engineering intake queue and return a tracked reference ID.</p>
+      </div>
+      <div id="eval-error-summary" class="notice bad" role="alert" hidden style="margin-bottom:16px"></div>
+      <div id="eval-success" class="notice good" role="status" hidden style="margin-bottom:16px"></div>
+      <form id="eval-form" class="card form-grid" novalidate data-eval-form>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ev-name">Name *</label>
+            <input class="input" id="ev-name" name="name" type="text" required maxlength="120" autocomplete="name">
+            <span class="field-error" id="err-name" hidden></span>
+          </div>
+          <div class="field">
+            <label for="ev-email">Work email *</label>
+            <input class="input" id="ev-email" name="email" type="email" required maxlength="200" autocomplete="email">
+            <span class="field-error" id="err-email" hidden></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ev-company">Company *</label>
+          <input class="input" id="ev-company" name="company" type="text" required maxlength="160" autocomplete="organization">
+          <span class="field-error" id="err-company" hidden></span>
+        </div>
+        <div class="field">
+          <label for="ev-workload">Primary workload or problem *</label>
+          <textarea id="ev-workload" name="workload" required minlength="10" maxlength="2000" placeholder="Example: Cap Claude Code spend across 12 engineers and handle provider 429 failovers cleanly."></textarea>
+          <span class="field-error" id="err-workload" hidden></span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ev-providers">Current providers (optional)</label>
+            <input class="input" id="ev-providers" name="currentProviders" type="text" maxlength="300" placeholder="OpenAI, Anthropic, Gemini…">
+          </div>
+          <div class="field">
+            <label for="ev-volume">Expected monthly volume (optional)</label>
+            <input class="input" id="ev-volume" name="expectedVolume" type="text" maxlength="120" placeholder="e.g. 50M tokens/mo">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ev-deploy">Deployment constraints (optional)</label>
+            <input class="input" id="ev-deploy" name="deploymentConstraints" type="text" maxlength="500" placeholder="Hosted US, self-hosted Docker, BYOK…">
+          </div>
+          <div class="field">
+            <label for="ev-timing">Target timing (optional)</label>
+            <input class="input" id="ev-timing" name="timing" type="text" maxlength="120" placeholder="This month, Q1…">
+          </div>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="ev-website">Website</label>
+          <input id="ev-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit" id="ev-submit">Request technical evaluation</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/security">Security</a> · <a href="/pricing">Pricing</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/evaluation-form.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Notice — Xlaunch by Northlatch Labs LLC</title>
+<meta name="description" content="How Northlatch Labs LLC collects, stores, and minimizes data across xlaunch.work and gateway.xlaunch.work.">
+<link rel="canonical" href="https://xlaunch.work/legal/privacy">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap" style="max-width:860px">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Privacy Notice</span></nav>
+      <p class="eyebrow">Legal · Effective December 7, 2026</p>
+      <h1>Privacy Notice</h1>
+      <p class="lead">This notice describes how Northlatch Labs LLC ("Xlaunch", "we", "us") handles personal and operational information across <code>xlaunch.work</code> and <code>gateway.xlaunch.work</code>.</p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap prose" style="max-width:860px">
+      <h2>1. Data we collect</h2>
+      <ul>
+        <li><strong>Account credentials &amp; contact details:</strong> Email address, hashed password (`scrypt`), verification status, and session tokens used to authenticate to your workspace at <a href="/account">xlaunch.work/account</a>.</li>
+        <li><strong>Technical evaluation &amp; sales inquiries:</strong> Name, work email, company, workload summary, and optional attribution parameters (`utm_*`, landing page) submitted via <a href="/contact-sales">/contact-sales</a> or <a href="/enterprise">/enterprise</a>.</li>
+        <li><strong>Usage &amp; billing metadata:</strong> Per-request timestamps, API key identifier, requested/routed model, token counts, computed charge/cost in micro-dollars, latency, and HTTP status code. We do <strong>not</strong> persist inference prompt bodies or completion text in the Gateway billing ledger.</li>
+        <li><strong>Payment &amp; wallet records:</strong> NOWPayments invoice IDs and status notifications, or user-linked public blockchain wallet addresses and transaction hashes for Sui, Ethereum, or Base deposits.</li>
+        <li><strong>Minimal UI funnel events:</strong> First-party interaction events (for example page/tab clicks and key creation milestones) are stored in aggregate without API keys, authorization headers, or email addresses.</li>
+      </ul>
+
+      <h2>2. How we use information</h2>
+      <ul>
+        <li>Authenticate workspace sessions, verify email addresses before starter credit grants, and enforce key allowlists and token spend caps.</li>
+        <li>Route API requests to selected model providers and generate billing ledgers, CSV exports, and payment receipts.</li>
+        <li>Respond to technical evaluation requests and send low-balance alerts to customer-configured HTTPS webhook URLs.</li>
+        <li>Investigate abuse, automated scanning, and security incidents.</li>
+      </ul>
+
+      <h2>3. Local Agent Harness telemetry</h2>
+      <p>Xlaunch Agent Harness executes locally on your workstation or CI runner. Session transcripts, patches, and replayable JSONL checkpoints stay on your local filesystem unless you explicitly configure Harness to send inference requests through Gateway.</p>
+
+      <h2>4. Sharing and subprocessors</h2>
+      <p>We do not sell personal data. Request payloads sent through Gateway are forwarded to the upstream model provider needed to fulfill the requested model (or your own configured provider keys). Supporting infrastructure providers are listed on the <a href="/legal/subprocessors">Subprocessors register</a>.</p>
+
+      <h2>5. Retention &amp; your rights</h2>
+      <p>Billing ledger entries and payment records are retained while your account remains active and as required for accounting and tax compliance. You can export your usage ledger as CSV directly from <a href="/account">Account</a>, revoke API keys or unlink wallet addresses at any time, or request account deletion or data export by emailing <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p>
+
+      <h2>6. Cookies &amp; local browser storage</h2>
+      <p>We use essential browser storage (`sessionStorage` / `localStorage`) for your authenticated session token and UI attribution context. We do not load third-party ad networks or cross-site tracking pixels.</p>
+
+      <h2>7. Contact</h2>
+      <p>Privacy questions or data requests: <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a> · Security disclosures: <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/terms">Terms</a> · <a href="/legal/dpa">DPA</a> · <a href="/legal/subprocessors">Subprocessors</a> · <a href="/legal/acceptable-use">Acceptable Use</a></span>
+    <span><a href="/security">Security architecture</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

@@ -265,6 +265,7 @@
           return;
         }
         minted = r.value;
+        if (window.XLtrack) window.XLtrack("api_key_created", { integrationType: qsTool });
         showKeyReveal(minted);
         loadKeys();
         paintQuickstart();
@@ -301,6 +302,7 @@
         runTestBtn.disabled = false;
         runTestBtn.textContent = "Send live test request";
         if (res.ok) {
+          if (window.XLtrack) window.XLtrack("first_api_request_succeeded", { integrationType: qsTool });
           var usage = (res.value && res.value.usage) || {};
           var totalTok = (usage.total_tokens || ((usage.prompt_tokens || 0) + (usage.completion_tokens || 0)));
           qsResult = {
@@ -315,6 +317,7 @@
           loadKeys();
           loadLedger();
         } else {
+          if (window.XLtrack) window.XLtrack("first_api_request_failed", { integrationType: qsTool, errorCategory: String((res.failure && res.failure.kind) || "request_error") });
           qsResult = { ok: false, message: res.failure.message };
         }
         paintQuickstart();
@@ -377,6 +380,7 @@
         return;
       }
       var inv = r.value || {};
+      if (window.XLtrack) window.XLtrack("checkout_started", { integrationType: (payCurrency && payCurrency !== "any") ? String(payCurrency) : "nowpayments" });
       if (simulate) {
         api.simulateCheckout(T, inv.orderId).then(guard).then(function (sim) {
           busy = null; if (btn) btn.textContent = old;
@@ -728,6 +732,7 @@
         saveBtn.disabled = account.emailVerified === false;
         saveBtn.textContent = "Save budget & alerts";
         if (!r.ok) { notify("bad", r.failure.message); return; }
+        if (window.XLtrack) window.XLtrack("budget_configured", { integrationType: periodSel.value });
         notify("good", "Workspace shared budget and webhook alerts updated.");
         loadAccount();
       });
@@ -876,6 +881,7 @@
         busy = null; go.textContent = "Create key";
         if (!r.ok) { notify("bad", r.failure.message); sync(); return; }
         minted = r.value; name.value = "";
+        if (window.XLtrack) window.XLtrack("api_key_created", { integrationType: "custom" });
         if (cap) cap.value = "";
         if (models) models.value = "";
         sync();

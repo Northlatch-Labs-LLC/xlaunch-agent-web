@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xlaunch Gateway — Multi-Model Routing, Spend Limits &amp; Failover</title>
+<meta name="description" content="Connect OpenAI, Anthropic, Gemini, Ollama, and MCP clients through one API with per-key budgets, model allowlists, pre-stream failover, and CSV audit exports.">
+<link rel="canonical" href="https://xlaunch.work/product/gateway">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out data-track-cta="gw_start_building">Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Gateway</span></nav>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="eyebrow" style="margin:0">Xlaunch Gateway</span>
+        <span class="status status-live" data-product-badge="gateway"><i aria-hidden="true"></i>Live</span>
+      </div>
+      <h1>One compatible API with hard budgets, allowlists, and deterministic failover</h1>
+      <p class="lead">Route OpenAI, Anthropic (Claude Code &amp; SDK), Gemini, Ollama, and MCP workloads through <code>gateway.xlaunch.work</code> or your own Docker container, with micro-dollar accounting and exportable statements.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/signup?intent=gateway" data-track-cta="gw_hero_cta">Start building ($5 starter credit)</a>
+        <a class="btn btn-secondary" href="/contact-sales">Book a technical evaluation</a>
+        <a class="btn btn-tertiary" href="/models">Browse live models &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="budgets">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Spend governance</p>
+        <h2>Enforce limits before a single upstream token is spent</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Per-key token caps</h3>
+          <p class="muted">Set daily, monthly, or lifetime combined input+output token ceilings on each <code>sk-cp-...</code> key. Exhausted keys receive <code>429 client_profile_cap_reached</code> with <code>Retry-After</code> before routing touches any upstream provider.</p>
+        </article>
+        <article class="card">
+          <h3>Shared workspace cap</h3>
+          <p class="muted">Bound every key owned by an account under one shared <code>account_token_cap</code>. When combined consumption hits the ceiling, every key stops cleanly with <code>429 account_cap_reached</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Model allowlists &amp; low-balance webhooks</h3>
+          <p class="muted">Lock keys to approved patterns (such as <code>claude-*</code> or <code>gpt-4.1*</code>), disable <code>auto</code> bypass on restricted keys (<code>403 model_not_allowed</code>), and fire SSRF-guarded HTTPS webhook alerts when credit drops below threshold.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="failover-test">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Side-effect aware failover &amp; verification</p>
+        <h2>How pre-stream failover and budget stops are tested</h2>
+        <p class="lead">Gateway distinguishes pre-stream errors from committed streams. Upstream <code>429</code>, <code>5xx</code>, or connection errors fail over before response bytes flush; once streaming commits, Gateway never silently replays a turn.</p>
+      </div>
+      <div class="grid-2">
+        <div class="code-panel">
+          <div class="code-panel-bar"><span>budget-stop.demo.test.ts (real HTTP integration test)</span><span>0 upstream leaks</span></div>
+          <pre>// Key issued with 1,000-token cap; provider stub returns 600 tokens/call.
+// Request 1-2: served until cap crosses.
+// Request 3: refused HTTP 429 client_profile_cap_reached + Retry-After.
+expect(err.error.code).toBe('client_profile_cap_reached');
+expect(upstream).toBe(served); // spent key never reaches upstream</pre>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-bar"><span>failover.demo.test.ts (real HTTP integration test)</span><span>pre-stream 429 recovery</span></div>
+          <pre>// Provider key A stubbed to return 429; key B healthy.
+// Fallback loop benches key A, tries key B, returns single 200 OK.
+expect(seenKeys).toEqual(['key_a', 'key_b']);
+expect(customerResponse.status).toBe(200);</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="sample-ledger">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Financial &amp; operational evidence</p>
+        <h2>Sample request ledger &amp; CSV statement</h2>
+        <p class="lead">Every served request records <code>usd_micros_charged</code> and <code>usd_micros_cost</code> alongside token counts, while append-only <code>billing_ledger</code> entries power customer CSV exports and NOWPayments receipts.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Timestamp (UTC)</th><th>Kind</th><th>Reason</th><th class="r">Input</th><th class="r">Output</th><th class="r">Amount (USD)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">411</td><td class="num">2026-12-07 19:10:02</td><td>credit</td><td>Starter credit (verified email)</td><td class="r num">0</td><td class="r num">0</td><td class="r num plus">+5.000000</td></tr>
+            <tr><td class="num">412</td><td class="num">2026-12-07 19:40:12</td><td>credit</td><td>NOWPayments crypto top-up (USDCBASE)</td><td class="r num">0</td><td class="r num">0</td><td class="r num plus">+25.000000</td></tr>
+            <tr><td class="num">413</td><td class="num">2026-12-07 19:42:08</td><td>debit</td><td>inference (claude-sonnet-4-5)</td><td class="r num">1,420</td><td class="r num">380</td><td class="r num">-0.003600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="workflow-inference">
+    <div class="wrap split-aside">
+      <div>
+        <p class="eyebrow">Implementation guide</p>
+        <h2>Control application inference</h2>
+        <ol class="steps-list" style="margin-top:20px">
+          <li><span class="n">1</span><div><strong>Create environment-scoped keys</strong><p class="small muted">Issue separate <code>sk-cp-...</code> keys per service or environment (for example <code>staging-claude-code</code> and <code>prod-support-bot</code>) with explicit <code>allowed_models</code>.</p></div></li>
+          <li><span class="n">2</span><div><strong>Bind per-key and workspace caps</strong><p class="small muted">Set individual token budgets on each key and an account-wide cap in <a href="/account#bg-h">Account &rarr; Workspace budget &amp; alerts</a>.</p></div></li>
+          <li><span class="n">3</span><div><strong>Send Idempotency-Key on non-streaming retries</strong><p class="small muted">Attach <code>Idempotency-Key</code> so client network retries replay the recorded <code>200 OK</code> response instead of re-executing upstream calls.</p></div></li>
+          <li><span class="n">4</span><div><strong>Export CSV statements &amp; wire webhook alerts</strong><p class="small muted">Pull <code>GET /customer-api/ledger.csv</code> for finance reconciliation and configure an HTTPS webhook for low-balance notifications.</p></div></li>
+        </ol>
+      </div>
+      <div class="card" id="errors">
+        <h3>API error reference</h3>
+        <ul class="check-list small">
+          <li><code>401 authentication_error</code> — Invalid or revoked Bearer / <code>x-api-key</code> token.</li>
+          <li><code>402 account_balance_exhausted</code> — Account credit reached $0; top up via NOWPayments or wallet.</li>
+          <li><code>403 model_not_allowed</code> — Requested model (or <code>auto</code>) is outside the key’s <code>allowed_models</code> list.</li>
+          <li><code>429 client_profile_cap_reached</code> — Single key hit its token ceiling; honors <code>Retry-After</code>.</li>
+          <li><code>429 account_cap_reached</code> — Combined workspace keys hit the shared account cap.</li>
+        </ul>
+        <a class="card-link" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">Full OpenAPI documentation &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/security">Security</a> · <a href="/status">Status</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

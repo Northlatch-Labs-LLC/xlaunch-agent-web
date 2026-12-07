@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xlaunch Deploy (Planned) — Hosted Agent Runners Roadmap</title>
+<meta name="description" content="Xlaunch Deploy is currently Planned. See what works today (Gateway Live + Local Harness Beta) and share deployment requirements.">
+<link rel="canonical" href="https://xlaunch.work/product/deploy">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Deploy</span></nav>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="eyebrow" style="margin:0">Xlaunch Deploy</span>
+        <span class="status status-planned" data-product-badge="deploy"><i aria-hidden="true"></i>Planned</span>
+      </div>
+      <h1>Hosted scheduled runners — currently Planned</h1>
+      <p class="lead">Xlaunch Deploy is not generally available yet. To avoid mixing planned infrastructure with live products, hosted runner signups are gated to design-partner scoping rather than self-serve checkout.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/contact-sales?topic=deploy">Share Deploy requirements</a>
+        <a class="btn btn-secondary" href="/product/gateway">Use Gateway today (Live)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap grid-2">
+      <article class="card">
+        <h3>What runs in production today</h3>
+        <ul class="check-list">
+          <li><strong>Xlaunch Gateway (Live):</strong> Route all inference from your own servers, CI jobs, or containers through scoped, budget-capped keys.</li>
+          <li><strong>Xlaunch Harness CLI (Beta):</strong> Install <code>@xlaunch/harness@next</code> inside your own Linux, macOS, or Windows runners or CI pipelines.</li>
+          <li><strong>Self-hosted Gateway container:</strong> Run the Gateway Docker image on your own infrastructure with full control over keys and SQLite storage.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What Hosted Deploy will add</h3>
+        <ul class="check-list">
+          <li>Managed cron and webhook-triggered agent execution environments.</li>
+          <li>Per-runner concurrency limits, encrypted secret injection, and isolated workspaces.</li>
+          <li>Centralized run logs linked directly to Gateway request and cost records.</li>
+        </ul>
+        <p class="small muted">Hosted Deploy will move to Beta only with prepaid design-partner validation.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/product/gateway">Gateway</a> · <a href="/product/harness">Harness</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

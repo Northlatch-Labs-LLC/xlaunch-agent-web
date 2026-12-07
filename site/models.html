@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supported Models — Xlaunch Live Catalog</title>
+<meta name="description" content="Browse live models, providers, context windows, tool-calling, and vision capabilities routed through Xlaunch Gateway.">
+<link rel="canonical" href="https://xlaunch.work/models">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/models">Models</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/status">Status</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Models</span></nav>
+      <p class="eyebrow">Live Gateway catalog</p>
+      <h1>Supported models and capabilities</h1>
+      <p class="lead">Loaded directly from <code>https://gateway.xlaunch.work/customer-api/catalog</code>. Use any model ID in your API request or per-key <code>allowed_models</code> allowlist.</p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap">
+      <div class="card" style="margin-bottom:20px">
+        <div class="row-form" style="flex-wrap:wrap">
+          <input class="input" id="m-search" type="text" placeholder="Search model ID or name (e.g. claude, llama, gpt, qwen)…" aria-label="Search models">
+          <select id="m-provider" aria-label="Filter by provider" style="max-width:200px">
+            <option value="">All providers</option>
+          </select>
+          <select id="m-cap" aria-label="Filter by capability" style="max-width:200px">
+            <option value="">All capabilities</option>
+            <option value="tools">Supports tools</option>
+            <option value="vision">Supports vision</option>
+          </select>
+        </div>
+        <p class="small muted" id="m-summary">Loading live catalog from gateway.xlaunch.work…</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec" aria-label="Live Gateway model catalog">
+          <thead><tr><th>Model ID</th><th>Name</th><th>Provider</th><th class="r">Context</th><th>Tools</th><th>Vision</th></tr></thead>
+          <tbody id="m-tbody">
+            <tr><td colspan="6" class="muted">Loading models…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/product/gateway">Gateway</a> · <a href="/pricing">Pricing</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/models.js" defer></script>
+</body>
+</html>

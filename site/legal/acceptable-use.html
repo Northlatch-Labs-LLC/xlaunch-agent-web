@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acceptable Use Policy — Xlaunch by Northlatch Labs LLC</title>
+<meta name="description" content="Acceptable use boundaries for Xlaunch Gateway and Agent Harness.">
+<link rel="canonical" href="https://xlaunch.work/legal/acceptable-use">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap" style="max-width:860px">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/security">Trust</a><span>/</span><span>Acceptable Use</span></nav>
+      <p class="eyebrow">Legal · Effective December 7, 2026</p>
+      <h1>Acceptable Use Policy</h1>
+      <p class="lead">Rules protecting platform reliability, upstream provider access, and legitimate production engineering teams on Xlaunch.</p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap prose" style="max-width:860px">
+      <h2>Prohibited activities</h2>
+      <ul>
+        <li><strong>Abuse of starter credits or multi-account farming:</strong> Creating automated or disposable accounts to repeatedly claim free starter credits or bypass workspace rate/budget caps.</li>
+        <li><strong>Unauthorized security testing or scraping:</strong> Probing Gateway infrastructure outside authorized bug-bounty/security reporting channels, bypassing SSRF/private-IP webhook guards, or reselling proxied access in violation of upstream provider rules.</li>
+        <li><strong>Harmful or unlawful workloads:</strong> Generating malware, conducting unauthorized network intrusion, CSAM, non-consensual intimate imagery, or violating export-control restrictions.</li>
+        <li><strong>Upstream model policy violations:</strong> Routing workloads that violate the published acceptable use policies of Anthropic, OpenAI, Google Gemini, or other configured providers.</li>
+      </ul>
+
+      <h2>Enforcement &amp; appeals</h2>
+      <p>Northlatch Labs LLC may rate-limit, suspend, or revoke API keys or accounts involved in prohibited use or security threats. To report suspected abuse or appeal an automated block, contact <a href="mailto:security@northlatchlabs.com">security@northlatchlabs.com</a> or <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/dpa">DPA</a> · <a href="/legal/subprocessors">Subprocessors</a></span>
+    <span><a href="/security">Security architecture</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

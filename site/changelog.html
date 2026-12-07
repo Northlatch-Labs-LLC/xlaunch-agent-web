@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changelog — Xlaunch Gateway &amp; Agent Harness Releases</title>
+<meta name="description" content="Dated engineering releases and security updates for Xlaunch Gateway and Xlaunch Agent Harness.">
+<link rel="canonical" href="https://xlaunch.work/changelog">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Security</a></li>
+        <li class="nav-item"><a class="nav-link" href="/changelog">Changelog</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Changelog</span></nav>
+      <p class="eyebrow">Release log</p>
+      <h1>Dated product and security changelog</h1>
+      <p class="lead">Verified changes across Xlaunch Gateway, Agent Harness, and operational security controls.</p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap" style="max-width:860px;display:grid;gap:20px">
+      <article class="card">
+        <div class="card-head">
+          <h2>Gateway: Customer governance, Claude Code sk-cp auth, CSV exports &amp; enterprise intake</h2>
+          <span class="status status-live">2026-12-07</span>
+        </div>
+        <ul class="check-list small">
+          <li>Unlocked customer <code>sk-cp-...</code> keys across Anthropic (<code>/v1/messages</code>, <code>/v1/messages/count_tokens</code>), Gemini (<code>/v1beta</code>), and Ollama emulation alongside OpenAI Chat/Responses.</li>
+          <li>Added per-key <code>allowed_models</code> allowlists, shared workspace token caps (<code>account_token_cap</code>), route economics logging (<code>usd_micros_charged</code> &amp; <code>usd_micros_cost</code>), and optional <code>1.4&times;</code> cost-plus pricing mode.</li>
+          <li>Added RFC-4180 formula-safe CSV ledger export (<code>/customer-api/ledger.csv</code>), NOWPayments receipts (<code>/customer-api/invoices/:orderId/receipt</code>), SSRF-guarded low-balance webhook alerts, and validated technical evaluation intake.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Agent Harness 0.3.0-beta.5: Sensitive-read fence &amp; dependency audit remediation</h2>
+          <span class="status status-beta">2026-12-05</span>
+        </div>
+        <ul class="check-list small">
+          <li>Added <code>fs-sandbox</code> sensitive-read fence refusing credential-shaped targets outside <code>danger-full-access</code>.</li>
+          <li>Added <code>secretShapeRule</code> for record-waterfall masking and optional process-wide <code>aggregateCeilingTokens</code> spend guard.</li>
+          <li>Hardened desktop shell off-origin URL handling, subprocess abort-listener cleanup, and remediated dependency audit findings to zero high/critical advisories.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Gateway: Four-lane security audit &amp; CI security gates</h2>
+          <span class="status status-live">2026-10-21</span>
+        </div>
+        <ul class="check-list small">
+          <li>Completed four-lane security audit across Gateway routes, key encryption, and SSRF controls; added PR/weekly <code>npm audit --omit=dev --audit-level=high</code> and CodeQL static checks.</li>
+          <li>Added password re-verification with shared lockout on key reveal/export surfaces and <code>DISABLE_ADMIN_SURFACE</code> hardening option.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Agent Harness 0.3.0-beta.4: Desktop shell hardening &amp; Arena controls</h2>
+          <span class="status status-beta">2026-10-19</span>
+        </div>
+        <ul class="check-list small">
+          <li>Shipped single-instance desktop shell, session-aware quit guard, persistent zoom, and native menus across macOS Apple Silicon and Intel builds.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/status">Status</a> · <a href="/security">Security</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

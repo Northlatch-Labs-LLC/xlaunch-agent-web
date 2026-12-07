@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing — Xlaunch Usage, Team Pilot &amp; Enterprise</title>
+<meta name="description" content="Transparent Gateway usage billing, non-expiring credit top-ups via NOWPayments or SUI/USDC, optional Team Pilot ($149/workspace/month), and enterprise evaluations.">
+<link rel="canonical" href="https://xlaunch.work/pricing">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/contact-sales" data-track-cta="pricing_nav_sales">Talk to sales</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out data-track-cta="pricing_nav_start">Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Pricing</span></nav>
+      <p class="eyebrow">Transparent pricing</p>
+      <h1>Pay for routed usage. Add team governance when ready.</h1>
+      <p class="lead">No mandatory per-seat fee for individual developers. Separate your token inference charges from optional workspace governance, pilot onboarding, or self-hosted support.</p>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="section section-subtle">
+    <div class="wrap">
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-head"><h3>Developer</h3><span class="status status-live">Live</span></div>
+          <p class="small muted">Start and verify one workload before adding credit.</p>
+          <p class="balance num" style="font-size:2rem">$0 <span class="small muted" style="font-weight:400">platform</span></p>
+          <ul class="check-list small">
+            <li>$5 starter credit on email verification</li>
+            <li>Local Agent Harness (Beta) included</li>
+            <li>Per-key token budgets &amp; CSV export</li>
+            <li>Community &amp; docs support</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/signup?intent=gateway" style="margin-top:auto" data-track-cta="pricing_dev_start">Start building</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Builder Top-Up</h3><span class="status status-live">Live</span></div>
+          <p class="small muted">One-time non-expiring balance for ongoing individual workloads.</p>
+          <p class="balance num" style="font-size:2rem">$25 <span class="small muted" style="font-weight:400">credit pack</span></p>
+          <ul class="check-list small">
+            <li>100% applied to Gateway token balance</li>
+            <li>Balance does not expire</li>
+            <li>NOWPayments (300+ coins) or direct SUI/USDC</li>
+            <li>Downloadable payment receipt</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dpro" style="margin-top:auto" data-track-cta="pricing_builder_pack">Top up $25</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Scale Top-Up</h3><span class="status status-live">Live</span></div>
+          <p class="small muted">Larger non-expiring credit balance for high-volume keys.</p>
+          <p class="balance num" style="font-size:2rem">$100 <span class="small muted" style="font-weight:400">credit pack</span></p>
+          <ul class="check-list small">
+            <li>100% applied to Gateway token balance</li>
+            <li>Unlimited scoped <code>sk-cp-...</code> keys</li>
+            <li>Per-key model allowlists</li>
+            <li>HTTPS low-balance webhook alerts</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="/signup?next=%2Faccount%3Fplan%3Dteam" style="margin-top:auto" data-track-cta="pricing_scale_pack">Top up $100</a>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Team Pilot</h3><span class="status status-beta" data-product-badge="teamPilot">Pilot</span></div>
+          <p class="small muted">For engineering teams running production agents with written pilot goals.</p>
+          <p class="balance num" style="font-size:2rem">$149 <span class="small muted" style="font-weight:400">/ ws / mo + usage</span></p>
+          <ul class="check-list small">
+            <li>Shared workspace cap across all keys</li>
+            <li>Per-model cost-plus usage ledger (1.4&times; upstream)</li>
+            <li>Concierge onboarding &amp; failure testing</li>
+            <li>Custom invoicing &amp; pilot report</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/contact-sales" style="margin-top:auto" data-track-cta="pricing_team_pilot">Talk to sales</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage & Cost Model -->
+  <section class="section section-white" id="usage-model">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How billing is calculated</p>
+        <h2>Usage pricing, token classes, and platform charges</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card card-subtle">
+          <h3>Current default vs cost-plus model pricing</h3>
+          <p class="small muted">Gateway currently operates in <strong>flat mode</strong> by default at <code>$2.00 / 1M</code> combined input + output tokens across standard catalog models, while recording per-request upstream provider cost (<code>usd_micros_cost</code>) on every request row.</p>
+          <p class="small muted"><strong>Per-model cost-plus (1.4&times; mode):</strong> Frontier and reasoning models carry materially different upstream input, output, and cached-input rates (for example <code>$3.00 / $15.00</code> per 1M input/output tokens vs <code>$0.039 / $0.18</code> on lightweight models). In cost-plus mode, input tokens bill at upstream &times; <code>1.4</code>, output tokens bill at upstream output &times; <code>1.4</code>, and cached input tokens bill at <code>10%</code> of the marked-up input rate.</p>
+          <p class="small muted">Flat-rate routes may carry rate limits or model-catalog caps as upstream pricing changes; Team Pilot accounts can elect per-model cost-plus billing for full frontier catalog coverage.</p>
+        </div>
+        <div class="card card-subtle">
+          <h3>Payment methods, receipts, expiration &amp; refunds</h3>
+          <ul class="check-list small">
+            <li><strong>Payment methods:</strong> Hosted crypto checkout via NOWPayments (300+ coins including USDC on Base/Ethereum, USDT, BTC, ETH, SOL, SUI) and direct verified wallet deposits (SUI &amp; Base/Ethereum USDC). Self-serve card checkout is not currently offered; Team Pilot &amp; enterprise pilots support manual invoicing.</li>
+            <li><strong>Credit expiration:</strong> Purchased credit balances do not expire while your account remains active.</li>
+            <li><strong>Refunds &amp; cancellations:</strong> Unused prepaid balances from documented billing errors or unconsumed pilot deposits can be reviewed via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>; consumed token usage is non-refundable. Optional pilot agreements cancel at period end with no hidden penalty.</li>
+            <li><strong>Receipts &amp; taxes:</strong> Download per-order payment receipts from <a href="/account">Account</a> (JSON or printable HTML) and full micro-dollar statements via <code>GET /customer-api/ledger.csv</code>. Customer-side tax/VAT obligations depend on jurisdiction and are itemized on manual pilot invoices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real-logic Pricing Calculator -->
+  <section class="section section-subtle" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Cost estimator</p>
+        <h2>Estimate monthly spend with real pricing logic</h2>
+        <p class="lead">Compare current default flat-rate billing ($2/1M combined tokens) against per-model cost-plus (1.4&times; upstream with 10% cached input rate).</p>
+      </div>
+      <div class="card">
+        <div class="grid-4">
+          <div class="field">
+            <label for="pc-model">Model tier (representative upstream)</label>
+            <select id="pc-model">
+              <option value="mid">Mid-tier ($0.60 in / $2.40 out per 1M)</option>
+              <option value="light">Lightweight ($0.04 in / $0.18 out per 1M)</option>
+              <option value="frontier">Frontier coding ($3.00 in / $15.00 out per 1M)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pc-in">Monthly input tokens (millions)</label>
+            <input id="pc-in" type="number" min="0" step="1" value="10">
+          </div>
+          <div class="field">
+            <label for="pc-out">Monthly output tokens (millions)</label>
+            <input id="pc-out" type="number" min="0" step="1" value="3">
+          </div>
+          <div class="field">
+            <label for="pc-cache">Cached input share (%)</label>
+            <input id="pc-cache" type="number" min="0" max="100" step="5" value="20">
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="card card-subtle">
+            <span class="small faint">Current flat rate ($2/1M combined)</span>
+            <strong class="num" id="pc-flat-out" style="font-size:1.5rem">$26.00 / mo</strong>
+            <span class="small muted">Applies to standard catalog under default flat mode.</span>
+          </div>
+          <div class="card card-subtle">
+            <span class="small faint">Cost-plus (1.4&times; upstream, 10% cache)</span>
+            <strong class="num" id="pc-markup-out" style="font-size:1.5rem">$16.97 / mo</strong>
+            <span class="small muted" id="pc-upstream-note">Upstream baseline: $12.12 · Platform margin: $4.85</span>
+          </div>
+          <div class="card card-subtle">
+            <span class="small faint">Suggested cap &amp; plan</span>
+            <strong id="pc-rec-out" style="font-size:1.125rem">Builder Credit Pack ($25)</strong>
+            <span class="small muted" id="pc-cap-note">Suggested workspace cap: 13,000,000 tokens/mo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Plan comparison</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="spec" aria-label="Pricing plan comparison">
+          <thead><tr><th>Capability</th><th>Developer ($0)</th><th>Credit Packs ($25 / $100)</th><th>Team Pilot ($149/ws/mo)</th><th>Enterprise Evaluation</th></tr></thead>
+          <tbody>
+            <tr><td>Gateway API &amp; failover</td><td>Live ($5 starter)</td><td>Live (non-expiring)</td><td>Live (usage-billed)</td><td>Hosted or Docker self-hosted</td></tr>
+            <tr><td>Per-key token caps &amp; allowlists</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Shared workspace token cap</td><td>Yes (self-serve)</td><td>Yes (self-serve)</td><td>Yes + pilot review</td><td>Yes + custom policies</td></tr>
+            <tr><td>CSV ledger &amp; receipts</td><td>Yes</td><td>Yes</td><td>Yes + webhook alerts</td><td>Custom export &amp; invoicing</td></tr>
+            <tr><td>Pricing schedule</td><td>Flat $2/1M</td><td>Flat $2/1M</td><td>Per-model 1.4&times; cost-plus</td><td>Custom / BYOK</td></tr>
+            <tr><td>Support &amp; onboarding</td><td>Docs &amp; email</td><td>Docs &amp; email</td><td>Pilot workshops</td><td>Dedicated evaluation scope</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing FAQ -->
+  <section class="section section-subtle">
+    <div class="wrap">
+      <div class="section-head"><h2>Pricing FAQ</h2></div>
+      <div class="faq-list">
+        <details open><summary>Can we use our own provider keys (BYOK) or self-host?</summary><p>Yes — Gateway can be deployed via its single-container Docker image using your own provider API keys. Hosted BYOK vaulting for multi-tenant cloud accounts is scoped during Team Pilot / Enterprise evaluations.</p></details>
+        <details><summary>Do we have to buy a monthly subscription?</summary><p>No. Individual builders and top-up accounts pay zero recurring platform or seat fees. Team Pilot ($149/workspace/month) is optional for organizations that want pilot onboarding, cost-plus frontier access, and manual invoicing.</p></details>
+        <details><summary>How do we pay if our procurement team cannot use crypto?</summary><p>Public self-serve top-ups use NOWPayments and direct SUI/USDC wallets. Teams needing traditional invoice procurement can <a href="/contact-sales">book a technical evaluation</a> for manual invoicing on Team Pilot and Enterprise pilots.</p></details>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/signup?intent=gateway">Start building</a>
+        <a class="btn btn-secondary" href="/contact-sales">Talk to sales</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/security">Security</a> · <a href="/legal/terms">Terms</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/pricing.js" defer></script>
+</body>
+</html>

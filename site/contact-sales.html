@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a Technical Evaluation — Xlaunch Contact Sales</title>
+<meta name="description" content="Schedule a technical evaluation or Team Pilot for Xlaunch Gateway and Harness.">
+<link rel="canonical" href="https://xlaunch.work/contact-sales">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="/signup?intent=gateway" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact sales</span></nav>
+      <p class="eyebrow">Technical qualification &amp; evaluation</p>
+      <h1>Book a technical evaluation</h1>
+      <p class="lead">Tell us what workload you want to control. After submission you receive a reference ID, next-step pilot checklist, and direct scheduling details.</p>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="wrap split-aside">
+      <div>
+        <div id="eval-error-summary" class="notice bad" role="alert" hidden style="margin-bottom:16px"></div>
+        <div id="eval-success" class="notice good" role="status" hidden style="margin-bottom:16px"></div>
+        <form id="eval-form" class="card form-grid" novalidate data-eval-form>
+          <div class="grid-2">
+            <div class="field">
+              <label for="ev-name">Name *</label>
+              <input class="input" id="ev-name" name="name" type="text" required maxlength="120" autocomplete="name">
+              <span class="field-error" id="err-name" hidden></span>
+            </div>
+            <div class="field">
+              <label for="ev-email">Work email *</label>
+              <input class="input" id="ev-email" name="email" type="email" required maxlength="200" autocomplete="email">
+              <span class="field-error" id="err-email" hidden></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ev-company">Company *</label>
+            <input class="input" id="ev-company" name="company" type="text" required maxlength="160" autocomplete="organization">
+            <span class="field-error" id="err-company" hidden></span>
+          </div>
+          <div class="field">
+            <label for="ev-workload">Primary workload or problem *</label>
+            <textarea id="ev-workload" name="workload" required minlength="10" maxlength="2000" placeholder="Describe the agents, models, spend caps, or reliability problems you want to evaluate."></textarea>
+            <span class="field-error" id="err-workload" hidden></span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="ev-providers">Current providers (optional)</label>
+              <input class="input" id="ev-providers" name="currentProviders" type="text" maxlength="300">
+            </div>
+            <div class="field">
+              <label for="ev-volume">Expected monthly volume (optional)</label>
+              <input class="input" id="ev-volume" name="expectedVolume" type="text" maxlength="120">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="ev-deploy">Deployment constraints (optional)</label>
+              <input class="input" id="ev-deploy" name="deploymentConstraints" type="text" maxlength="500">
+            </div>
+            <div class="field">
+              <label for="ev-timing">Timing (optional)</label>
+              <input class="input" id="ev-timing" name="timing" type="text" maxlength="120">
+            </div>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="ev-website">Website</label>
+            <input id="ev-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn btn-primary" type="submit" id="ev-submit">Submit evaluation request</button>
+        </form>
+      </div>
+
+      <aside class="card">
+        <h3>What happens next</h3>
+        <ol class="steps-list">
+          <li><span class="n">1</span><div><strong>Qualification &amp; scheduling</strong><p class="small muted">Our team reviews your workload and confirms a 30-minute architecture call via <a href="mailto:contact@northlatch.dev">contact@northlatch.dev</a>.</p></div></li>
+          <li><span class="n">2</span><div><strong>Scoped pilot</strong><p class="small muted">Integrate one real workload, verify budget caps &amp; failover tests, and inspect request/ledger records.</p></div></li>
+          <li><span class="n">3</span><div><strong>Security review</strong><p class="small muted">Review <a href="/security">Security Architecture</a>, <a href="/legal/subprocessors">Subprocessors</a>, and <a href="/legal/dpa">DPA</a> before expanding.</p></div></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/enterprise">Enterprise</a> · <a href="/security">Security</a> · <a href="/legal/privacy">Privacy</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/evaluation-form.js" defer></script>
+</body>
+</html>

@@ -3,31 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Not found — Xlaunch</title>
+<title>Page not found (404) — Xlaunch</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0f0c">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/xl.css">
+<link rel="stylesheet" href="/css/enterprise.css">
 <script src="/runtime-config.js"></script>
 <script src="/js/config.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav shell-top">
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<header class="site-header">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Xlaunch, home"><span class="logo" data-logo="launch,agent,work"><img src="/svg/logo.svg" alt=""></span></a>
-    
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm" href="/status">System status</a>
+      <a class="btn btn-primary btn-sm" href="/">Home</a>
+    </div>
   </div>
 </header>
-<main id="main" class="auth"><div class="auth-card center" style="max-width:540px">
-<div class="markfield" data-mark="hero" data-mark-seq="work,agent" style="aspect-ratio:5/2;border:0;background:transparent;margin-bottom:24px" role="img" aria-label="Blocks building a word."></div>
-<p class="cmd"><span data-glyph="ask"></span>$ xlaunch open "this page"</p><h1>exit code 404</h1>
-<p class="sub">Nothing lives at this address. The Harness, the Gateway and your account are one click away.</p>
-<div class="actions" style="justify-content:center"><a class="btn btn-primary" href="/">home</a><a class="btn btn-ghost" href="/account">account</a><a class="btn btn-quiet" href="https://gateway.xlaunch.work/v1/docs">api docs</a></div></div></main>
-<script src="/js/blocks.js" defer></script><script src="/js/site.js" defer></script></body></html>
+<main id="main" class="auth-wrap">
+  <div class="auth-card" style="max-width:560px">
+    <p class="eyebrow">HTTP 404</p>
+    <h1 style="font-size:1.75rem">Page not found</h1>
+    <p class="muted">Nothing lives at this address. Check the URL or navigate to Gateway, Agent Harness, system status, or your workspace account.</p>
+    <div class="actions" style="margin-top:8px">
+      <a class="btn btn-primary" href="/">Return home</a>
+      <a class="btn btn-secondary" href="/product/gateway">Gateway</a>
+      <a class="btn btn-secondary" href="/account">Account</a>
+      <a class="btn btn-tertiary" href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/status">System status</a> · <a href="/contact-sales">Contact sales</a></span>
+  </div>
+</footer>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>

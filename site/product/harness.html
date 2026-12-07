@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xlaunch Agent Harness — Sandboxed Local Execution &amp; Replayable Evidence</title>
+<meta name="description" content="Xlaunch Agent Harness (Beta v0.3.0-beta.5): 21 tools, Landlock &amp; Windows ACL workspace boundaries, fail-closed approvals, and JSONL replay.">
+<link rel="canonical" href="https://xlaunch.work/product/harness">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home"><img src="/svg/logo-on-light.svg" alt="Xlaunch"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item"><a class="nav-link" href="/product/gateway">Gateway</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/harness">Agent Harness</a></li>
+        <li class="nav-item"><a class="nav-link" href="/product/deploy">Deploy</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="/enterprise">Enterprise</a></li>
+        <li class="nav-item"><a class="nav-link" href="/security">Trust</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary btn-sm" href="/signup?intent=harness" data-when-signed-out>Start building</a>
+      <a class="btn btn-primary btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Agent Harness</span></nav>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <span class="eyebrow" style="margin:0">Xlaunch Agent Harness</span>
+        <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+      </div>
+      <h1>Sandboxed local execution with human approvals and JSONL replay</h1>
+      <p class="lead">Run an engineering agent on your workstation or CI host with 21 tools, workspace-scoped sandboxes, fail-closed approvals, and append-only <code>SessionEvent</code> logs connected to your Gateway budgets.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#downloads">Download or install CLI</a>
+        <a class="btn btn-secondary" href="/signup?intent=harness">Create Gateway key for Harness</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="downloads">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Downloads &amp; CLI</p>
+        <h2>Platform availability (honest Beta status)</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-head"><h3>macOS Desktop</h3><span class="status status-beta">Beta · 0.3.0-beta.5</span></div>
+          <p class="small muted">Signed macOS desktop app (`Xlaunch.app`) for Apple Silicon and Intel Macs running macOS 12+.</p>
+          <div class="actions" style="margin-top:auto">
+            <a class="btn btn-primary btn-sm" data-download-link="macos" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-arm64.dmg">Apple Silicon DMG</a>
+            <a class="btn btn-secondary btn-sm" data-download-link="macosIntel" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-x64.dmg">Intel DMG</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Node CLI &amp; Web UI</h3><span class="status status-beta">Beta · 0.3.0-beta.5</span></div>
+          <p class="small muted">Runs on macOS, Linux, and Windows with Node.js 24+ (starts local UI on <code>127.0.0.1:3080</code> and ACP stdio server).</p>
+          <div class="cline" style="margin-top:auto">
+            <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@next</code></span>
+            <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@next"><span data-copy-label>Copy</span></button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Windows &amp; Linux Desktop</h3><span class="status status-planned">Planned</span></div>
+          <p class="small muted">Standalone desktop installers (<code>.exe</code> / <code>AppImage</code>) are not published yet. Use the Node CLI package on Linux and Windows today.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="boundaries">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Trust boundaries</p>
+        <h2>Sandbox presets, sensitive-read fences, and honest limits</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card card-subtle" id="how-supervision-works">
+          <h3>Fail-closed approval gates</h3>
+          <p class="muted">Approvals resolve strictly to <code>allowed-once</code> or rejection; unavailable or broken prompt handlers never auto-approve. Per-session policy can be switched to <code>never</code> for deterministic denial without prompting.</p>
+          <p class="small muted">In `0.3.0-beta.5`, the <code>fs-sandbox</code> layer also blocks credential-shaped reads in every mode except explicit <code>danger-full-access</code>.</p>
+        </article>
+        <article class="card card-subtle">
+          <h3>OS sandbox enforcement (`full` vs `partial`)</h3>
+          <p class="muted">Linux uses Landlock and Windows uses ACLs under <code>read-only</code> and <code>workspace-write</code> presets. When older kernel ABIs or host limitations enforce only a subset of rules, Harness explicitly reports <code>partial</code> enforcement rather than claiming a full boundary.</p>
+          <p class="small muted">Files inside an approved <code>workspace-write</code> directory remain writable as configured; session logs stay plaintext JSONL under owner-only permissions (<code>0700</code> home, <code>0600</code> credentials).</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="sample-session">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Replayable evidence</p>
+        <h2>Sample SessionEvent JSONL record</h2>
+        <p class="lead">Every run persists append-only typed events so teams can reconstruct approvals, mode switches, and tool outputs without trusting a post-hoc summary.</p>
+      </div>
+      <div class="code-panel">
+        <div class="code-panel-bar"><span>~/.xlaunch/sessions/&lt;workspace&gt;/&lt;session-id&gt;.jsonl (documented schema)</span><span>append-only</span></div>
+        <pre>{"seq":1,"type":"permission/preset","preset":"workspace-write"}
+{"seq":2,"type":"sandbox/mode","mode":"workspace-write","enforcement":"full"}
+{"seq":3,"type":"approval/policy","policy":"ask"}
+{"seq":4,"type":"tool/call","callId":"call_01","tool":"fs.edit","args":{"path":"src/checkout.ts"}}
+{"seq":5,"type":"approval/asked","callId":"call_01","toolName":"bash","reason":"Run test suite after fix"}
+{"seq":6,"type":"approval/decided","callId":"call_01","outcome":"allowed-once"}
+{"seq":7,"type":"tool/result","callId":"call_01","exitCode":0,"stdoutTail":"15 passed (15)"}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="workflow-code">
+    <div class="wrap grid-2">
+      <article class="card">
+        <p class="eyebrow">Workflow 01</p>
+        <h3>Repair and verify code</h3>
+        <p class="muted">Launch Harness in a repository folder with <code>workspace-write</code>, let it reproduce a failing test, review the diff and approval prompt for test execution, and verify all tests pass before committing.</p>
+      </article>
+      <article class="card" id="workflow-research">
+        <p class="eyebrow">Workflow 02</p>
+        <h3>Operate recurring research</h3>
+        <p class="muted">Run bounded jobs with <code>read-only</code> workspace presets, preserve source fetches and tool transcripts in JSONL, and route all model turns through a capped Gateway key for predictable cost.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+    <span><a href="/">Home</a> · <a href="/product/gateway">Gateway</a> · <a href="/security">Security</a> · <a href="/changelog">Changelog</a></span>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+</body>
+</html>
