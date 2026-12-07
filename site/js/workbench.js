@@ -122,7 +122,7 @@
       reset();
       if (nodeRouter) nodeRouter.className = "sim-node is-ok";
       nodeKeyA.className = "sim-node is-err";
-      if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "HTTP 429 · Cooled down"; }
+      if (keyABadge) { keyABadge.className = "status status-deprecated"; keyABadge.textContent = "429 · Cooldown"; }
       logOut.textContent = "attempt=0 provider_key=key_a status=429 (pre-stream) action=bench_and_failover...";
 
       setTimeout(function () {
