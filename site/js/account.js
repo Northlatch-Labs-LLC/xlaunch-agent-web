@@ -91,6 +91,29 @@
     if (!Number.isInteger(n) || n <= 0) return undefined;
     return n;
   }
+  function safeNowPaymentsUrl(raw) {
+    if (typeof raw !== "string" || !raw || raw.indexOf("sandbox_order=") !== -1) return "";
+    try {
+      var u = new URL(raw);
+      if (u.protocol !== "https:") return "";
+      if (u.hostname !== "nowpayments.io" && u.hostname.slice(-15) !== ".nowpayments.io") return "";
+      return u.toString();
+    } catch (e) {
+      return "";
+    }
+  }
+  function safeHarnessUrl(raw) {
+    if (typeof raw !== "string" || !raw) return "";
+    try {
+      var u = new URL(raw);
+      var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (u.protocol !== "https:" && !(isLocal && u.protocol === "http:")) return "";
+      if (XL.harnessUrl && u.origin !== new URL(XL.harnessUrl).origin) return "";
+      return u.toString();
+    } catch (e) {
+      return "";
+    }
+  }
   var busy = null;
   var BEFORE = "xlaunch.balanceBeforeCheckout";
 
@@ -153,7 +176,7 @@
       }
       kids.push(h("p", { class: "small muted", style: "margin-top:12px", text: rateText }));
       kids.push(h("p", { class: "small", style: "margin-top:10px" }, [
-        h("a", { class: "accent", href: "https://gateway.xlaunch.work/portal", target: "_blank", rel: "noopener", text: "Open Gateway Portal \u2192" })
+        h("a", { class: "accent", href: "https://gateway.xlaunch.work/portal", target: "_blank", rel: "noopener noreferrer", text: "Open Gateway Portal \u2192" })
       ]));
       if (!a.billingEnabled) kids.push(h("p", { class: "notice warn", style: "margin-top:12px", text: "Metering is switched off on this Gateway right now, so requests are not drawing down your balance." }));
       fill($("balance"), kids);
@@ -358,7 +381,8 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "xlaunch-receipt-" + rec.receiptNumber + ".txt";
+      var safeOrder = String(rec.receiptNumber || "order").replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 80);
+      a.download = "xlaunch-receipt-" + safeOrder + ".txt";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -390,15 +414,20 @@
         });
         return;
       }
-      if (typeof inv.invoiceUrl === "string" && inv.invoiceUrl && inv.invoiceUrl.indexOf("sandbox_order=") === -1) {
+      var invoiceHref = safeNowPaymentsUrl(inv.invoiceUrl);
+      if (invoiceHref) {
         try { if (account) sessionStorage.setItem(BEFORE, String(account.balanceMicros)); } catch (e) { /* this tab only */ }
-        location.assign(inv.invoiceUrl);
+        location.assign(invoiceHref);
         return;
       }
       busy = null; if (btn) btn.textContent = old;
-      notify("info", inv.sandbox
-        ? "Sandbox invoice " + (inv.orderId || "") + " created. Use Simulate test payment to credit immediately."
-        : "Invoice " + (inv.orderId || "") + " created.");
+      if (typeof inv.invoiceUrl === "string" && inv.invoiceUrl && inv.invoiceUrl.indexOf("sandbox_order=") === -1) {
+        notify("bad", "Checkout returned an untrusted invoice URL.");
+      } else {
+        notify("info", inv.sandbox
+          ? "Sandbox invoice " + (inv.orderId || "") + " created. Use Simulate test payment to credit immediately."
+          : "Invoice " + (inv.orderId || "") + " created.");
+      }
       cards();
     });
   }
@@ -467,8 +496,11 @@
             text: "Receipt",
             onclick: function () { openReceipt(inv.orderId); }
           }));
-        } else if (inv.invoiceUrl && inv.invoiceUrl.indexOf("sandbox_order=") === -1) {
-          right.push(h("a", { class: "btn btn-quiet btn-sm", href: inv.invoiceUrl, target: "_blank", rel: "noopener", text: "Open" }));
+        } else {
+          var invHref = safeNowPaymentsUrl(inv.invoiceUrl);
+          if (invHref) {
+            right.push(h("a", { class: "btn btn-quiet btn-sm", href: invHref, target: "_blank", rel: "noopener noreferrer", text: "Open" }));
+          }
         }
         return h("li", {}, [
           h("div", { class: "min" }, [
@@ -762,9 +794,9 @@
         api.harnessAccess(T).then(guard).then(function (r) {
           btn.disabled = false; btn.textContent = "Open hosted harness";
           if (!r.ok) { notify("bad", r.failure.message); return; }
-          var url = r.value && r.value.url;
-          if (!url) { notify("bad", "The hosted harness address is not configured yet."); return; }
-          window.open(url, "_blank", "noopener,noreferrer");
+          var safeUrl = safeHarnessUrl(r.value && r.value.url);
+          if (!safeUrl) { notify("bad", "The hosted harness returned an invalid address."); return; }
+          window.open(safeUrl, "_blank", "noopener,noreferrer");
         });
       } })
     ]) : null;
@@ -914,12 +946,17 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
+  function csvSafeCell(val) {
+    var s = val == null ? "" : String(val);
+    if (/^[\s]*[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return "\"" + s.replace(/"/g, "\"\"") + "\"";
+  }
+
   function exportRowsFallback(rows) {
     var lines = ["id,created_at,kind,reason,input_tokens,output_tokens,usd_micros,signed_usd"];
     rows.forEach(function (e) {
       var signed = (e.kind === "credit" ? e.usdMicros : -e.usdMicros) / 1000000;
-      var reason = String(e.reason || "").replace(/"/g, "\"\"");
-      lines.push([e.id, e.createdAt, e.kind, "\"" + reason + "\"", e.inputTokens || 0, e.outputTokens || 0, e.usdMicros, signed.toFixed(6)].join(","));
+      lines.push([csvSafeCell(e.id), csvSafeCell(e.createdAt), csvSafeCell(e.kind), csvSafeCell(e.reason), e.inputTokens || 0, e.outputTokens || 0, e.usdMicros, signed.toFixed(6)].join(","));
     });
     triggerCsvDownload(lines.join("\n") + "\n");
   }

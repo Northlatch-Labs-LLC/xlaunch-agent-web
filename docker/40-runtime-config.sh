@@ -43,9 +43,9 @@ macos_intel=${XLAUNCH_DOWNLOAD_MACOS_INTEL:-}
 windows=${XLAUNCH_DOWNLOAD_WINDOWS:-}
 linux=${XLAUNCH_DOWNLOAD_LINUX:-}
 
-check XLAUNCH_GATEWAY_URL "$gateway" '^https?://[A-Za-z0-9._~:/-]+$'
-check XLAUNCH_BILLING_URL "$billing" '^https?://[A-Za-z0-9._~:/-]+$'
-check XLAUNCH_HARNESS_URL "$harness" '^https?://[A-Za-z0-9._~:/-]+$'
+check XLAUNCH_GATEWAY_URL "$gateway" '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\.0\.0\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$'
+check XLAUNCH_BILLING_URL "$billing" '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\.0\.0\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$'
+check XLAUNCH_HARNESS_URL "$harness" '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\.0\.0\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$'
 check XLAUNCH_HARNESS_INSTALL "$install" '^[A-Za-z0-9 @/._:=-]+$'
 check XLAUNCH_DOWNLOAD_MACOS "$macos" '^https://[A-Za-z0-9._~:/%+-]+$'
 check XLAUNCH_DOWNLOAD_MACOS_INTEL "$macos_intel" '^https://[A-Za-z0-9._~:/%+-]+$'
@@ -71,12 +71,18 @@ connect="'self'"
 [ -n "$billing" ] && connect="$connect $(origin_of "$billing")"
 
 cat > "$headers" <<CONF
-add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src $connect; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src $connect; manifest-src 'self'; worker-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "DENY" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+add_header Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()" always;
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+add_header Cross-Origin-Resource-Policy "same-site" always;
+add_header Origin-Agent-Cluster "?1" always;
+add_header X-Permitted-Cross-Domain-Policies "none" always;
+add_header X-DNS-Prefetch-Control "off" always;
+add_header X-Download-Options "noopen" always;
 CONF
 
 echo "runtime-config: gateway=${gateway:-unset} billing=${billing:-unset} install=$([ -n "$install" ] && echo set || echo unset) intel=$([ -n "$macos_intel" ] && echo set || echo unset)"

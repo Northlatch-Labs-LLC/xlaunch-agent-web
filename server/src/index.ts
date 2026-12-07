@@ -37,9 +37,18 @@ async function readBody(request: IncomingMessage): Promise<Buffer> {
   return Buffer.concat(chunks)
 }
 
+const API_SECURITY_HEADERS: Record<string, string> = {
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  'referrer-policy': 'no-referrer',
+  'cache-control': 'no-store',
+  'cross-origin-resource-policy': 'same-origin',
+}
+
 /** Send a JSON response. */
 function send(response: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}): void {
-  response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', ...headers })
+  response.writeHead(status, { ...API_SECURITY_HEADERS, 'content-type': 'application/json; charset=utf-8', ...headers })
   response.end(JSON.stringify(body))
 }
 
@@ -77,12 +86,14 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
     }
 
     if (path === '/billing/checkout') {
-      if (request.method === 'OPTIONS') { response.writeHead(204, cors); response.end(); return }
+      if (request.method === 'OPTIONS') { response.writeHead(204, { ...API_SECURITY_HEADERS, ...cors }); response.end(); return }
       if (request.method !== 'POST') { send(response, 405, { error: 'Method not allowed' }, cors); return }
       try {
-        const token = (request.headers.authorization ?? '').replace(/^Bearer\s+/i, '')
-        if (token === '') { send(response, 401, { error: 'Sign in to buy' }, cors); return }
-        const identity = await whoIs(token, config)
+        const authMatch = /^Bearer\s+([A-Za-z0-9._~+/=-]{16,512})$/i.exec(request.headers.authorization ?? '')
+        if (!authMatch) { send(response, 401, { error: 'Sign in to buy' }, cors); return }
+        const contentType = (request.headers['content-type'] ?? '').toLowerCase()
+        if (!contentType.startsWith('application/json')) { send(response, 415, { error: 'Expected application/json' }, cors); return }
+        const identity = await whoIs(authMatch[1], config)
         if (!identity.known) { send(response, 401, { error: 'Your session has ended. Sign in again.' }, cors); return }
         const checkout = parseCheckoutRequest(JSON.parse((await readBody(request)).toString('utf8')))
         const session = await stripe.checkout.sessions.create(sessionParams(checkout, identity.email, config))
@@ -90,6 +101,7 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
         log('checkout.created', { kind: checkout.kind, account: redact(identity.email), session: session.id })
         send(response, 200, { url: session.url }, cors)
       } catch (cause: unknown) {
+        if (cause instanceof RangeError) { request.destroy(); send(response, 413, { error: 'Request body too large' }, cors); return }
         if (cause instanceof CheckoutRefused) { send(response, 400, { error: cause.message }, cors); return }
         if (cause instanceof SyntaxError) { send(response, 400, { error: 'The request is not JSON' }, cors); return }
         if (cause instanceof GatewayUnavailable) {
@@ -116,8 +128,10 @@ export function createHandler(config: BillingConfig, stripe: Stripe) {
         if (typeof signature !== 'string') { send(response, 400, { error: 'Unsigned' }); return }
         // The signature covers the exact bytes Stripe sent, so the body is
         // verified before it is parsed and never re-serialized first.
-        event = stripe.webhooks.constructEvent(await readBody(request), signature, config.stripeWebhookSecret)
+        const rawBody = await readBody(request)
+        event = stripe.webhooks.constructEvent(rawBody, signature, config.stripeWebhookSecret)
       } catch (cause: unknown) {
+        if (cause instanceof RangeError) { request.destroy(); send(response, 413, { error: 'Request body too large' }); return }
         log('webhook.rejected', { detail: cause instanceof Error ? cause.message : String(cause) })
         send(response, 400, { error: 'Signature verification failed' })
         return
@@ -221,12 +235,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const stripe = new Stripe(loaded.stripeSecretKey)
     const config = await resolvePlans(loaded, stripe)
     const handler = createHandler(config, stripe)
-    createServer((request, response) => {
+    const httpServer = createServer((request, response) => {
       handler(request, response).catch((cause: unknown) => {
         log('request.crashed', { detail: cause instanceof Error ? cause.message : String(cause) })
         if (!response.headersSent) send(response, 500, { error: 'Internal error' })
       })
-    }).listen(config.port, () => {
+    })
+    httpServer.headersTimeout = 15_000
+    httpServer.requestTimeout = 30_000
+    httpServer.keepAliveTimeout = 5_000
+    httpServer.maxHeadersCount = 64
+    httpServer.listen(config.port, () => {
       if (config.stripeWebhookSecret === undefined) {
         log('WARNING', { detail: 'STRIPE_WEBHOOK_SECRET is not set: test checkouts will complete but no credit will be applied' })
       }

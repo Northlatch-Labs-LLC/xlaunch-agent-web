@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import { describe, it } from 'node:test'
+import type Stripe from 'stripe'
 import { CheckoutRefused, META, parseCheckoutRequest, sessionParams } from '../src/checkout.ts'
 import { ConfigError, loadConfig } from '../src/config.ts'
+import { createHandler } from '../src/index.ts'
 import { outcomeOf } from '../src/webhook.ts'
 
 // Shaped like real values, and valid nowhere: the prefixes are what the loader
@@ -234,5 +238,102 @@ describe('webhook', () => {
 
   it('ignores every other event type', () => {
     assert.equal(outcomeOf({ type: 'customer.created', data: { object: {} } }, config).action, 'ignore')
+  })
+})
+
+describe('handler security', () => {
+  const stubStripe = { webhooks: { constructEvent: () => { throw new Error('stubbed') } } } as unknown as Stripe
+
+  async function withServer(fn: (baseUrl: string) => Promise<void>): Promise<void> {
+    const server = createServer(createHandler(config, stubStripe))
+    await new Promise<void>(resolve => server.listen(0, '127.0.0.1', () => resolve()))
+    const { port } = server.address() as AddressInfo
+    try {
+      await fn(`http://127.0.0.1:${port}`)
+    } finally {
+      await new Promise<void>(resolve => server.close(() => resolve()))
+    }
+  }
+
+  it('sets strict security headers on health, OPTIONS, checkout, and 404 responses', async () => {
+    await withServer(async (baseUrl) => {
+      for (const req of [
+        fetch(`${baseUrl}/billing/health`),
+        fetch(`${baseUrl}/billing/checkout`, { method: 'OPTIONS' }),
+        fetch(`${baseUrl}/billing/checkout`, { method: 'POST' }),
+        fetch(`${baseUrl}/nonexistent`),
+      ]) {
+        const res = await req
+        assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
+        assert.equal(res.headers.get('x-frame-options'), 'DENY')
+        assert.equal(res.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'")
+        assert.equal(res.headers.get('referrer-policy'), 'no-referrer')
+        assert.equal(res.headers.get('cache-control'), 'no-store')
+        assert.equal(res.headers.get('cross-origin-resource-policy'), 'same-origin')
+      }
+    })
+  })
+
+  it('rejects missing, non-Bearer, short, or oversized Authorization headers with 401', async () => {
+    await withServer(async (baseUrl) => {
+      for (const auth of [undefined, 'Basic dXNlcjpwYXNz', 'Bearer short', `Bearer ${'a'.repeat(513)}`]) {
+        const res = await fetch(`${baseUrl}/billing/checkout`, {
+          method: 'POST',
+          headers: auth ? { authorization: auth, 'content-type': 'application/json' } : { 'content-type': 'application/json' },
+          body: '{}',
+        })
+        assert.equal(res.status, 401)
+      }
+    })
+  })
+
+  it('rejects non-JSON Content-Type on POST /billing/checkout with 415', async () => {
+    await withServer(async (baseUrl) => {
+      const res = await fetch(`${baseUrl}/billing/checkout`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${'t'.repeat(32)}`, 'content-type': 'text/plain' },
+        body: '{}',
+      })
+      assert.equal(res.status, 415)
+    })
+  })
+
+  it('rejects > 512 KB payloads on checkout and webhook with 413', async () => {
+    await withServer(async (baseUrl) => {
+      const oversized = 'x'.repeat(512 * 1024 + 64)
+
+      // Webhook reaches readBody directly once stripe-signature is present
+      const hookRes = await fetch(`${baseUrl}/billing/webhook`, {
+        method: 'POST',
+        headers: { 'stripe-signature': 't=1,v1=0', 'content-type': 'application/json' },
+        body: oversized,
+      })
+      assert.equal(hookRes.status, 413)
+
+      // Checkout reaches readBody once whoIs returns known
+      let localHandler: ReturnType<typeof createHandler> | undefined
+      const localSrv = createServer(async (req, res) => {
+        if (req.url === '/customer-api/me') {
+          res.writeHead(200, { 'content-type': 'application/json' })
+          res.end(JSON.stringify({ email: EMAIL }))
+          return
+        }
+        await localHandler!(req, res)
+      })
+      await new Promise<void>(resolve => localSrv.listen(0, '127.0.0.1', () => resolve()))
+      try {
+        const localPort = (localSrv.address() as AddressInfo).port
+        const localCfg = loadConfig({ ...ENV, XLAUNCH_GATEWAY_URL: `http://127.0.0.1:${localPort}` })
+        localHandler = createHandler(localCfg, stubStripe)
+        const checkoutRes = await fetch(`http://127.0.0.1:${localPort}/billing/checkout`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${'t'.repeat(32)}`, 'content-type': 'application/json' },
+          body: oversized,
+        })
+        assert.equal(checkoutRes.status, 413)
+      } finally {
+        await new Promise<void>(resolve => localSrv.close(() => resolve()))
+      }
+    })
   })
 })

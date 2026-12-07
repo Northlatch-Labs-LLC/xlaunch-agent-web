@@ -27,9 +27,9 @@ const macosIntel = env('XLAUNCH_DOWNLOAD_MACOS_INTEL');
 const windows = env('XLAUNCH_DOWNLOAD_WINDOWS');
 const linux = env('XLAUNCH_DOWNLOAD_LINUX');
 
-check('XLAUNCH_GATEWAY_URL', gateway, '^https?://[A-Za-z0-9._~:/-]+$');
-check('XLAUNCH_BILLING_URL', billing, '^https?://[A-Za-z0-9._~:/-]+$');
-check('XLAUNCH_HARNESS_URL', harness, '^https?://[A-Za-z0-9._~:/-]+$');
+check('XLAUNCH_GATEWAY_URL', gateway, '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$');
+check('XLAUNCH_BILLING_URL', billing, '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$');
+check('XLAUNCH_HARNESS_URL', harness, '^(https://[A-Za-z0-9._~:/-]+|http://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?(/[A-Za-z0-9._~:/-]*)?)$');
 check('XLAUNCH_HARNESS_INSTALL', install, '^[A-Za-z0-9 @/._:=-]+$');
 check('XLAUNCH_DOWNLOAD_MACOS', macos, '^https://[A-Za-z0-9._~:/%+-]+$');
 check('XLAUNCH_DOWNLOAD_MACOS_INTEL', macosIntel, '^https://[A-Za-z0-9._~:/%+-]+$');

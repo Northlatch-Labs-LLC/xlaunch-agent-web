@@ -1,0 +1,11 @@
+.env
+.env.*
+.claude
+.github
+server
+site-build
+docker
+Dockerfile
+nginx.conf
+CLAIMS-REGISTER.md
+README.md

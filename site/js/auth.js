@@ -7,14 +7,27 @@
   var MIN = 10; /* the Gateway's own minimum, stated before the round trip */
   var creating = document.body.getAttribute("data-auth") === "signup";
 
+  function safeInternalPath(raw) {
+    if (typeof raw !== "string" || raw.length === 0 || raw.length > 256) return "";
+    if (raw.charAt(0) !== "/" || raw.charAt(1) === "/" || raw.indexOf("\\") !== -1) return "";
+    if (/[\u0000-\u001F\u007F]/.test(raw)) return "";
+    try {
+      var u = new URL(raw, location.origin);
+      if (u.origin !== location.origin) return "";
+      return u.pathname + u.search + u.hash;
+    } catch (e) {
+      return "";
+    }
+  }
+
   var params = new URLSearchParams(location.search);
-  var next = params.get("next");
+  var next = safeInternalPath(params.get("next"));
   var intent = params.get("intent");
   var plan = params.get("plan");
   var carry = "";
   if (intent && !next) carry = "?intent=" + encodeURIComponent(intent);
   else if (plan && !next) carry = "?plan=" + encodeURIComponent(plan);
-  var dest = next && next.charAt(0) === "/" && next.charAt(1) !== "/" ? next : ("/account" + carry);
+  var dest = next || ("/account" + carry);
 
   if (XL.session.get()) { location.replace(dest); return; }
 
