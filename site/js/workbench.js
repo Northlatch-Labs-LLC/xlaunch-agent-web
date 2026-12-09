@@ -99,7 +99,7 @@
       setTimeout(function () {
         nodeKeyB.className = "sim-node is-ok";
         if (keyBBadge) { keyBBadge.className = "status status-live"; keyBBadge.textContent = "HTTP 200 OK"; }
-        logOut.textContent = "attempt=1 provider_key=key_b status=200 action=commit_response | X-Fallback-Attempts: 1 | 0 dropped turns";
+        logOut.textContent = "attempt=1 provider_key=key_b status=200 action=commit_response | X-Fallback-Attempts: 1 | headers_flushed=false (pre-stream guarded)";
       }, 320);
     });
 

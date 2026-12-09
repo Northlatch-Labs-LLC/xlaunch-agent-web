@@ -21,7 +21,7 @@
     document.documentElement.setAttribute("data-theme", val);
     document.documentElement.style.colorScheme = val;
     var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", val === "light" ? "#f4f7f5" : "#0a0f0c");
+    if (metaTheme) metaTheme.setAttribute("content", val === "light" ? "#f6f7f9" : "#050608");
     return val;
   }
   var currentTheme = applyTheme(readTheme());

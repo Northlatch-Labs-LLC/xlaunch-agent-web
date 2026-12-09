@@ -237,7 +237,7 @@
       if (pw) {
         var pRect = pw.getBoundingClientRect();
         var rel = Math.max(0, Math.min(1, (pRect.top - vh * 0.18) / (vh * 0.72)));
-        pw.style.setProperty("--pw-tilt", (rel * 4.5).toFixed(2) + "deg");
+        pw.style.setProperty("--pw-tilt", (rel * 1.8).toFixed(2) + "deg");
       }
     }
     function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
