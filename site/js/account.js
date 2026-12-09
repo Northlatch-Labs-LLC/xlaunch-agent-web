@@ -691,7 +691,7 @@
           btn
         ])]);
       })),
-      h("p", { class: "small faint", style: "margin-top:12px", text: "Credit packs add non-expiring balance to your gateway.xlaunch.work account. Need a managed Team Pilot ($149/workspace/month) with shared RBAC and concierge onboarding? Email contact@northlatch.dev." })
+      h("p", { class: "small faint", style: "margin-top:12px", text: "Credit packs add non-expiring balance to your gateway.xlaunch.work account. Need a managed Team Pilot ($149/workspace/month) with shared RBAC and concierge onboarding? Email contact@northlatch.tech." })
     ]);
   }
 

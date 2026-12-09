@@ -73,7 +73,7 @@
 
     if (!XL.gatewayUrl) {
       if (summary) {
-        summary.textContent = "Gateway backend URL is not configured. Email contact@northlatch.dev directly.";
+        summary.textContent = "Gateway backend URL is not configured. Email contact@northlatch.tech directly.";
         summary.hidden = false;
       }
       return;
@@ -113,7 +113,7 @@
       submitBtn.disabled = false;
       submitBtn.textContent = origText;
       if (!r.ok) {
-        var msg = (r.body && r.body.error && r.body.error.message) || ("Request failed (" + r.status + "). Email contact@northlatch.dev.");
+        var msg = (r.body && r.body.error && r.body.error.message) || ("Request failed (" + r.status + "). Email contact@northlatch.tech.");
         if (summary) { summary.textContent = msg; summary.hidden = false; }
         return;
       }
@@ -128,7 +128,7 @@
         var h = document.createElement("strong");
         h.textContent = "Evaluation request recorded (" + ref + ")";
         var p1 = document.createElement("p");
-        p1.textContent = "We logged your workload details for " + company + ". To pick a workshop slot right away or attach architecture notes, reply or email contact@northlatch.dev referencing " + ref + ".";
+        p1.textContent = "We logged your workload details for " + company + ". To pick a workshop slot right away or attach architecture notes, reply or email contact@northlatch.tech referencing " + ref + ".";
         var links = document.createElement("p");
         var a1 = document.createElement("a");
         a1.href = "/security";
@@ -150,7 +150,7 @@
       submitBtn.disabled = false;
       submitBtn.textContent = origText;
       if (summary) {
-        summary.textContent = "Could not reach Gateway intake endpoint. Please email contact@northlatch.dev directly.";
+        summary.textContent = "Could not reach Gateway intake endpoint. Please email contact@northlatch.tech directly.";
         summary.hidden = false;
       }
     });

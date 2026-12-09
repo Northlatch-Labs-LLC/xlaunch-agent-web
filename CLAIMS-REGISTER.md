@@ -1,6 +1,6 @@
 # Xlaunch Public Claims Register
 
-**Last verified:** 2026-12-07 · **Next review:** 2027-01-07 · **Owner:** Northlatch Labs LLC (`contact@northlatch.dev`)
+**Last verified:** 2026-12-07 · **Next review:** 2027-01-07 · **Owner:** Northlatch Labs LLC (`contact@northlatch.tech`)
 
 Every public statement on `xlaunch.work` must trace to implemented code, passing tests, or documented operational behavior. Unverified performance claims, invented customer evidence, and speculative roadmap promises are explicitly prohibited below.
 
