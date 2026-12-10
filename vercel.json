@@ -4,6 +4,16 @@
   "outputDirectory": "site",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/install.sh",
+      "destination": "https://raw.githubusercontent.com/Northlatch-Labs-LLC/xlaunch-agent-releases/main/install.sh"
+    },
+    {
+      "source": "/xlaunch.pub",
+      "destination": "https://raw.githubusercontent.com/Northlatch-Labs-LLC/xlaunch-agent-releases/main/xlaunch.pub"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
