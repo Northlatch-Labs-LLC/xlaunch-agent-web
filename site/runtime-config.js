@@ -10,7 +10,7 @@ window.__XLAUNCH_CONFIG__ = {
   downloads: {
     macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg",
     macosIntel: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.dmg",
-    windows: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe",
-    linux: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64"
+    windows: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-win-x64.exe",
+    linux: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-linux-x86_64.AppImage"
   }
 };

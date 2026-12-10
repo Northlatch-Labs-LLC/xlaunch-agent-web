@@ -181,7 +181,7 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Download</span></nav>
       <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Xlaunch <span data-release-ver>v0.3.0-beta.6</span> &middot; Self-owned trust</span>
       <h1>Download Xlaunch Agent</h1>
-      <p class="lead">Minisign-signed builds for macOS Desktop (Apple Silicon &amp; Intel), six standalone native CLI binaries with zero Node.js runtime dependency, and the bundled npm package &mdash; every artifact verifiable offline against public key <code>83A4AE69D2D44192</code>.</p>
+      <p class="lead">Minisign-signed Desktop installers for macOS (Apple Silicon &amp; Intel), Windows (NSIS <code>.exe</code>), and Linux (<code>.AppImage</code>), plus six standalone native CLI binaries and the bundled npm package &mdash; every artifact verifiable offline against public key <code>83A4AE69D2D44192</code>.</p>
       <div class="actions actions--center" style="margin-top:8px">
         <a class="btn-download-hero"
            href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg"
@@ -252,7 +252,7 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>All <span data-release-ver-bare>0.3.0-beta.6</span> artifacts</span>
-        <h2>Complete release asset matrix (22 files)</h2>
+        <h2>Complete release asset matrix (26 files)</h2>
         <p class="lead">Every desktop archive, standalone CLI executable, bundled npm tarball, and detached <code>.minisig</code> signature published on <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/tag/xlaunch-v0.3.0-beta.6" target="_blank" rel="noopener noreferrer"><code>xlaunch-v0.3.0-beta.6</code></a>.</p>
       </div>
 
@@ -297,6 +297,20 @@
               <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-x64.zip.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.zip.minisig"><code>.minisig</code></a></td>
             </tr>
             <tr>
+              <td>Windows Desktop</td>
+              <td>x64 &middot; NSIS Installer (<code>.exe</code>)</td>
+              <td><code>175.5 MiB</code></td>
+              <td><a class="btn btn-primary btn-sm" data-download-link="windows" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-win-x64.exe">Xlaunch-0.3.0-beta.6-win-x64.exe</a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-win-x64.exe.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-win-x64.exe.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Linux Desktop</td>
+              <td>x86_64 &middot; AppImage (<code>.AppImage</code>)</td>
+              <td><code>216.8 MiB</code></td>
+              <td><a class="btn btn-primary btn-sm" data-download-link="linux" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-linux-x86_64.AppImage">Xlaunch-0.3.0-beta.6-linux-x86_64.AppImage</a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-linux-x86_64.AppImage.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-linux-x86_64.AppImage.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
               <td>macOS CLI</td>
               <td>Apple Silicon (arm64) &middot; Native binary</td>
               <td><code>59.7 MiB</code></td>
@@ -314,7 +328,7 @@
               <td>Windows CLI</td>
               <td>x64 &middot; Native portable <code>.exe</code></td>
               <td><code>82.4 MiB</code></td>
-              <td><a data-download-link="windows" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe"><code>xlaunch-cli-windows-x64.exe</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-windows-x64.exe" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe"><code>xlaunch-cli-windows-x64.exe</code></a></td>
               <td><a data-release-asset="xlaunch-cli-windows-x64.exe.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe.minisig"><code>.minisig</code></a></td>
             </tr>
             <tr>
@@ -328,7 +342,7 @@
               <td>Linux CLI</td>
               <td>x64 &middot; Native static binary</td>
               <td><code>77.9 MiB</code></td>
-              <td><a data-download-link="linux" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64"><code>xlaunch-cli-linux-x64</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-linux-x64" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64"><code>xlaunch-cli-linux-x64</code></a></td>
               <td><a data-release-asset="xlaunch-cli-linux-x64.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64.minisig"><code>.minisig</code></a></td>
             </tr>
             <tr>
@@ -348,7 +362,7 @@
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:16px">Windows and Linux standalone desktop GUI installers (<code>.exe</code> installer / <code>AppImage</code>) remain <span class="status status-planned">Planned</span>; use the native CLI binaries or <code>@xlaunch/harness</code> npm package on Linux and Windows today.</p>
+      <p class="small muted" style="margin-top:16px">Desktop installers ship for macOS (Apple Silicon &amp; Intel <code>.dmg</code>/<code>.zip</code>), Windows x64 (<code>.exe</code> NSIS), and Linux x86_64 (<code>.AppImage</code>). On ARM64 Windows and ARM64 Linux hosts, use the native ARM64 CLI executables or <code>@xlaunch/harness</code> npm package.</p>
     </div>
   </section>
 

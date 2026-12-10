@@ -46,12 +46,12 @@
       } else if (plat === "windows" && (dl.windows || XL.releaseBaseUrl)) {
         label = "Download for Windows";
         var isArmWin = arch === "arm64" && XL.releaseBaseUrl;
-        sub = (isArmWin ? "Windows ARM64 CLI" : "Windows x64 CLI") + " · v" + ver + " .exe";
+        sub = (isArmWin ? "Windows ARM64 CLI" : "Windows Desktop") + " · v" + ver + " .exe";
         href = isArmWin ? XL.releaseBaseUrl + "/xlaunch-cli-windows-arm64.exe" : dl.windows;
       } else if (plat === "linux" && (dl.linux || XL.releaseBaseUrl)) {
         label = "Download for Linux";
         var isArmLinux = arch === "arm64" && XL.releaseBaseUrl;
-        sub = (isArmLinux ? "Linux ARM64 CLI" : "Linux x64 CLI") + " · v" + ver;
+        sub = (isArmLinux ? "Linux ARM64 CLI" : "Linux Desktop") + " · v" + ver + (isArmLinux ? "" : " .AppImage");
         href = isArmLinux ? XL.releaseBaseUrl + "/xlaunch-cli-linux-arm64" : dl.linux;
       } else {
         label = "Download Xlaunch CLI";
