@@ -43,14 +43,16 @@
           href = dl.macos;
           sub = "Apple Silicon · v" + ver + " .dmg";
         }
-      } else if (plat === "windows" && dl.windows) {
+      } else if (plat === "windows" && (dl.windows || XL.releaseBaseUrl)) {
         label = "Download for Windows";
-        sub = "Windows x64 CLI · v" + ver + " .exe";
-        href = dl.windows;
-      } else if (plat === "linux" && dl.linux) {
+        var isArmWin = arch === "arm64" && XL.releaseBaseUrl;
+        sub = (isArmWin ? "Windows ARM64 CLI" : "Windows x64 CLI") + " · v" + ver + " .exe";
+        href = isArmWin ? XL.releaseBaseUrl + "/xlaunch-cli-windows-arm64.exe" : dl.windows;
+      } else if (plat === "linux" && (dl.linux || XL.releaseBaseUrl)) {
         label = "Download for Linux";
-        sub = "Linux x64 CLI · v" + ver;
-        href = dl.linux;
+        var isArmLinux = arch === "arm64" && XL.releaseBaseUrl;
+        sub = (isArmLinux ? "Linux ARM64 CLI" : "Linux x64 CLI") + " · v" + ver;
+        href = isArmLinux ? XL.releaseBaseUrl + "/xlaunch-cli-linux-arm64" : dl.linux;
       } else {
         label = "Download Xlaunch CLI";
         sub = "macOS · Linux · Windows · v" + ver;
