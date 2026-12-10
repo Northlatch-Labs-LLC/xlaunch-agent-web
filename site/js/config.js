@@ -50,6 +50,24 @@
        is the Intel build alongside the Apple-silicon macos one */
     downloads: { macos: origin(dl.macos), macosIntel: origin(dl.macosIntel), windows: origin(dl.windows), linux: origin(dl.linux) }
   };
+  cfg.releaseVersion = (function () {
+    var urls = [cfg.downloads.macos, cfg.downloads.macosIntel, cfg.downloads.windows, cfg.downloads.linux];
+    for (var i = 0; i < urls.length; i++) {
+      var m = /xlaunch-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/.exec(urls[i] || "");
+      if (m) return m[1];
+    }
+    var im = /@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:\s|$)/.exec(cfg.installCommand || "");
+    return im ? im[1] : "0.3.0-beta.6";
+  })();
+  cfg.releaseBaseUrl = (function () {
+    var urls = [cfg.downloads.macos, cfg.downloads.macosIntel, cfg.downloads.windows, cfg.downloads.linux];
+    for (var i = 0; i < urls.length; i++) {
+      var u = urls[i] || "";
+      var m = /^(https:\/\/[^?#]+\/releases\/download\/xlaunch-v[^/]+)\//.exec(u);
+      if (m) return m[1];
+    }
+    return "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v" + cfg.releaseVersion;
+  })();
   cfg.accounts = cfg.gatewayUrl !== "";
   cfg.cards = cfg.billingUrl !== "";
   cfg.gatewayApiBase = cfg.gatewayUrl ? cfg.gatewayUrl + "/v1" : "";

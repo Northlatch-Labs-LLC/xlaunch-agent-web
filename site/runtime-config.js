@@ -5,11 +5,12 @@
 window.__XLAUNCH_CONFIG__ = {
   gatewayUrl: "https://gateway.xlaunch.work",
   billingUrl: "",
-  harnessInstallCommand: "npm install -g @xlaunch/harness@next",
+  harnessUrl: "",
+  harnessInstallCommand: "npm install -g @xlaunch/harness@0.3.0-beta.6",
   downloads: {
-    macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-arm64.dmg",
-    macosIntel: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-x64.dmg",
-    windows: "",
-    linux: ""
+    macos: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg",
+    macosIntel: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.dmg",
+    windows: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe",
+    linux: "https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64"
   }
 };

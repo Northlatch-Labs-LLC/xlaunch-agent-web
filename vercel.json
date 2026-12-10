@@ -12,6 +12,10 @@
     {
       "source": "/xlaunch.pub",
       "destination": "https://raw.githubusercontent.com/Northlatch-Labs-LLC/xlaunch-agent-releases/main/xlaunch.pub"
+    },
+    {
+      "source": "/.well-known/xlaunch.pub",
+      "destination": "https://raw.githubusercontent.com/Northlatch-Labs-LLC/xlaunch-agent-releases/main/xlaunch.pub"
     }
   ],
   "headers": [

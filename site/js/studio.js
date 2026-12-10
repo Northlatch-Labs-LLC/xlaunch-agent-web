@@ -30,22 +30,31 @@
     function applyDownloadMeta() {
       var plat = XL.platform || "macos";
       var arch = XL.arch || "arm64";
-      var href = "#get-agent";
+      var ver = XL.releaseVersion || "0.3.0-beta.6";
+      var href = "/download";
       var label = "Download for macOS";
-      var sub = "Apple Silicon · v0.3.0-beta.5 .dmg";
+      var sub = "Apple Silicon · v" + ver + " .dmg";
 
       if (plat === "macos") {
         if (arch === "x64" && dl.macosIntel) {
           href = dl.macosIntel;
-          sub = "Intel Mac · v0.3.0-beta.5 .dmg";
+          sub = "Intel Mac · v" + ver + " .dmg";
         } else if (dl.macos) {
           href = dl.macos;
-          sub = "Apple Silicon · v0.3.0-beta.5 .dmg";
+          sub = "Apple Silicon · v" + ver + " .dmg";
         }
+      } else if (plat === "windows" && dl.windows) {
+        label = "Download for Windows";
+        sub = "Windows x64 CLI · v" + ver + " .exe";
+        href = dl.windows;
+      } else if (plat === "linux" && dl.linux) {
+        label = "Download for Linux";
+        sub = "Linux x64 CLI · v" + ver;
+        href = dl.linux;
       } else {
-        label = "Install Xlaunch CLI";
-        sub = "macOS · Linux · Windows · npm";
-        href = "#get-agent";
+        label = "Download Xlaunch CLI";
+        sub = "macOS · Linux · Windows · v" + ver;
+        href = "/download";
       }
 
       btns.forEach(function (btn) {
@@ -72,8 +81,9 @@
     var copyBtn = $("#hero-cli-copy");
     if (!modeBtns.length || !codeEl || !copyBtn) return;
 
+    var ver = XL.releaseVersion || "0.3.0-beta.6";
     var MODES = {
-      harness: XL.installCommand || "npm install -g @xlaunch/harness@next",
+      harness: XL.installCommand || ("npm install -g @xlaunch/harness@" + ver),
       claude: 'ANTHROPIC_BASE_URL="https://gateway.xlaunch.work" ANTHROPIC_API_KEY="sk-cp-YOUR_KEY" claude',
       cursor: "https://gateway.xlaunch.work/v1   # Cursor OpenAI Base URL (model: auto)",
       codex: 'OPENAI_BASE_URL="https://gateway.xlaunch.work/v1" OPENAI_API_KEY="sk-cp-YOUR_KEY" codex'
@@ -165,7 +175,7 @@
       statusDone: "blocked secret · audit complete",
       diffFile: "fs-sandbox · boundary report",
       diffLines: [
-        { type: "ctx", text: "# Sensitive-Read Fence (v0.3.0-beta.5)" },
+        { type: "ctx", text: "# Sensitive-Read Fence (fs-sandbox)" },
         { type: "ctx", text: "preset: read-only | fs-sandbox: active" },
         { type: "del", text: "DENY  read ~/.ssh/id_ed25519  [EACCES]" },
         { type: "del", text: "DENY  read .env.production     [EACCES]" },
@@ -499,10 +509,20 @@
     if (!modal || !input || !list) return;
 
     var dl = XL.downloads || {};
+    var ver = XL.releaseVersion || "0.3.0-beta.6";
+    var installCmd = XL.installCommand || ("npm install -g @xlaunch/harness@" + ver);
     var ACTIONS = [
       {
+        title: "Open Download Center (all 6 platforms & signatures)",
+        hint: "/download",
+        keywords: "download center windows linux mac dmg zip cli minisign checksum verify",
+        run: function () {
+          window.location.href = "/download";
+        }
+      },
+      {
         title: "Download Xlaunch for macOS (Apple Silicon)",
-        hint: "v0.3.0-beta.5 .dmg",
+        hint: "v" + ver + " .dmg",
         keywords: "download mac arm64 dmg desktop app install",
         run: function () {
           if (dl.macos) window.location.href = dl.macos;
@@ -510,7 +530,7 @@
       },
       {
         title: "Download Xlaunch for macOS (Intel x64)",
-        hint: "v0.3.0-beta.5 .dmg",
+        hint: "v" + ver + " .dmg",
         keywords: "download mac intel x64 dmg desktop app",
         run: function () {
           if (dl.macosIntel) window.location.href = dl.macosIntel;
@@ -518,10 +538,10 @@
       },
       {
         title: "Copy CLI install command",
-        hint: "npm install -g @xlaunch/harness@next",
+        hint: installCmd,
         keywords: "cli npm install terminal linux windows harness",
         run: function () {
-          var cmd = XL.installCommand || "npm install -g @xlaunch/harness@next";
+          var cmd = installCmd;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(cmd).catch(function () {});
           }

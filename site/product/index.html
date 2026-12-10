@@ -25,7 +25,7 @@
     <a class="brand" href="/" aria-label="Xlaunch home">
       <img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch">
       <img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch">
-      <span class="brand-ver">v0.3.0-beta.5</span>
+      <span class="brand-ver">v0.3.0-beta.6</span>
     </a>
 
     <nav aria-label="Primary">
@@ -202,11 +202,11 @@
         <article class="card" data-reveal>
           <div class="card-top">
             <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></div>
-            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.6</span>
           </div>
           <h2>Agent Harness</h2>
           <p class="muted">Local execution harness with 21 tools, Landlock/ACL workspace boundaries, fail-closed human approvals, sensitive-read fences, and replayable JSONL logs.</p>
-          <div class="mini-telemetry">macOS DMG + cross-platform Node CLI</div>
+          <div class="mini-telemetry">macOS DMG/zip + 6-platform native CLI + npm</div>
           <a class="btn btn-secondary" href="/product/harness" style="margin-top:auto">Explore Harness</a>
         </article>
         <article class="card" data-reveal>
@@ -233,7 +233,7 @@
         <table class="spec" aria-label="Xlaunch product capabilities matrix">
           <thead><tr><th>Capability</th><th>Gateway</th><th>Agent Harness</th><th>Deploy</th></tr></thead>
           <tbody>
-            <tr><td>Release status</td><td><span class="status status-live"><i aria-hidden="true"></i>Live</span></td><td><span class="status status-beta">Beta · 0.3.0-beta.5</span></td><td><span class="status status-planned">Planned</span></td></tr>
+            <tr><td>Release status</td><td><span class="status status-live"><i aria-hidden="true"></i>Live</span></td><td><span class="status status-beta" data-product-badge="harness">Beta · v0.3.0-beta.6</span></td><td><span class="status status-planned">Planned</span></td></tr>
             <tr><td>Execution runtime</td><td>Hosted HTTPS (`gateway.xlaunch.work`) or Docker</td><td>Developer Mac / Linux / Windows host</td><td>Managed cloud runners (Planned)</td></tr>
             <tr><td>Primary safety controls</td><td>`sk-cp-...` caps, workspace caps, `allowed_models`, pre-stream failover</td><td>Landlock / ACL sandboxes, fail-closed approvals, read fences</td><td>Per-runner concurrency &amp; secret isolation (Planned)</td></tr>
             <tr><td>Audit &amp; evidence</td><td>Micro-dollar ledger + RFC-4180 CSV + payment receipts</td><td>Append-only local `SessionEvent` JSONL logs</td><td>Centralized run trace linked to Gateway ledger</td></tr>

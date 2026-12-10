@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xlaunch Agent Harness — Sandboxed Local Execution &amp; Replayable Evidence</title>
-<meta name="description" content="Xlaunch Agent Harness (Beta v0.3.0-beta.5): 21 tools, Landlock &amp; Windows ACL workspace boundaries, fail-closed approvals, and JSONL replay.">
+<meta name="description" content="Xlaunch Agent Harness (Beta v0.3.0-beta.6): 21 tools, Landlock &amp; Windows ACL workspace boundaries, fail-closed approvals, minisign2 signatures, and JSONL replay.">
 <link rel="canonical" href="https://xlaunch.work/product/harness">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
     <a class="brand" href="/" aria-label="Xlaunch home">
       <img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch">
       <img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch">
-      <span class="brand-ver">v0.3.0-beta.5</span>
+      <span class="brand-ver">v0.3.0-beta.6</span>
     </a>
 
     <nav aria-label="Primary">
@@ -175,7 +175,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/product">Product</a><span>/</span><span>Agent Harness</span></nav>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Xlaunch Agent Harness</span>
-          <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.5</span>
+          <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta · v0.3.0-beta.6</span>
         </div>
         <h1>Sandboxed local execution with human approvals and JSONL replay</h1>
         <p class="lead">Run an engineering agent on your workstation or CI host with 21 tools, workspace-scoped sandboxes, fail-closed approvals, and append-only <code>SessionEvent</code> logs connected to your Gateway budgets.</p>
@@ -189,7 +189,7 @@
         <div class="dark-frame">
           <div class="dark-frame-bar">
             <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>xlaunch harness · fs-sandbox</span></span>
-            <span class="status status-beta">v0.3.0-beta.5</span>
+            <span class="status status-beta" data-release-ver>v0.3.0-beta.6</span>
           </div>
           <div class="dark-frame-body">
             <div class="card-media"><img src="/img/command-console.webp" alt="Xlaunch Agent Harness command console" width="640" height="360"></div>
@@ -202,8 +202,8 @@
               <div class="console-meta">Credential-shaped paths blocked unless danger-full-access</div>
             </div>
             <div class="cline" style="border-color:var(--color-dark-border)">
-              <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@next</code></span>
-              <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@next"><span data-copy-label>Copy</span></button>
+              <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@0.3.0-beta.6</code></span>
+              <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@0.3.0-beta.6"><span data-copy-label>Copy</span></button>
             </div>
           </div>
         </div>
@@ -221,34 +221,39 @@
         <article class="card" data-reveal>
           <div class="card-top">
             <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></div>
-            <span class="status status-beta">Beta · 0.3.0-beta.5</span>
+            <span class="status status-beta" data-product-badge="harness">Beta · v0.3.0-beta.6</span>
           </div>
           <h3>macOS Desktop</h3>
-          <p class="small muted">Signed macOS desktop app (<code>Xlaunch.app</code>) for Apple Silicon and Intel Macs running macOS 12+.</p>
+          <p class="small muted">Minisign-signed macOS desktop app (<code>Xlaunch.app</code>) for Apple Silicon and Intel Macs running macOS 12+.</p>
           <div class="actions" style="margin-top:auto">
-            <a class="btn btn-primary btn-sm" data-download-link="macos" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-arm64.dmg">Apple Silicon DMG</a>
-            <a class="btn btn-secondary btn-sm" data-download-link="macosIntel" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.5/Xlaunch-0.3.0-beta.5-mac-x64.dmg">Intel DMG</a>
+            <a class="btn btn-primary btn-sm" data-download-link="macos" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg">Apple Silicon DMG</a>
+            <a class="btn btn-secondary btn-sm" data-download-link="macosIntel" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.dmg">Intel DMG</a>
           </div>
         </article>
         <article class="card" data-reveal>
           <div class="card-top">
             <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 9l3 3-3 3M13 15h4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
-            <span class="status status-beta">Beta · 0.3.0-beta.5</span>
+            <span class="status status-beta" data-release-ver>v0.3.0-beta.6</span>
           </div>
-          <h3>Node CLI &amp; Web UI</h3>
-          <p class="small muted">Runs on macOS, Linux, and Windows with Node.js 24+ (starts local UI on <code>127.0.0.1:3080</code> and ACP stdio server).</p>
+          <h3>Node CLI &amp; curl / brew</h3>
+          <p class="small muted">Runs on macOS, Linux, and Windows with Node.js 24+ (or zero-dependency via <code>curl -fsSL https://xlaunch.work/install.sh | sh</code> or Homebrew).</p>
           <div class="cline" style="margin-top:auto">
-            <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@next</code></span>
-            <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@next"><span data-copy-label>Copy</span></button>
+            <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@0.3.0-beta.6</code></span>
+            <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@0.3.0-beta.6"><span data-copy-label>Copy</span></button>
           </div>
         </article>
         <article class="card" data-reveal>
           <div class="card-top">
             <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <span class="status status-planned">Planned</span>
+            <span class="status status-beta">Native CLI + Sig</span>
           </div>
-          <h3>Windows &amp; Linux Desktop</h3>
-          <p class="small muted">Standalone desktop installers (<code>.exe</code> / <code>AppImage</code>) are not published yet. Use the Node CLI package on Linux and Windows today.</p>
+          <h3>Windows &amp; Linux Binaries</h3>
+          <p class="small muted">Standalone native CLI binaries ship for Windows &amp; Linux (x64 &amp; ARM64); standalone GUI installers remain Planned.</p>
+          <div class="actions" style="margin-top:auto">
+            <a class="btn btn-secondary btn-sm" data-download-link="windows" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe">Windows CLI (.exe)</a>
+            <a class="btn btn-secondary btn-sm" data-download-link="linux" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64">Linux CLI (x64)</a>
+            <a class="card-link" href="/download">All 22 assets &amp; verify &rarr;</a>
+          </div>
         </article>
       </div>
     </div>
@@ -265,7 +270,7 @@
           <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Fail-closed approval gates</h3>
           <p class="muted">Approvals resolve strictly to <code>allowed-once</code> or rejection; unavailable or broken prompt handlers never auto-approve. Per-session policy can be switched to <code>never</code> for deterministic denial without prompting.</p>
-          <p class="small muted">In <code>0.3.0-beta.5</code>, the <code>fs-sandbox</code> layer also blocks credential-shaped reads in every mode except explicit <code>danger-full-access</code>.</p>
+          <p class="small muted">The <code>fs-sandbox</code> layer also blocks credential-shaped reads in every mode except explicit <code>danger-full-access</code>.</p>
         </article>
         <article class="card card-subtle" data-reveal>
           <div class="icon-well" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
@@ -341,7 +346,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div><a class="brand" href="/" aria-label="Xlaunch home"><img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch"><img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
-      <div><h4>Product</h4><nav aria-label="Product links"><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/download">Download Center</a><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
       <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener noreferrer">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
       <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
       <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>

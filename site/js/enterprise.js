@@ -520,6 +520,20 @@
         }
       });
     });
+    if (XL.releaseBaseUrl) {
+      $$("[data-release-asset]").forEach(function (a) {
+        var asset = a.getAttribute("data-release-asset");
+        if (asset) a.setAttribute("href", XL.releaseBaseUrl + "/" + asset);
+      });
+    }
+    if (XL.releaseVersion) {
+      $$(".brand-ver, [data-release-ver]").forEach(function (node) {
+        node.textContent = "v" + XL.releaseVersion;
+      });
+      $$("[data-release-ver-bare]").forEach(function (node) {
+        node.textContent = XL.releaseVersion;
+      });
+    }
   }
 
   /* ------------------------------------------------ live footer status pill */

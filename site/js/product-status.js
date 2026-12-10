@@ -3,6 +3,7 @@
    content never relies on JS; this manifest keeps interactive components aligned. */
 (function () {
   "use strict";
+  var relVer = (window.XL && window.XL.releaseVersion) || "0.3.0-beta.6";
   var PRODUCTS = {
     gateway: {
       name: "Xlaunch Gateway",
@@ -15,8 +16,8 @@
     harness: {
       name: "Xlaunch Harness",
       status: "beta",
-      badge: "Beta \u00b7 v0.3.0-beta.5",
-      version: "0.3.0-beta.5",
+      badge: "Beta \u00b7 v" + relVer,
+      version: relVer,
       summary: "Local coding agent with 21 tools, workspace sandboxes, approval gates, and JSONL replay.",
       ctaText: "Explore Harness",
       ctaHref: "/product/harness"

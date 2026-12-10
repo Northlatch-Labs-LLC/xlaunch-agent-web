@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download Xlaunch 0.3.0-beta.6 — macOS App, Native CLI &amp; Minisign Verification</title>
+<meta name="description" content="Download Xlaunch Agent 0.3.0-beta.6 for macOS (Apple Silicon &amp; Intel), Windows (x64 &amp; ARM64), and Linux (x64 &amp; ARM64), or install via curl, Homebrew, or npm. Verify every release with minisign 2.x (SLH-DSA key 83A4AE69D2D44192).">
+<link rel="canonical" href="https://xlaunch.work/download">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/enterprise.css">
+<script src="/runtime-config.js"></script>
+<script src="/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<header class="site-header site-header--floating">
+  <div class="nav-capsule nav-in">
+    <a class="brand" href="/" aria-label="Xlaunch home">
+      <img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch">
+      <img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch">
+      <span class="brand-ver">v0.3.0-beta.6</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-primary">
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-product">
+            Product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-product" hidden>
+            <a href="/product/harness">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Agent Harness <span class="status status-beta">Beta</span></span>
+                <span class="menu-desc">macOS desktop app &amp; 21-tool CLI sandbox</span>
+              </span>
+            </a>
+            <a href="/download">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Download Center <span class="status status-beta" data-release-ver>v0.3.0-beta.6</span></span>
+                <span class="menu-desc">All 6 platforms, curl, brew &amp; minisign2</span>
+              </span>
+            </a>
+            <a href="/product/gateway">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 6h16M4 12h10M4 18h16"/><circle cx="18" cy="12" r="2.5"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></span>
+                <span class="menu-desc">Multi-model routing across 99+ models &amp; caps</span>
+              </span>
+            </a>
+            <a href="/product/deploy">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+              <span class="menu-body">
+                <span class="menu-title">Deploy <span class="status status-planned">Planned</span></span>
+                <span class="menu-desc">Hosted scheduled runners roadmap</span>
+              </span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-solutions">
+            Solutions
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-solutions" hidden>
+            <a href="/product/harness#workflow-code">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Engineering teams</span><span class="menu-desc">Repair and verify code in isolated sandboxes</span></span>
+            </a>
+            <a href="/enterprise">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+              <span class="menu-body"><span class="menu-title">AI product teams</span><span class="menu-desc">Enterprise evaluation, caps &amp; failover</span></span>
+            </a>
+            <a href="/product/harness#workflow-research">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Operations teams</span><span class="menu-desc">Bounded recurring workflows with JSONL logs</span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-dev">
+            Developers
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-dev" hidden>
+            <a href="/#quickstart">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Quickstarts</span><span class="menu-desc">Claude Code, Cursor, Codex, OpenAI, Anthropic</span></span>
+            </a>
+            <a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener noreferrer">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h6M8 11h6"/></svg></span>
+              <span class="menu-body"><span class="menu-title">API reference</span><span class="menu-desc">OpenAPI spec on gateway.xlaunch.work</span></span>
+            </a>
+            <a href="/models">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Models</span><span class="menu-desc">99+ live catalog models &amp; capabilities</span></span>
+            </a>
+            <a href="/changelog">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Changelog</span><span class="menu-desc">Dated Gateway &amp; Harness releases</span></span>
+            </a>
+            <a href="/status">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
+              <span class="menu-body"><span class="menu-title">System status</span><span class="menu-desc">Live /livez &amp; /readyz probes</span></span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/pricing">Pricing</a></li>
+        <li class="nav-item">
+          <button class="nav-trigger" type="button" data-dropdown aria-expanded="false" aria-controls="menu-trust">
+            Trust
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-menu" id="menu-trust" hidden>
+            <a href="/security">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Security architecture</span><span class="menu-desc">Data flow, crypto &amp; 14 Q&amp;As</span></span>
+            </a>
+            <a href="/legal/subprocessors">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/></svg></span>
+              <span class="menu-body"><span class="menu-title">Subprocessors</span><span class="menu-desc">Infrastructure &amp; upstream scope</span></span>
+            </a>
+            <a href="/legal/dpa">
+              <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 14l2 2 4-4"/></svg></span>
+              <span class="menu-body"><span class="menu-title">DPA &amp; Legal</span><span class="menu-desc">Privacy, terms, DPA &amp; AUP</span></span>
+            </a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <button class="cmdk-btn" id="cmdk-open" type="button" aria-label="Open quick launch command palette">
+        <span>Quick launch</span>
+        <kbd>&#8984;K</kbd>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to Day theme" title="Switch Day / Night theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <a class="btn btn-tertiary btn-sm hide-mobile" href="/signin" data-when-signed-out>Sign in</a>
+      <a class="btn btn-primary cta-shimmer btn-sm" href="/signup?intent=harness" data-when-signed-out>Claim $5 credit</a>
+      <a class="btn btn-primary cta-shimmer btn-sm" href="/account" data-when-signed-in hidden>Account</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-drawer" id="nav-drawer" hidden>
+    <div class="nav-drawer-group">
+      <h4>Get Xlaunch</h4>
+      <a href="/download">Download Center (All platforms)</a>
+      <a href="/signup?intent=harness">Claim $5 starter credit</a>
+      <a href="/models">Browse 99+ models</a>
+    </div>
+    <div class="nav-drawer-group">
+      <h4>Product &amp; Trust</h4>
+      <a href="/product/harness">Agent Harness <span class="status status-beta">Beta</span></a>
+      <a href="/product/gateway">Gateway <span class="status status-live"><i aria-hidden="true"></i>Live</span></a>
+      <a href="/product/deploy">Deploy <span class="status status-planned">Planned</span></a>
+      <a href="/pricing">Pricing</a>
+      <a href="/security">Security architecture</a>
+      <a href="/signin" data-when-signed-out>Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero page-hero--center">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Download</span></nav>
+      <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Xlaunch <span data-release-ver>v0.3.0-beta.6</span> &middot; Self-owned trust</span>
+      <h1>Download Xlaunch Agent</h1>
+      <p class="lead">Minisign-signed builds for macOS Desktop (Apple Silicon &amp; Intel), six standalone native CLI binaries with zero Node.js runtime dependency, and the bundled npm package &mdash; every artifact verifiable offline against public key <code>83A4AE69D2D44192</code>.</p>
+      <div class="actions actions--center" style="margin-top:8px">
+        <a class="btn-download-hero"
+           href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg"
+           data-download-link="macos"
+           data-hero-download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <span class="btn-download-text">
+            <strong data-hero-dl-label>Download for macOS</strong>
+            <small data-hero-dl-sub>Apple Silicon &middot; v0.3.0-beta.6 .dmg</small>
+          </span>
+        </a>
+        <a class="btn btn-secondary" href="#verify">Verify signatures (minisign 2.x)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle" id="install-channels">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Fastest install channels</span>
+        <h2>One-line install for terminal or macOS desktop</h2>
+        <p class="lead">Choose the native installer script, the SHA-256 pinned Homebrew Cask, or the bundled npm CLI package.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <span class="status status-live"><i aria-hidden="true"></i>Recommended</span>
+            <span class="mono small muted">macOS &middot; Linux</span>
+          </div>
+          <h3>curl installer (signature-verified)</h3>
+          <p class="small muted">Fetches <code>xlaunch.pub</code>, resolves the latest release, verifies the minisign signature before installing, and avoids macOS browser quarantine prompts. Pass <code>XLAUNCH_APP=1</code> on macOS to also fetch the signed <code>.dmg</code>.</p>
+          <div class="cline" style="margin-top:auto">
+            <span><span class="p">$</span><code>curl -fsSL https://xlaunch.work/install.sh | sh</code></span>
+            <button class="copy" type="button" data-copy="curl -fsSL https://xlaunch.work/install.sh | sh"><span data-copy-label>Copy</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <span class="status status-beta" data-product-badge="harness"><i aria-hidden="true"></i>Beta &middot; v0.3.0-beta.6</span>
+            <span class="mono small muted">macOS arm64 &amp; x64</span>
+          </div>
+          <h3>Homebrew Cask</h3>
+          <p class="small muted">Installs the native <code>xlaunch</code> CLI binary via Northlatch Labs&rsquo; public tap (<code>Northlatch-Labs-LLC/homebrew-xlaunch</code>), with architecture-specific SHA-256 digests pinned in the cask.</p>
+          <div class="cline" style="margin-top:auto">
+            <span><span class="p">$</span><code>brew install --cask northlatch-labs-llc/xlaunch/xlaunch</code></span>
+            <button class="copy" type="button" data-copy="brew install --cask northlatch-labs-llc/xlaunch/xlaunch"><span data-copy-label>Copy</span></button>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="card-top">
+            <span class="status status-beta">Node.js 24+</span>
+            <span class="mono small muted">macOS &middot; Linux &middot; Win</span>
+          </div>
+          <h3>Bundled npm package</h3>
+          <p class="small muted">Ships exclusively via <code>@xlaunch/harness</code> (bundle-only publish). Launches the local Web UI on <code>127.0.0.1:3080</code> or headless ACP stdio workflows.</p>
+          <div class="cline" style="margin-top:auto" data-install-box>
+            <span><span class="p">$</span><code data-install-cmd>npm install -g @xlaunch/harness@0.3.0-beta.6</code></span>
+            <button class="copy" type="button" data-install-copy data-copy="npm install -g @xlaunch/harness@0.3.0-beta.6"><span data-copy-label>Copy</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="assets">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>All <span data-release-ver-bare>0.3.0-beta.6</span> artifacts</span>
+        <h2>Complete release asset matrix (22 files)</h2>
+        <p class="lead">Every desktop archive, standalone CLI executable, bundled npm tarball, and detached <code>.minisig</code> signature published on <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/tag/xlaunch-v0.3.0-beta.6" target="_blank" rel="noopener noreferrer"><code>xlaunch-v0.3.0-beta.6</code></a>.</p>
+      </div>
+
+      <div class="table-wrap" data-reveal>
+        <table class="spec" aria-label="Xlaunch 0.3.0-beta.6 release assets and minisign signatures">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Surface &amp; Architecture</th>
+              <th>Size</th>
+              <th>Artifact</th>
+              <th>Detached Signature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>macOS Desktop</td>
+              <td>Apple Silicon (arm64) &middot; Disk Image (<code>.dmg</code>)</td>
+              <td><code>215.7 MiB</code></td>
+              <td><a class="btn btn-primary btn-sm" data-download-link="macos" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg">Xlaunch-0.3.0-beta.6-mac-arm64.dmg</a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-arm64.dmg.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.dmg.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>macOS Desktop</td>
+              <td>Apple Silicon (arm64) &middot; Archive (<code>.zip</code>)</td>
+              <td><code>222.5 MiB</code></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-arm64.zip" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.zip"><code>Xlaunch-0.3.0-beta.6-mac-arm64.zip</code></a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-arm64.zip.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-arm64.zip.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>macOS Desktop</td>
+              <td>Intel (x64) &middot; Disk Image (<code>.dmg</code>)</td>
+              <td><code>219.6 MiB</code></td>
+              <td><a class="btn btn-secondary btn-sm" data-download-link="macosIntel" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.dmg">Xlaunch-0.3.0-beta.6-mac-x64.dmg</a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-x64.dmg.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.dmg.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>macOS Desktop</td>
+              <td>Intel (x64) &middot; Archive (<code>.zip</code>)</td>
+              <td><code>226.4 MiB</code></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-x64.zip" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.zip"><code>Xlaunch-0.3.0-beta.6-mac-x64.zip</code></a></td>
+              <td><a data-release-asset="Xlaunch-0.3.0-beta.6-mac-x64.zip.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/Xlaunch-0.3.0-beta.6-mac-x64.zip.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>macOS CLI</td>
+              <td>Apple Silicon (arm64) &middot; Native binary</td>
+              <td><code>59.7 MiB</code></td>
+              <td><a data-release-asset="xlaunch-cli-macos-arm64" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-macos-arm64"><code>xlaunch-cli-macos-arm64</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-macos-arm64.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-macos-arm64.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>macOS CLI</td>
+              <td>Intel (x64) &middot; Native binary</td>
+              <td><code>66.4 MiB</code></td>
+              <td><a data-release-asset="xlaunch-cli-macos-x64" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-macos-x64"><code>xlaunch-cli-macos-x64</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-macos-x64.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-macos-x64.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Windows CLI</td>
+              <td>x64 &middot; Native portable <code>.exe</code></td>
+              <td><code>82.4 MiB</code></td>
+              <td><a data-download-link="windows" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe"><code>xlaunch-cli-windows-x64.exe</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-windows-x64.exe.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-x64.exe.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Windows CLI</td>
+              <td>ARM64 &middot; Native portable <code>.exe</code></td>
+              <td><code>74.3 MiB</code></td>
+              <td><a data-release-asset="xlaunch-cli-windows-arm64.exe" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-arm64.exe"><code>xlaunch-cli-windows-arm64.exe</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-windows-arm64.exe.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-windows-arm64.exe.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Linux CLI</td>
+              <td>x64 &middot; Native static binary</td>
+              <td><code>77.9 MiB</code></td>
+              <td><a data-download-link="linux" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64"><code>xlaunch-cli-linux-x64</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-linux-x64.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-x64.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Linux CLI</td>
+              <td>ARM64 (aarch64) &middot; Native static binary</td>
+              <td><code>77.9 MiB</code></td>
+              <td><a data-release-asset="xlaunch-cli-linux-arm64" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-arm64"><code>xlaunch-cli-linux-arm64</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-linux-arm64.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-linux-arm64.minisig"><code>.minisig</code></a></td>
+            </tr>
+            <tr>
+              <td>Bundled npm tarball</td>
+              <td>Cross-platform &middot; Node.js 24+ (<code>@xlaunch/harness</code>)</td>
+              <td><code>126.1 MiB</code></td>
+              <td><a data-release-asset="xlaunch-cli-0.3.0-beta.6.tgz" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-0.3.0-beta.6.tgz"><code>xlaunch-cli-0.3.0-beta.6.tgz</code></a></td>
+              <td><a data-release-asset="xlaunch-cli-0.3.0-beta.6.tgz.minisig" href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/releases/download/xlaunch-v0.3.0-beta.6/xlaunch-cli-0.3.0-beta.6.tgz.minisig"><code>.minisig</code></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:16px">Windows and Linux standalone desktop GUI installers (<code>.exe</code> installer / <code>AppImage</code>) remain <span class="status status-planned">Planned</span>; use the native CLI binaries or <code>@xlaunch/harness</code> npm package on Linux and Windows today.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="verify">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Self-owned cryptographic trust</span>
+        <h2>Verify signatures with minisign 2.x</h2>
+        <p class="lead">Every Xlaunch release artifact is signed directly with Northlatch Labs&rsquo; offline minisign2 key (<code>83A4AE69D2D44192</code>) &mdash; no certificate authority or proprietary store intermediary participates in verification.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" data-reveal>
+          <div class="card-top">
+            <span class="status status-planned">minisign 2.x required</span>
+            <span class="mono small">Key ID: 83A4AE69D2D44192</span>
+          </div>
+          <h3>Important: minisign v1 cannot verify SLH-DSA</h3>
+          <p class="small muted">These signatures use the <strong>minisign2 SLH-DSA</strong> post-quantum format. Legacy <code>minisign</code> v1 (<code>0.12</code> and earlier, still shipped by some OS package managers) will reject the public key and signatures. Confirm <code>minisign -v</code> reports <strong>2.0.1+</strong> from <a href="https://github.com/jedisct1/minisign/releases" target="_blank" rel="noopener noreferrer">upstream minisign releases</a>.</p>
+          <ul class="check-list small">
+            <li>Primary key URL: <a href="/xlaunch.pub"><code>https://xlaunch.work/xlaunch.pub</code></a></li>
+            <li>Well-known mirror: <a href="/.well-known/xlaunch.pub"><code>https://xlaunch.work/.well-known/xlaunch.pub</code></a></li>
+            <li>Need to downgrade? Read the <a href="https://github.com/Northlatch-Labs-LLC/xlaunch-agent-releases/blob/main/ROLLBACK.md" target="_blank" rel="noopener noreferrer">versioned rollback procedure</a>.</li>
+          </ul>
+        </div>
+
+        <div class="stage-bezel" data-reveal>
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span class="win-title"><span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>xlaunch.pub &amp; verification commands</span></span>
+              <button class="copy" type="button" data-copy="curl -fsSL https://xlaunch.work/xlaunch.pub -o xlaunch.pub && minisign -V -p xlaunch.pub -x xlaunch-cli-macos-arm64.minisig -m xlaunch-cli-macos-arm64"><span data-copy-label>Copy verify</span></button>
+            </div>
+            <pre><span class="tok-cm"># 1. Public key (https://xlaunch.work/.well-known/xlaunch.pub)</span>
+<span class="tok-str">untrusted comment: minisign2 public key 83A4AE69D2D44192
+U0ySQdTSaa6kg0x4U3VqLflB2m+WPoO+87k4WLXixkmbBGQMr2ZhXPxN</span>
+
+<span class="tok-cm"># 2. Confirm minisign 2.x, fetch key, and verify any downloaded file</span>
+minisign -v
+curl -fsSL https://xlaunch.work/xlaunch.pub -o xlaunch.pub
+minisign -V -p xlaunch.pub -x &lt;artifact&gt;.minisig -m &lt;artifact&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Quick-Launch Command Palette Modal (Cmd/Ctrl + K) -->
+<div class="cmdk-modal" id="cmdk-modal" role="dialog" aria-modal="true" aria-labelledby="cmdk-input" hidden>
+  <div class="cmdk-backdrop" id="cmdk-backdrop"></div>
+  <div class="cmdk-dialog">
+    <div class="cmdk-top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input id="cmdk-input" type="text" placeholder="Type a command: download, cli, credit, models, theme..." autocomplete="off">
+      <button class="mini-btn" id="cmdk-close" type="button">Esc</button>
+    </div>
+    <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Quick launch actions"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="/" aria-label="Xlaunch home"><img class="logo-dark" src="/svg/logo.svg" alt="Xlaunch"><img class="logo-light" src="/svg/logo-on-light.svg" alt="Xlaunch"></a><p class="small muted" style="margin-top:12px">The control plane for production AI agents, built and operated by Northlatch Labs LLC.</p></div>
+      <div><h4>Product</h4><nav aria-label="Product links"><a href="/download">Download Center</a><a href="/product/gateway">Gateway</a><a href="/product/harness">Agent Harness</a><a href="/product/deploy">Deploy (Planned)</a><a href="/pricing">Pricing</a><a href="/enterprise">Enterprise</a></nav></div>
+      <div><h4>Developers</h4><nav aria-label="Developer links"><a href="/#quickstart">Quickstarts</a><a href="https://gateway.xlaunch.work/v1/docs" target="_blank" rel="noopener noreferrer">API reference</a><a href="/models">Models</a><a href="/changelog">Changelog</a><a href="/status">System status</a></nav></div>
+      <div><h4>Trust &amp; Legal</h4><nav aria-label="Trust and legal links"><a href="/security">Security</a><a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a><a href="/legal/dpa">DPA</a><a href="/legal/subprocessors">Subprocessors</a><a href="/legal/acceptable-use">Acceptable use</a></nav></div>
+      <div><h4>Account &amp; Sales</h4><nav aria-label="Account links"><a href="/signup?intent=gateway">Start building</a><a href="/signin">Sign in</a><a href="/account">Account &amp; keys</a><a href="/contact-sales">Contact sales</a></nav></div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Northlatch Labs LLC</span>
+      <a class="status status-live" href="/status"><i aria-hidden="true"></i><span data-footer-status>Live Gateway status</span></a>
+    </div>
+  </div>
+</footer>
+<script src="/js/product-status.js" defer></script>
+<script src="/js/enterprise.js" defer></script>
+<script src="/js/studio.js" defer></script>
+</body>
+</html>
